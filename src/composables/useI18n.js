@@ -52,7 +52,7 @@ export const messages = {
     hero: {
       titleLine1: '把桌面级图像内核，',
       titleLine2: '装进安卓平板',
-      sub: '基于 Krita C++ 原生图像引擎开发，提供 240+ 官方笔刷预设、动态稀疏瓦片图层、多品牌手写笔压感调校与事件流延时回放。遵循 GPL-3.0 协议免费开源，无广告与内购。',
+      sub: '基于 Krita C++ 原生图像引擎开发，提供 240+ 官方笔刷预设、动态稀疏瓦片图层、多品牌手写笔压感调校与事件流延时回放，遵循 GPL-3.0 协议免费开源，无广告与内购',
       downloadApk: '下载 APK',
       docs: '使用文档',
       source: 'GitHub',
@@ -61,13 +61,13 @@ export const messages = {
     },
     features: {
       title: '专业创作工作流',
-      sub: '保留桌面级参数与笔刷控制权，针对 Android 平板触控与手写笔交互深度适配。',
+      sub: '保留桌面级参数与笔刷控制权，针对 Android 平板触控与手写笔交互深度适配',
       blocks: [
         {
           id: 'bench',
           label: '笔刷工作台',
           title: 'Krita 引擎笔刷工作台',
-          body: '完整接入 Krita 笔刷渲染核心，支持生成式矢量笔尖、贴图笔尖库、默认/高斯/柔和羽化算法、圆度与罗盘旋转调节，并在右侧离线试画板实时预览笔触效果。',
+          body: '完整接入 Krita 笔刷渲染核心，支持生成式矢量笔尖、贴图笔尖库、默认/高斯/柔和羽化算法、圆度与罗盘旋转调节，并在右侧离线试画板实时预览笔触效果',
           tags: ['生成式矢量笔尖', '贴图笔尖库', '三种边缘羽化', '右侧实时试画板'],
           alt: '笔刷工作台界面，左侧为笔尖外形与参数滑块，右侧为实时试画板'
         },
@@ -75,7 +75,7 @@ export const messages = {
           id: 'pen',
           label: '手写笔适配',
           title: '多品牌手写笔与压感曲线',
-          body: '内置可编辑压感映射曲线与五档预设模板，针对主流 Android 平板手写笔提供按键映射、侧滑手势与触觉震动适配，同时完整兼容标准 Android 触控笔协议。',
+          body: '内置可编辑压感映射曲线与五档预设模板，针对主流 Android 平板手写笔提供按键映射、侧滑手势与触觉震动适配，同时完整兼容标准 Android 触控笔协议',
           tags: [
             'OPPO Pencil 2 Pro',
             'HUAWEI M-Pencil',
@@ -91,7 +91,7 @@ export const messages = {
           id: 'stats',
           label: '创作数据',
           title: '本地创作统计与活跃日历',
-          body: '自动汇总累计作画时长、绘制笔画、作品数量与导出记录，并生成 52 周创作热力日历、常用画幅比例及高频笔刷偏好统计，所有数据仅保存在本地。',
+          body: '自动汇总累计作画时长、绘制笔画、作品数量与导出记录，并生成 52 周创作热力日历、常用画幅比例及高频笔刷偏好统计，所有数据仅保存在本地',
           tags: ['累计时长与笔画', '52 周活跃热力日历', '常用画幅比例', '高频笔刷排行'],
           alt: '创作数据与成就页，展示累计作画时长、总笔画、52 周活跃热力日历与常用画笔统计'
         }
@@ -99,78 +99,78 @@ export const messages = {
     },
     toolkit: {
       title: '自由排布的悬浮快捷窗口',
-      sub: '参考窗、取色器、图层面板与常用笔刷条均可独立悬浮停靠，按绘画习惯随时呼出或收起。',
+      sub: '参考窗、取色器、图层面板与常用笔刷条均可独立悬浮停靠，按绘画习惯随时呼出或收起',
       showcase: {
         alt: 'ReveriePaint 画布上同时悬浮展开参考窗、HSV 与 OKLCH 取色窗口、图层面板与快捷笔刷栏'
       },
       colors: [
         {
           title: '悬浮参考窗',
-          desc: '支持载入外部高分辨率参考图，也支持实时镜像投影当前主画布；可自由拖曳位置、双指缩放与独立锁定。'
+          desc: '支持载入外部高分辨率参考图，也支持实时镜像投影当前主画布；可自由拖曳位置、双指缩放与独立锁定'
         },
         {
           title: '多模式悬浮取色',
-          desc: '支持经典 HSV 色轮与感知亮度均匀的 OKLCH 切片/色轮/滑块同屏呼出，并内置色彩调和与 3D 受光球。'
+          desc: '支持经典 HSV 色轮与感知亮度均匀的 OKLCH 切片/色轮/滑块同屏呼出，并内置色彩调和与 3D 受光球'
         },
         {
           title: '浮动图层面板',
-          desc: '将图层管理、图层组嵌套、剪贴蒙版、Alpha 锁定与 25 种混合模式收敛在轻量浮窗内，用完即收。'
+          desc: '将图层管理、图层组嵌套、剪贴蒙版、Alpha 锁定与 25 种混合模式收敛在轻量浮窗内，用完即收'
         },
         {
           title: '快捷工具与笔刷条',
-          desc: '支持自定义 28 个常用工具槽位与笔刷快捷条贴边悬浮，单手即可快速切换笔刷、橡皮、吸管与套索。'
+          desc: '支持自定义 28 个常用工具槽位与笔刷快捷条贴边悬浮，单手即可快速切换笔刷、橡皮、吸管与套索'
         }
       ],
       specsTitle: '底层架构与核心细节',
-      specsSub: '围绕 Android 平板性能与离线创作可靠性构建。',
+      specsSub: '围绕 Android 平板性能与离线创作可靠性构建',
       specs: [
         {
           title: '动态稀疏瓦片图层',
-          desc: '按需分配瓦片内存，百层大尺寸画布依然保持流畅响应；完整支持剪贴蒙版、Alpha 锁定与 25 种混合模式。'
+          desc: '按需分配瓦片内存，百层大尺寸画布依然保持流畅响应；完整支持剪贴蒙版、Alpha 锁定与 25 种混合模式'
         },
         {
           title: '35 种实时无损滤镜',
-          desc: '覆盖色彩调整、高斯与动态模糊、边缘增强、通道映射及空间变形，所有滤镜均支持实时画布预览。'
+          desc: '覆盖色彩调整、高斯与动态模糊、边缘增强、通道映射及空间变形，所有滤镜均支持实时画布预览'
         },
         {
           title: '逐帧动画时间轴',
-          desc: '内置逐帧手绘动画轨道与洋葱皮透视辅助，可直接完成动画草稿绘制与预览。'
+          desc: '内置逐帧手绘动画轨道与洋葱皮透视辅助，可直接完成动画草稿绘制与预览'
         },
         {
           title: '事件流延时回放',
-          desc: '以极低内存开销记录笔迹、图层与滤镜演变，随 .revp 工程完整归档，支持 0.5x–4x 倍速拖动回放。'
+          desc: '以极低内存开销记录笔迹、图层与滤镜演变，随 .revp 工程完整归档，支持 0.5x–4x 倍速拖动回放'
         },
         {
           title: '触控手势与纸感反馈',
-          desc: '支持双指平移缩放旋转、双指轻点撤销、三指重做、长按吸色，以及纸面摩擦音效与压感震动反馈。'
+          desc: '支持双指平移缩放旋转、双指轻点撤销、三指重做、长按吸色，以及纸面摩擦音效与压感震动反馈'
         },
         {
           title: '独立离线工程',
-          desc: '全部数据打包为独立 .revp 文件保存在本地，支持后台多档自动保存与意外恢复，完全离线运行。'
+          desc: '全部数据打包为独立 .revp 文件保存在本地，支持后台多档自动保存与意外恢复，完全离线运行'
         }
       ]
     },
     origin: {
       title: '设计原则',
-      sub: '专注数字绘画本身，不以移动端为由削减核心功能。',
+      sub: '专注数字绘画本身，不以移动端为由削减核心功能',
       pillars: [
         {
           title: '保留桌面级参数',
-          desc: '完整移植 Krita 物理颜料计算与多维度笔刷设置，让画师在 Android 平板上同样拥有精准的笔触与图层控制。'
+          desc: '完整移植 Krita 物理颜料计算与多维度笔刷设置，让画师在 Android 平板上同样拥有精准的笔触与图层控制'
         },
         {
           title: '完全离线，零广告内购',
-          desc: '无开屏广告、无会员订阅、不收集任何画作或隐私数据，断网环境下依然可正常新建、编辑与导出工程。'
+          desc: '无开屏广告、无会员订阅、不收集任何画作或隐私数据，断网环境下依然可正常新建、编辑与导出工程'
         },
         {
           title: 'GPL-3.0 开放源码',
-          desc: '应用源码与 .revp 工程归档格式全部开源，遵循 GPL-3.0 协议开放给所有创作者与开发者。'
+          desc: '应用源码与 .revp 工程归档格式全部开源，遵循 GPL-3.0 协议开放给所有创作者与开发者'
         }
       ]
     },
     get: {
       title: '下载 ReveriePaint',
-      sub: '完全免费开源，支持 Android 7.0 及以上设备（64 位 / 32 位）。',
+      sub: '完全免费开源，支持 Android 7.0 及以上设备（64 位 / 32 位）',
       specLine: 'Android 7.0+ (API 24) · arm64-v8a / armeabi-v7a · GPL-3.0 开源协议',
       primaryLinks: [
         { text: '极速下载 APK', href: '/download/', primary: true },
@@ -183,10 +183,120 @@ export const messages = {
       copyQQ: '复制群号 729283213',
       copiedQQ: '已复制 729283213',
       joinQQ: '加入 QQ 群',
+      copyCommunity: '复制群号 729283213',
+      copiedCommunity: '已复制 729283213',
+      joinCommunity: '加入 QQ 群',
       sourceTitle: '开源与贡献',
       sourceBody: '基于 Kotlin、Jetpack Compose 与 Krita C++ 内核开发，欢迎提交 Issue 或 PR',
       repoLink: 'GitHub 仓库',
       issueLink: '提交 Issue'
+    },
+    download: {
+      breadcrumbCurrent: '下载',
+      headerLabel: '下载',
+      title: '下载 ReveriePaint 最新版',
+      sub: '专为 Android 平板与手机打造的原生专业数字绘画工具，搭载 Krita C++ 核心图像处理内核，提供官方原源与 gh-proxy 国内极速直链下载',
+      latestPill: '正式版',
+      specs: {
+        size: '安装包大小',
+        date: '发布日期',
+        minSystem: '最低系统',
+        arch: '适配架构',
+        license: '开源协议'
+      },
+      arch: {
+        title: '选择设备芯片架构',
+        hint: '64 位主流推荐 · 32 位老旧兼容',
+        arm64Name: '64 位 (ARM64-v8a)',
+        arm64Badge: '主流推荐',
+        arm64Desc: '适用于绝大多数现代 64 位安卓平板与手机',
+        armv7Name: '32 位 (ARMv7)',
+        armv7Badge: '兼容旧机',
+        armv7Desc: '适用于老旧 32 位设备、特定系统或墨水屏平板',
+        armv7Note: '下个里程碑版本起正式自动随 Release 分发'
+      },
+      proxy: {
+        title: '选择下载通道与加速镜像',
+        hint: '默认官方源 · 支持一键切换 gh-proxy 加速镜像',
+        nodes: {
+          direct: {
+            name: 'GitHub 官方源',
+            badge: '默认官方',
+            desc: 'GitHub 官方原始发布直链'
+          },
+          ghProxyCom: {
+            name: 'gh-proxy.com',
+            badge: '国内加速',
+            desc: 'gh-proxy 骨干镜像加速，国内免翻墙满速直连'
+          },
+          ghproxyNet: {
+            name: 'ghproxy.net',
+            badge: '备用镜像',
+            desc: '高带宽镜像备用加速节点'
+          },
+          ghProxyOrg: {
+            name: 'gh-proxy.org',
+            badge: '多线加速',
+            desc: '多线路负载均衡加速节点'
+          }
+        }
+      },
+      actions: {
+        downloadNow: '立即高速下载 APK',
+        officialSource: 'GitHub 官方源',
+        copyLink: '复制下载直链',
+        copiedLink: '已复制直链',
+        armv7UnavailableTitle: '当前版本暂未开放 32 位在线下载',
+        armv7UnavailableSub: '底层构建与 CI 自动化已就绪，将于下个里程碑版本起正式随 Release 发布',
+        switchArm64: '切换至 64 位版本',
+        urlLabel: '当前调用链接'
+      },
+      channels: {
+        label: '备用渠道',
+        title: '备用与多元分流渠道',
+        sub: '若上述通道下载受限，可通过以下途径高速获取应用包与最新构建',
+        mirrorTitle: 'Mirror酱 国内镜像',
+        mirrorDesc: '专为大陆安卓用户打造的开源软件托管镜像，国内云服务器高速节点直连',
+        mirrorCta: '前往 Mirror酱',
+        qqTitle: 'QQ 群文件',
+        qqDesc: '群号 729283213，群文件保存历史版本安装包、笔刷预设包与内测构建',
+        qqCopy: '复制群号 729283213',
+        qqCopied: '已复制群号',
+        qqJoin: '一键加群',
+        discordTitle: 'Discord 社区',
+        discordDesc: '加入官方 Discord 服务器交流平板绘画工作流、笔刷预设与反馈建议',
+        discordCopy: '复制 Discord 邀请',
+        discordCopied: '已复制邀请链接',
+        discordJoin: '加入 Discord',
+        githubTitle: 'GitHub Releases',
+        githubDesc: '历史里程碑版本、源码压缩包与完整提交记录都在这里',
+        githubCta: '浏览 Releases'
+      },
+      changelog: {
+        label: '更新日志',
+        titleSuffix: '版本特性详情',
+        sub: '本次构建的改动明细',
+        defaultGroup: '更新内容'
+      },
+      faq: {
+        label: '安装说明',
+        title: '安装与使用常见问题',
+        sub: '首次安装与启动前后常被问到的问题',
+        items: [
+          {
+            q: '系统提示「未在应用商店收录」或安全警告？',
+            a: 'ReveriePaint 是由社区推动的纯开源非营利项目，未向各家应用市场支付上架年费与认证费；在系统拦截页面点击「继续安装」，或在设置中退出「纯净模式」即可，代码全量开源于 GitHub，无广告、无内购、无后台追踪'
+          },
+          {
+            q: '手写笔压感与防误触如何设置？',
+            a: '首次启动后进入「设置 - 手写笔与压感」校准压感过渡曲线，作画时打开快捷工具栏的「禁用画布触控」，主画布只响应笔尖，手指留给双指缩放与画布旋转'
+          },
+          {
+            q: '如何更新到后续新版本？',
+            a: '直接下载新版 APK 覆盖安装即可，画作、图层、笔刷收藏与工程文件都会保留，也可以在应用内「关于」里检查最新发布'
+          }
+        ]
+      }
     },
     footer: {
       tagline: 'Android 原生数字绘画',
@@ -236,7 +346,7 @@ export const messages = {
     hero: {
       titleLine1: '把桌面級圖像核心，',
       titleLine2: '裝進安卓平板',
-      sub: '基於 Krita C++ 原生圖像引擎開發，提供 240+ 官方筆刷預設、動態稀疏瓦片圖層、多品牌手寫筆壓感調校與事件流延時回放。遵循 GPL-3.0 協議免費開源，無廣告與內購。',
+      sub: '基於 Krita C++ 原生圖像引擎開發，提供 240+ 官方筆刷預設、動態稀疏瓦片圖層、多品牌手寫筆壓感調校與事件流延時回放，遵循 GPL-3.0 協議免費開源，無廣告與內購',
       downloadApk: '下載 APK',
       docs: '使用手冊',
       source: 'GitHub',
@@ -245,13 +355,13 @@ export const messages = {
     },
     features: {
       title: '專業創作工作流',
-      sub: '保留桌面級參數與筆刷控制權，針對 Android 平板觸控與手寫筆互動深度適配。',
+      sub: '保留桌面級參數與筆刷控制權，針對 Android 平板觸控與手寫筆互動深度適配',
       blocks: [
         {
           id: 'bench',
           label: '筆刷工作台',
           title: 'Krita 引擎筆刷工作台',
-          body: '完整接入 Krita 筆刷渲染核心，支援生成式向量筆尖、貼圖筆尖庫、預設/高斯/柔和羽化演算法、圓度與羅盤旋轉調節，並在右側離線試畫板即時預覽筆觸效果。',
+          body: '完整接入 Krita 筆刷渲染核心，支援生成式向量筆尖、貼圖筆尖庫、預設/高斯/柔和羽化演算法、圓度與羅盤旋轉調節，並在右側離線試畫板即時預覽筆觸效果',
           tags: ['生成式向量筆尖', '貼圖筆尖庫', '三種邊緣羽化', '右側即時試畫板'],
           alt: '筆刷工作台介面，左側為筆尖外形與參數滑桿，右側為即時試畫板'
         },
@@ -259,7 +369,7 @@ export const messages = {
           id: 'pen',
           label: '手寫筆適配',
           title: '多品牌手寫筆與壓感曲線',
-          body: '內建可編輯壓感映射曲線與五檔預設範本，針對主流 Android 平板手寫筆提供按鍵映射、側滑手勢與觸覺震動適配，同時完整相容標準 Android 觸控筆協議。',
+          body: '內建可編輯壓感映射曲線與五檔預設範本，針對主流 Android 平板手寫筆提供按鍵映射、側滑手勢與觸覺震動適配，同時完整相容標準 Android 觸控筆協議',
           tags: [
             'OPPO Pencil 2 Pro',
             'HUAWEI M-Pencil',
@@ -275,7 +385,7 @@ export const messages = {
           id: 'stats',
           label: '創作數據',
           title: '本地創作統計與活躍日曆',
-          body: '自動彙整累計作畫時長、繪製筆畫、作品數量與匯出紀錄，並產生 52 週創作熱力日曆、常用畫幅比例及高頻筆刷偏好統計，所有資料僅儲存在本地。',
+          body: '自動彙整累計作畫時長、繪製筆畫、作品數量與匯出紀錄，並產生 52 週創作熱力日曆、常用畫幅比例及高頻筆刷偏好統計，所有資料僅儲存在本地',
           tags: ['累計時長與筆畫', '52 週活躍熱力日曆', '常用畫幅比例', '高頻筆刷排行'],
           alt: '創作數據與成就頁，展示累計作畫時長、總筆畫、52 週活躍熱力日曆與常用畫筆統計'
         }
@@ -283,78 +393,78 @@ export const messages = {
     },
     toolkit: {
       title: '自由排布的懸浮快捷視窗',
-      sub: '參考窗、取色器、圖層面板與常用筆刷條皆可獨立懸浮停靠，依繪畫習慣隨時呼出或收起。',
+      sub: '參考窗、取色器、圖層面板與常用筆刷條皆可獨立懸浮停靠，依繪畫習慣隨時呼出或收起',
       showcase: {
         alt: 'ReveriePaint 畫布上同時懸浮展開參考窗、HSV 與 OKLCH 取色視窗、圖層面板與快捷筆刷欄'
       },
       colors: [
         {
           title: '懸浮參考窗',
-          desc: '支援載入外部高解析度參考圖，也支援即時鏡像投影目前主畫布；可自由拖曳位置、雙指縮放與獨立鎖定。'
+          desc: '支援載入外部高解析度參考圖，也支援即時鏡像投影目前主畫布；可自由拖曳位置、雙指縮放與獨立鎖定'
         },
         {
           title: '多模式懸浮取色',
-          desc: '支援經典 HSV 色輪與感知亮度均勻的 OKLCH 切片/色輪/滑桿同屏呼出，並內建色彩調和與 3D 受光球。'
+          desc: '支援經典 HSV 色輪與感知亮度均勻的 OKLCH 切片/色輪/滑桿同屏呼出，並內建色彩調和與 3D 受光球'
         },
         {
           title: '浮動圖層面板',
-          desc: '將圖層管理、圖層群組嵌套、剪貼蒙版、Alpha 鎖定與 25 種混合模式收斂在輕量浮窗內，用完即收。'
+          desc: '將圖層管理、圖層群組嵌套、剪貼蒙版、Alpha 鎖定與 25 種混合模式收斂在輕量浮窗內，用完即收'
         },
         {
           title: '快捷工具與筆刷條',
-          desc: '支援自訂 28 個常用工具槽位與筆刷快捷條貼邊懸浮，單手即可快速切換筆刷、橡皮、吸管與套索。'
+          desc: '支援自訂 28 個常用工具槽位與筆刷快捷條貼邊懸浮，單手即可快速切換筆刷、橡皮、吸管與套索'
         }
       ],
       specsTitle: '底層架構與核心細節',
-      specsSub: '圍繞 Android 平板效能與離線創作可靠性建構。',
+      specsSub: '圍繞 Android 平板效能與離線創作可靠性建構',
       specs: [
         {
           title: '動態稀疏瓦片圖層',
-          desc: '依需求分配瓦片記憶體，百層大尺寸畫布依然保持流暢響應；完整支援剪貼蒙版、Alpha 鎖定與 25 種混合模式。'
+          desc: '依需求分配瓦片記憶體，百層大尺寸畫布依然保持流暢響應；完整支援剪貼蒙版、Alpha 鎖定與 25 種混合模式'
         },
         {
           title: '35 種即時無損濾鏡',
-          desc: '涵蓋色彩調整、高斯與動態模糊、邊緣增強、色版映射及空間變形，所有濾鏡皆支援即時畫布預覽。'
+          desc: '涵蓋色彩調整、高斯與動態模糊、邊緣增強、色版映射及空間變形，所有濾鏡皆支援即時畫布預覽'
         },
         {
           title: '逐幀動畫時間軸',
-          desc: '內建逐幀手繪動畫軌道與洋蔥皮透視輔助，可直接完成動畫草稿繪製與預覽。'
+          desc: '內建逐幀手繪動畫軌道與洋蔥皮透視輔助，可直接完成動畫草稿繪製與預覽'
         },
         {
           title: '事件流延時回放',
-          desc: '以極低記憶體開銷記錄筆跡、圖層與濾鏡演變，隨 .revp 工程完整歸檔，支援 0.5x–4x 倍速拖動回放。'
+          desc: '以極低記憶體開銷記錄筆跡、圖層與濾鏡演變，隨 .revp 工程完整歸檔，支援 0.5x–4x 倍速拖動回放'
         },
         {
           title: '觸控手勢與紙感反饋',
-          desc: '支援雙指平移縮放旋轉、雙指輕點復原、三指重做、長按吸色，以及紙面摩擦音效與壓感震動反饋。'
+          desc: '支援雙指平移縮放旋轉、雙指輕點復原、三指重做、長按吸色，以及紙面摩擦音效與壓感震動反饋'
         },
         {
           title: '獨立離線工程',
-          desc: '全部資料打包為獨立 .revp 檔案儲存在本地，支援後台多檔自動儲存與意外恢復，完全離線運行。'
+          desc: '全部資料打包為獨立 .revp 檔案儲存在本地，支援後台多檔自動儲存與意外恢復，完全離線運行'
         }
       ]
     },
     origin: {
       title: '設計原則',
-      sub: '專注數位繪畫本身，不以行動端為由削減核心能力。',
+      sub: '專注數位繪畫本身，不以行動端為由削減核心能力',
       pillars: [
         {
           title: '保留桌面級參數',
-          desc: '完整移植 Krita 物理顏料計算與多維度筆刷設定，讓畫師在 Android 平板上同樣擁有精準的筆觸與圖層控制。'
+          desc: '完整移植 Krita 物理顏料計算與多維度筆刷設定，讓畫師在 Android 平板上同樣擁有精準的筆觸與圖層控制'
         },
         {
           title: '完全離線，零廣告內購',
-          desc: '無開屏廣告、無會員訂閱、不收集任何畫作或隱私資料，斷網環境下依然可正常新增、編輯與匯出工程。'
+          desc: '無開屏廣告、無會員訂閱、不收集任何畫作或隱私資料，斷網環境下依然可正常新增、編輯與匯出工程'
         },
         {
           title: 'GPL-3.0 開放源碼',
-          desc: '應用源碼與 .revp 工程歸檔格式全部開源，遵循 GPL-3.0 協議開放給所有創作者與開發者。'
+          desc: '應用源碼與 .revp 工程歸檔格式全部開源，遵循 GPL-3.0 協議開放給所有創作者與開發者'
         }
       ]
     },
     get: {
       title: '下載 ReveriePaint',
-      sub: '完全免費開源，支援 Android 7.0 及以上裝置（64 位元 / 32 位元）。',
+      sub: '完全免費開源，支援 Android 7.0 及以上裝置（64 位元 / 32 位元）',
       specLine: 'Android 7.0+ (API 24) · arm64-v8a / armeabi-v7a · GPL-3.0 開源協議',
       primaryLinks: [
         { text: '極速下載 APK', href: '/download/', primary: true },
@@ -367,10 +477,120 @@ export const messages = {
       copyQQ: '複製群號 729283213',
       copiedQQ: '已複製 729283213',
       joinQQ: '加入 QQ 群',
+      copyCommunity: '複製群號 729283213',
+      copiedCommunity: '已複製 729283213',
+      joinCommunity: '加入 QQ 群',
       sourceTitle: '開源與貢獻',
       sourceBody: '基於 Kotlin、Jetpack Compose 與 Krita C++ 核心開發，歡迎提交 Issue 或 PR',
       repoLink: 'GitHub 倉庫',
       issueLink: '提交 Issue'
+    },
+    download: {
+      breadcrumbCurrent: '下載',
+      headerLabel: '下載',
+      title: '下載 ReveriePaint 最新版',
+      sub: '專為 Android 平板與手機打造的原生專業數位繪畫工具，搭載 Krita C++ 核心圖像處理引擎，提供官方原源與 gh-proxy 國內極速直連下載',
+      latestPill: '正式版',
+      specs: {
+        size: '安裝包大小',
+        date: '發佈日期',
+        minSystem: '最低系統',
+        arch: '適配架構',
+        license: '開源協議'
+      },
+      arch: {
+        title: '選擇裝置晶片架構',
+        hint: '64 位元主流推薦 · 32 位元舊機相容',
+        arm64Name: '64 位元 (ARM64-v8a)',
+        arm64Badge: '主流推薦',
+        arm64Desc: '適用於絕大多數現代 64 位元安卓平板與手機',
+        armv7Name: '32 位元 (ARMv7)',
+        armv7Badge: '相容舊機',
+        armv7Desc: '適用於老舊 32 位元裝置、特定系統或墨水屏平板',
+        armv7Note: '下個里程碑版本起正式自動隨 Release 分發'
+      },
+      proxy: {
+        title: '選擇下載通道與加速鏡像',
+        hint: '預設官方源 · 支援一鍵切換 gh-proxy 加速鏡像',
+        nodes: {
+          direct: {
+            name: 'GitHub 官方源',
+            badge: '預設官方',
+            desc: 'GitHub 官方原始發佈直鏈'
+          },
+          ghProxyCom: {
+            name: 'gh-proxy.com',
+            badge: '國內加速',
+            desc: 'gh-proxy 骨幹鏡像加速，國內免翻牆滿速直連'
+          },
+          ghproxyNet: {
+            name: 'ghproxy.net',
+            badge: '備用鏡像',
+            desc: '高頻寬鏡像備用加速節點'
+          },
+          ghProxyOrg: {
+            name: 'gh-proxy.org',
+            badge: '多線加速',
+            desc: '多線路負載均衡加速節點'
+          }
+        }
+      },
+      actions: {
+        downloadNow: '立即高速下載 APK',
+        officialSource: 'GitHub 官方源',
+        copyLink: '複製下載直鏈',
+        copiedLink: '已複製直鏈',
+        armv7UnavailableTitle: '目前版本暫未開放 32 位元線上瀏覽下載',
+        armv7UnavailableSub: '底層建置與 CI 自動化已就緒，將於下個里程碑版本起正式隨 Release 發佈',
+        switchArm64: '切換至 64 位元版本',
+        urlLabel: '目前調用連結'
+      },
+      channels: {
+        label: '備用渠道',
+        title: '備用與多元分流渠道',
+        sub: '若上述通道下載受限，可透過以下途徑高速取得應用包與最新建置',
+        mirrorTitle: 'Mirror醬 國內鏡像',
+        mirrorDesc: '專為大陸安卓用戶打造的開源軟體託管鏡像，國內雲伺服器高速節點直連',
+        mirrorCta: '前往 Mirror醬',
+        qqTitle: 'QQ 群檔案',
+        qqDesc: '群號 729283213，群檔案保存歷史版本安裝包、筆刷預設包與內測建置',
+        qqCopy: '複製群號 729283213',
+        qqCopied: '已複製群號',
+        qqJoin: '一鍵加群',
+        discordTitle: 'Discord 社群',
+        discordDesc: '加入官方 Discord 伺服器交流平板繪畫工作流、筆刷預設與回饋建議',
+        discordCopy: '複製 Discord 邀請',
+        discordCopied: '已複製邀請連結',
+        discordJoin: '加入 Discord',
+        githubTitle: 'GitHub Releases',
+        githubDesc: '歷史里程碑版本、原始碼壓縮包與完整提交紀錄都在這裡',
+        githubCta: '瀏覽 Releases'
+      },
+      changelog: {
+        label: '更新日誌',
+        titleSuffix: '版本特性詳情',
+        sub: '本次建置的改動明細',
+        defaultGroup: '更新內容'
+      },
+      faq: {
+        label: '安裝說明',
+        title: '安裝與使用常見問題',
+        sub: '首次安裝與啟動前後常被問到的問題',
+        items: [
+          {
+            q: '系統提示「未在應用商店收錄」或安全警告？',
+            a: 'ReveriePaint 是由社群推動的純開源非營利專案，未向各家應用市場支付上架年費與認證費；在系統攔截頁面點擊「繼續安裝」，或在設定中退出「純淨模式」即可，程式碼全量開源於 GitHub，無廣告、無內購、無後台追蹤'
+          },
+          {
+            q: '手寫筆壓感與防誤觸如何設定？',
+            a: '首次啟動後進入「設定 - 手寫筆與壓感」校準壓感過渡曲線，作畫時打開快捷工具列的「停用畫布觸控」，主畫布只回應筆尖，手指留給雙指縮放與畫布旋轉'
+          },
+          {
+            q: '如何更新到後續新版本？',
+            a: '直接下載新版 APK 覆蓋安裝即可，畫作、圖層、筆刷收藏與工程檔案都會保留，也可以在應用內「關於」裡檢查最新發佈'
+          }
+        ]
+      }
     },
     footer: {
       tagline: 'Android 原生數位繪畫',
@@ -398,7 +618,7 @@ export const messages = {
     },
     docsNotice: {
       title: '語言提示',
-      text: '詳細手冊正文目前主要以簡體中文編寫，繁體在地化與術語對照正在整理中。建議可搭配瀏覽器內建翻譯工具閱讀',
+      text: '詳細手冊正文目前主要以簡體中文編寫，繁體在地化與術語對照正在整理中，建議可搭配瀏覽器內建翻譯工具閱讀',
       dismiss: '知道了'
     }
   },
@@ -544,17 +764,93 @@ export const messages = {
         { text: 'Fast Download APK', href: '/download/', primary: true },
         { text: 'Documentation', href: '/docs/' },
         { text: 'GitHub Releases', href: 'https://github.com/LanRhyme/ReveriePaint/releases' },
-        { text: 'MirrorChyan', href: 'https://mirrorchyan.com/zh/projects?rid=ReveriePaint&os=android' }
+        { text: 'Discord Community', href: 'https://discord.gg/METJeXY92t' }
       ],
       communityTitle: 'Creator Community',
-      communityBody: 'QQ Group 729283213 · Share tablet workflows, brush presets, and feedback',
-      copyQQ: 'Copy QQ ID 729283213',
-      copiedQQ: 'Copied 729283213',
-      joinQQ: 'Join QQ Group',
+      communityBody: 'Join our Discord server to share tablet workflows, brush presets, and feedback',
+      copyQQ: 'Copy Discord Invite',
+      copiedQQ: 'Invite Link Copied',
+      joinQQ: 'Join Discord',
+      copyCommunity: 'Copy Discord Invite',
+      copiedCommunity: 'Invite Link Copied',
+      joinCommunity: 'Join Discord',
       sourceTitle: 'Source & Contributing',
       sourceBody: 'Built with Kotlin, Jetpack Compose, and Krita C++. Issues and pull requests are welcome',
       repoLink: 'GitHub Repository',
       issueLink: 'Submit Issue'
+    },
+    download: {
+      breadcrumbCurrent: 'Download',
+      headerLabel: 'Download',
+      title: 'Download ReveriePaint',
+      sub: 'Native professional digital painting app for Android tablets and phones. Powered by the Krita C++ raster core with official GitHub Releases APK downloads.',
+      latestPill: 'Latest',
+      specs: {
+        size: 'Package Size',
+        date: 'Release Date',
+        minSystem: 'Min System',
+        arch: 'Architecture',
+        license: 'License'
+      },
+      arch: {
+        title: 'Select Chip Architecture',
+        hint: 'ARM64-v8a for modern devices · ARMv7 for legacy 32-bit',
+        arm64Name: '64-bit (ARM64-v8a)',
+        arm64Badge: 'Recommended',
+        arm64Desc: 'For modern 64-bit Android tablets & phones',
+        armv7Name: '32-bit (ARMv7)',
+        armv7Badge: 'Legacy',
+        armv7Desc: 'For 32-bit legacy devices or specific systems',
+        armv7Note: 'Available starting next milestone release'
+      },
+      actions: {
+        downloadNow: 'Download APK Now',
+        officialSource: 'Official GitHub Release',
+        copyLink: 'Copy Direct Link',
+        copiedLink: 'Copied',
+        armv7UnavailableTitle: '32-bit Build Available in Next Release',
+        armv7UnavailableSub: 'Support will be officially integrated from next milestone release',
+        switchArm64: 'Switch to 64-bit Build',
+        urlLabel: 'Download Link'
+      },
+      channels: {
+        label: 'Channels',
+        title: 'Community & Source Channels',
+        sub: 'Join our Discord community or browse historical milestone builds on GitHub Releases.',
+        discordTitle: 'Discord Community',
+        discordDesc: 'Join the official Discord server to discuss tablet workflows, share brush presets, and send feedback.',
+        discordCopy: 'Copy Discord Invite',
+        discordCopied: 'Invite Copied',
+        discordJoin: 'Join Discord',
+        githubTitle: 'GitHub Releases',
+        githubDesc: 'All historical milestone APKs, source archives, and full commit logs are published here.',
+        githubCta: 'Browse Releases'
+      },
+      changelog: {
+        label: 'Release Notes',
+        titleSuffix: 'Changelog',
+        sub: 'What changed in this build.',
+        defaultGroup: 'Updates'
+      },
+      faq: {
+        label: 'Install',
+        title: 'Installation FAQ',
+        sub: 'Common questions before first launch.',
+        items: [
+          {
+            q: 'Why does Android show an unknown-app or Play Protect warning?',
+            a: 'ReveriePaint is a pure community-driven open-source project not distributed through commercial app stores. Tap "Install anyway" or allow installs from this source. Full source code is public on GitHub with zero ads, IAPs, or tracking.'
+          },
+          {
+            q: 'How do I configure stylus pressure and palm rejection?',
+            a: 'After launching, open "Settings - Stylus & Pressure" to calibrate your pressure curve. Toggle "Disable Canvas Touch" in the quick toolbar while painting so the canvas responds only to your stylus while fingers pan, zoom, and rotate.'
+          },
+          {
+            q: 'How do I update to a newer version?',
+            a: 'Simply download and install the new APK directly over your existing installation. Your artworks, layers, favorite brushes, and .revp projects remain untouched.'
+          }
+        ]
+      }
     },
     footer: {
       tagline: 'Native Android Digital Painting',
@@ -563,8 +859,7 @@ export const messages = {
         { label: 'Documentation', href: '/docs/' },
         { label: 'GitHub', href: 'https://github.com/LanRhyme/ReveriePaint' },
         { label: 'Releases', href: 'https://github.com/LanRhyme/ReveriePaint/releases' },
-        { label: 'MirrorChyan Download', href: 'https://mirrorchyan.com/zh/projects?rid=ReveriePaint&os=android' },
-        { label: 'QQ Group 729283213', href: 'https://qm.qq.com/q/729283213' },
+        { label: 'Discord', href: 'https://discord.gg/METJeXY92t' },
         { label: 'Issues & Feedback', href: 'https://github.com/LanRhyme/ReveriePaint/issues' },
         { label: 'GPL‑3.0 License', href: 'https://www.gnu.org/licenses/gpl-3.0.html' }
       ],
@@ -577,8 +872,8 @@ export const messages = {
       home: 'Home',
       toc: 'Contents',
       collapse: 'Collapse',
-      copiedGroup: 'Copied Group ID',
-      qqGroup: 'QQ Group 729283213'
+      copiedGroup: 'Invite Copied',
+      qqGroup: 'Discord'
     },
     docsNotice: {
       title: 'Language Notice',
@@ -725,20 +1020,96 @@ export const messages = {
       sub: '完全無料・オープンソース。Android 7.0 以上（64-bit / 32-bit）に対応しています。',
       specLine: 'Android 7.0+ (API 24) · arm64-v8a / armeabi-v7a · GPL-3.0 ライセンス',
       primaryLinks: [
-        { text: 'APK を高速ダウンロード', href: '/download/', primary: true },
+        { text: 'APK をダウンロード', href: '/download/', primary: true },
         { text: 'ドキュメント', href: '/docs/' },
         { text: 'GitHub Releases', href: 'https://github.com/LanRhyme/ReveriePaint/releases' },
-        { text: 'MirrorChyan', href: 'https://mirrorchyan.com/zh/projects?rid=ReveriePaint&os=android' }
+        { text: 'Discord コミュニティ', href: 'https://discord.gg/METJeXY92t' }
       ],
-      communityTitle: 'クリエイター交流グループ',
-      communityBody: 'QQ グループ 729283213 · 描き味の相談、ブラシ設定の共有、フィードバックはこちら',
-      copyQQ: '番号をコピー 729283213',
-      copiedQQ: 'コピーしました 729283213',
-      joinQQ: 'グループに参加',
+      communityTitle: 'クリエイターコミュニティ',
+      communityBody: 'Discord サーバーに参加して、描き味の相談やブラシ設定の共有、フィードバックを交換しましょう',
+      copyQQ: '招待リンクをコピー',
+      copiedQQ: 'コピーしました',
+      joinQQ: 'Discord に参加',
+      copyCommunity: '招待リンクをコピー',
+      copiedCommunity: 'コピーしました',
+      joinCommunity: 'Discord に参加',
       sourceTitle: 'ソースコードと貢献',
       sourceBody: 'Kotlin・Jetpack Compose・Krita C++ コアで構築。Issue や PR を歓迎します',
       repoLink: 'GitHub リポジトリ',
       issueLink: 'Issue を投稿'
+    },
+    download: {
+      breadcrumbCurrent: 'ダウンロード',
+      headerLabel: 'ダウンロード',
+      title: 'ReveriePaint をダウンロード',
+      sub: 'Android タブレットとスマートフォン向けに設計されたネイティブデジタルペイントアプリ。Krita C++ 画像処理コアを搭載し、GitHub Releases 公式ビルドを直接配布しています。',
+      latestPill: '正式版',
+      specs: {
+        size: 'ファイルサイズ',
+        date: '公開日',
+        minSystem: '対応 OS',
+        arch: '対応アーキテクチャ',
+        license: 'ライセンス'
+      },
+      arch: {
+        title: 'チップアーキテクチャを選択',
+        hint: '現行 64-bit 端末には ARM64-v8a · 32-bit 旧機種には ARMv7',
+        arm64Name: '64-bit (ARM64-v8a)',
+        arm64Badge: '推奨',
+        arm64Desc: 'ほとんどの現行 64-bit Android タブレット・スマートフォン向け',
+        armv7Name: '32-bit (ARMv7)',
+        armv7Badge: '旧機種向け',
+        armv7Desc: '32-bit の旧端末や特定システム向け',
+        armv7Note: '次期マイルストーン版より正式配布予定'
+      },
+      actions: {
+        downloadNow: 'APK を今すぐダウンロード',
+        officialSource: 'GitHub 公式リリース',
+        copyLink: '直リンクをコピー',
+        copiedLink: 'コピーしました',
+        armv7UnavailableTitle: '現在のリリースでは 32-bit 版は未公開です',
+        armv7UnavailableSub: 'ビルドと CI 自動化は準備済みで、次期マイルストーンより正式公開されます',
+        switchArm64: '64-bit 版に切り替え',
+        urlLabel: 'ダウンロード URL'
+      },
+      channels: {
+        label: 'チャネル',
+        title: 'コミュニティと配布元',
+        sub: '公式 Discord コミュニティへの参加や、GitHub Releases での過去バージョン閲覧が可能です。',
+        discordTitle: 'Discord コミュニティ',
+        discordDesc: '公式 Discord サーバーでタブレットの描き味相談、ブラシ設定の共有、フィードバックを行えます。',
+        discordCopy: '招待リンクをコピー',
+        discordCopied: 'コピーしました',
+        discordJoin: 'Discord に参加',
+        githubTitle: 'GitHub Releases',
+        githubDesc: '過去のマイルストーン APK、ソースアーカイブ、変更履歴をすべて公開しています。',
+        githubCta: 'Releases を見る'
+      },
+      changelog: {
+        label: 'リリースノート',
+        titleSuffix: '変更点',
+        sub: 'このビルドでの主な更新内容',
+        defaultGroup: '更新内容'
+      },
+      faq: {
+        label: 'インストール',
+        title: 'インストールと利用に関する FAQ',
+        sub: '初回起動前後によくある質問',
+        items: [
+          {
+            q: '「提供元不明のアプリ」やセキュリティ警告が表示される場合は？',
+            a: 'ReveriePaint はコミュニティ主導の完全オープンソースプロジェクトであり、商用アプリストア経由では配布していません。案内画面で「許可してインストール」を選択してください。ソースコードは GitHub で全公開されており、広告や課金、追跡はありません。'
+          },
+          {
+            q: 'スタイラスの筆圧と誤タッチ防止はどう設定しますか？',
+            a: '初回起動後、「設定 - スタイラスと筆圧」から筆圧カーブを調整できます。作画中はツールバーの「キャンバスタッチ無効」をオンにすると、ペン先のみで描画し指は拡大縮小・回転に使えます。'
+          },
+          {
+            q: '新しいバージョンへのアップデート方法は？',
+            a: '新しい APK をダウンロードしてそのまま上書きインストールしてください。作品、レイヤー、お気に入りブラシ、.revp データはすべて保持されます。'
+          }
+        ]
+      }
     },
     footer: {
       tagline: 'Android ネイティブ デジタルペイント',
@@ -747,8 +1118,7 @@ export const messages = {
         { label: 'ドキュメント', href: '/docs/' },
         { label: 'GitHub', href: 'https://github.com/LanRhyme/ReveriePaint' },
         { label: 'Releases', href: 'https://github.com/LanRhyme/ReveriePaint/releases' },
-        { label: 'MirrorChyan ダウンロード', href: 'https://mirrorchyan.com/zh/projects?rid=ReveriePaint&os=android' },
-        { label: 'QQグループ 729283213', href: 'https://qm.qq.com/q/729283213' },
+        { label: 'Discord', href: 'https://discord.gg/METJeXY92t' },
         { label: 'フィードバック', href: 'https://github.com/LanRhyme/ReveriePaint/issues' },
         { label: 'GPL‑3.0 ライセンス', href: 'https://www.gnu.org/licenses/gpl-3.0.html' }
       ],
@@ -762,7 +1132,7 @@ export const messages = {
       toc: '目次',
       collapse: '閉じる',
       copiedGroup: 'コピーしました',
-      qqGroup: 'QQ グループ 729283213'
+      qqGroup: 'Discord'
     },
     docsNotice: {
       title: '言語についてのご案内',

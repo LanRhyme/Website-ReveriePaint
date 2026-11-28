@@ -8,7 +8,11 @@ import { useI18n } from './composables/useI18n.js'
 import { isFineHoverPointer } from './composables/useGsap.js'
 import { initReveal } from './composables/useReveal.js'
 
-const { t, isEn } = useI18n()
+const { t, isZh } = useI18n()
+
+const DISCORD_URL = 'https://discord.gg/METJeXY92t'
+const QQ_ID = '729283213'
+const QQ_URL = 'https://qm.qq.com/q/729283213'
 
 // 解析 GitHub Release Markdown 正文为结构化分组
 function parseReleaseNotes(body) {
@@ -66,7 +70,7 @@ function parseReleaseNotes(body) {
 
       if (!currentGroup) {
         currentGroup = {
-          title: '更新内容',
+          title: t('download.changelog.defaultGroup'),
           badge: 'NEW',
           type: 'feat',
           items: []
@@ -93,39 +97,39 @@ const changelogGroups = computed(() => {
 })
 const isLoading = ref(false)
 const copied = ref(false)
-const copiedQQ = ref(false)
+const copiedCommunity = ref(false)
 
-// 下载节点列表（默认官方源，并集成 gh-proxy 等加速镜像）
-const PROXY_NODES = [
+// 下载节点列表（仅中文环境提供国内 gh-proxy 加速镜像，默认官方源）
+const PROXY_NODES = computed(() => [
   {
     id: 'direct',
-    name: 'GitHub 官方源',
-    badge: '默认官方',
+    name: t('download.proxy.nodes.direct.name'),
+    badge: t('download.proxy.nodes.direct.badge'),
     prefix: '',
-    desc: 'GitHub 官方原始发布直链'
+    desc: t('download.proxy.nodes.direct.desc')
   },
   {
     id: 'gh-proxy-com',
-    name: 'gh-proxy.com',
-    badge: '国内加速',
+    name: t('download.proxy.nodes.ghProxyCom.name'),
+    badge: t('download.proxy.nodes.ghProxyCom.badge'),
     prefix: 'https://gh-proxy.com/',
-    desc: 'gh-proxy 骨干镜像加速，国内免翻墙满速直连'
+    desc: t('download.proxy.nodes.ghProxyCom.desc')
   },
   {
     id: 'ghproxy-net',
-    name: 'ghproxy.net',
-    badge: '备用镜像',
+    name: t('download.proxy.nodes.ghproxyNet.name'),
+    badge: t('download.proxy.nodes.ghproxyNet.badge'),
     prefix: 'https://ghproxy.net/',
-    desc: '高带宽镜像备用加速节点'
+    desc: t('download.proxy.nodes.ghproxyNet.desc')
   },
   {
     id: 'gh-proxy-org',
-    name: 'gh-proxy.org',
-    badge: '多线加速',
+    name: t('download.proxy.nodes.ghProxyOrg.name'),
+    badge: t('download.proxy.nodes.ghProxyOrg.badge'),
     prefix: 'https://gh-proxy.org/',
-    desc: '多线路负载均衡加速节点'
+    desc: t('download.proxy.nodes.ghProxyOrg.desc')
   }
-]
+])
 
 const selectedNodeId = ref('direct')
 const selectedArchId = ref('arm64-v8a')
@@ -135,9 +139,9 @@ const ARCH_OPTIONS = computed(() => {
   return [
     {
       id: 'arm64-v8a',
-      name: isEn.value ? '64-bit (ARM64-v8a)' : '64 位 (ARM64-v8a)',
-      badge: isEn.value ? 'Recommended' : '主流推荐',
-      desc: isEn.value ? 'For modern 64-bit Android tablets & phones' : '适用于绝大多数现代 64 位安卓平板与手机',
+      name: t('download.arch.arm64Name'),
+      badge: t('download.arch.arm64Badge'),
+      desc: t('download.arch.arm64Desc'),
       info: archs['arm64-v8a'] || {
         apkName: release.value.apkName,
         size: release.value.size,
@@ -147,15 +151,15 @@ const ARCH_OPTIONS = computed(() => {
     },
     {
       id: 'armeabi-v7a',
-      name: isEn.value ? '32-bit (ARMv7)' : '32 位 (ARMv7)',
-      badge: isEn.value ? 'Legacy' : '兼容旧机',
-      desc: isEn.value ? 'For 32-bit legacy devices or specific systems' : '适用于老旧 32 位设备、特定系统或墨水屏平板',
+      name: t('download.arch.armv7Name'),
+      badge: t('download.arch.armv7Badge'),
+      desc: t('download.arch.armv7Desc'),
       info: archs['armeabi-v7a'] || {
         apkName: release.value.apkName.replace('.apk', '-armeabi-v7a.apk'),
         size: '~92 MB',
         githubUrl: release.value.githubUrl.replace('.apk', '-armeabi-v7a.apk'),
         available: false,
-        note: isEn.value ? 'Available starting next milestone release' : '下个里程碑版本起正式自动随 Release 分发'
+        note: t('download.arch.armv7Note')
       }
     }
   ]
@@ -182,17 +186,22 @@ const isArchAvailable = computed(() => {
 })
 
 const activeNode = computed(() => {
-  return PROXY_NODES.find(n => n.id === selectedNodeId.value) || PROXY_NODES[0]
+  return PROXY_NODES.value.find(n => n.id === selectedNodeId.value) || PROXY_NODES.value[0]
 })
 
 const activeDownloadUrl = computed(() => {
-  const node = activeNode.value
   const rawUrl = currentRawUrl.value
+  if (!isZh.value) {
+    return rawUrl
+  }
+  const node = activeNode.value
   if (!node.prefix) {
     return rawUrl
   }
   return `${node.prefix}${rawUrl}`
 })
+
+const faqItems = computed(() => t('download.faq.items') || [])
 
 async function fetchLatestRelease() {
   isLoading.value = true
@@ -246,7 +255,7 @@ async function fetchLatestRelease() {
             sizeBytes: armv7Asset ? armv7Asset.size : 96468992,
             githubUrl: armv7Asset ? armv7Asset.browser_download_url : `https://github.com/LanRhyme/ReveriePaint/releases/download/${data.tag_name}/ReveriePaint-${data.tag_name}-armeabi-v7a.apk`,
             available: !!armv7Asset,
-            note: armv7Asset ? '' : '下个里程碑版本起正式自动随 Release 分发'
+            note: armv7Asset ? '' : t('download.arch.armv7Note')
           }
         }
       }
@@ -268,12 +277,12 @@ function copyDownloadLink() {
   }
 }
 
-function copyQQ() {
+function copyCommunity() {
   if (navigator?.clipboard?.writeText) {
-    navigator.clipboard.writeText(release.value.qqGroup)
-    copiedQQ.value = true
+    navigator.clipboard.writeText(isZh.value ? QQ_ID : DISCORD_URL)
+    copiedCommunity.value = true
     setTimeout(() => {
-      copiedQQ.value = false
+      copiedCommunity.value = false
     }, 2500)
   }
 }
@@ -293,23 +302,20 @@ onMounted(() => {
       <div class="shell">
         <!-- 面包屑与顶部提示 -->
         <nav class="breadcrumb" aria-label="页面路径">
-          <a href="/">{{ isEn ? 'ReveriePaint' : 'ReveriePaint' }}</a>
+          <a href="/">ReveriePaint</a>
           <span class="sep">/</span>
-          <span class="current">{{ isEn ? 'Download' : '下载' }}</span>
+          <span class="current">{{ t('download.breadcrumbCurrent') }}</span>
         </nav>
 
         <!-- 页面标题区域 -->
         <header class="download-header sec-head reveal">
           <div class="sec-rail">
             <span class="sec-num">01</span>
-            <span class="sec-label">{{ isEn ? 'Download' : '下载' }}</span>
+            <span class="sec-label">{{ t('download.headerLabel') }}</span>
           </div>
-          <h1 class="h-display download-title"><span class="line-mask"><span class="line-inner">{{ isEn ? 'Download ReveriePaint' : '下载 ReveriePaint 最新版' }}</span></span></h1>
+          <h1 class="h-display download-title"><span class="line-mask"><span class="line-inner">{{ t('download.title') }}</span></span></h1>
           <p class="lede sec-sub download-sub">
-            {{ isEn
-              ? 'Professional open-source digital painting tool for Android tablets & phones. Direct fast download powered by gh-proxy acceleration mirrors.'
-              : '专为 Android 平板与手机打造的原生专业数字绘画工具。搭载 Krita C++ 核心图像处理内核，提供官方原源与 gh-proxy 国内极速直链下载'
-            }}
+            {{ t('download.sub') }}
           </p>
         </header>
 
@@ -324,7 +330,7 @@ onMounted(() => {
                 <div class="title-row">
                   <h2 class="app-name">ReveriePaint</h2>
                   <span class="version-tag">{{ release.version }}</span>
-                  <span class="latest-pill">{{ isEn ? 'Latest' : '正式版' }}</span>
+                  <span class="latest-pill">{{ t('download.latestPill') }}</span>
                 </div>
                 <div class="file-name-row">
                   <code>{{ currentApkName }}</code>
@@ -335,23 +341,23 @@ onMounted(() => {
             <!-- 参数指标条 -->
             <div class="specs-bar">
               <div class="spec-cell">
-                <span class="spec-label">{{ isEn ? 'Package Size' : '安装包大小' }}</span>
+                <span class="spec-label">{{ t('download.specs.size') }}</span>
                 <span class="spec-val">{{ currentSize }}</span>
               </div>
               <div class="spec-cell">
-                <span class="spec-label">{{ isEn ? 'Release Date' : '发布日期' }}</span>
+                <span class="spec-label">{{ t('download.specs.date') }}</span>
                 <span class="spec-val">{{ release.date }}</span>
               </div>
               <div class="spec-cell">
-                <span class="spec-label">{{ isEn ? 'Min System' : '最低系统' }}</span>
+                <span class="spec-label">{{ t('download.specs.minSystem') }}</span>
                 <span class="spec-val">Android 7.0+</span>
               </div>
               <div class="spec-cell">
-                <span class="spec-label">{{ isEn ? 'Architecture' : '适配架构' }}</span>
+                <span class="spec-label">{{ t('download.specs.arch') }}</span>
                 <span class="spec-val">ARM64-v8a / ARMv7</span>
               </div>
               <div class="spec-cell">
-                <span class="spec-label">{{ isEn ? 'License' : '开源协议' }}</span>
+                <span class="spec-label">{{ t('download.specs.license') }}</span>
                 <span class="spec-val">GPL-3.0</span>
               </div>
             </div>
@@ -365,9 +371,9 @@ onMounted(() => {
                     <rect x="5" y="5" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.2" />
                     <path d="M5 2 V0 M11 2 V0 M5 16 V14 M11 16 V14 M2 5 H0 M2 11 H0 M16 5 H14 M16 11 H14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
                   </svg>
-                  <span>{{ isEn ? 'Select Chip Architecture' : '选择设备芯片架构' }}</span>
+                  <span>{{ t('download.arch.title') }}</span>
                 </span>
-                <span class="switch-hint">{{ isEn ? 'ARM64-v8a for modern devices · ARMv7 for legacy 32-bit' : '64 位主流推荐 · 32 位老旧兼容' }}</span>
+                <span class="switch-hint">{{ t('download.arch.hint') }}</span>
               </div>
 
               <div class="arch-pills">
@@ -392,17 +398,17 @@ onMounted(() => {
               </div>
             </div>
 
-            <!-- 加速节点切换器 -->
-            <div class="proxy-switch-box">
+            <!-- 加速节点切换器（仅中文环境提供） -->
+            <div v-if="isZh" class="proxy-switch-box">
               <div class="switch-header">
                 <span class="switch-title">
                   <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                     <path d="M8 1 L14 4 L14 12 L8 15 L2 12 L2 4 Z" fill="none" stroke="currentColor" stroke-width="1.3" />
                     <path d="M8 4 L8 12 M2 4 L8 8 L14 4" fill="none" stroke="currentColor" stroke-width="1.3" />
                   </svg>
-                  <span>{{ isEn ? 'Select Download Mirror Node' : '选择下载通道与加速镜像' }}</span>
+                  <span>{{ t('download.proxy.title') }}</span>
                 </span>
-                <span class="switch-hint">{{ isEn ? 'Default: Official GitHub · gh-proxy mirrors available' : '默认官方源 · 支持一键切换 gh-proxy 加速镜像' }}</span>
+                <span class="switch-hint">{{ t('download.proxy.hint') }}</span>
               </div>
 
               <div class="proxy-pills">
@@ -444,10 +450,10 @@ onMounted(() => {
                   </div>
                   <div class="btn-dl-content">
                     <span class="btn-dl-title">
-                      {{ isEn ? 'Download APK Now' : '立即高速下载 APK' }}
+                      {{ t('download.actions.downloadNow') }}
                     </span>
                     <span class="btn-dl-sub">
-                      {{ activeArch.name }} · {{ activeNode.name }} · {{ currentSize }}
+                      {{ activeArch.name }} · {{ isZh ? activeNode.name : t('download.actions.officialSource') }} · {{ currentSize }}
                     </span>
                   </div>
                 </a>
@@ -462,7 +468,7 @@ onMounted(() => {
                     <rect x="5" y="5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" />
                     <path d="M3 11 V3 h8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
                   </svg>
-                  <span>{{ copied ? (isEn ? 'Copied' : '已复制直链') : (isEn ? 'Copy Direct Link' : '复制下载直链') }}</span>
+                  <span>{{ copied ? t('download.actions.copiedLink') : t('download.actions.copyLink') }}</span>
                 </button>
               </template>
 
@@ -476,10 +482,10 @@ onMounted(() => {
                   </div>
                   <div class="btn-dl-content">
                     <span class="btn-dl-title">
-                      {{ isEn ? '32-bit Build Available in Next Release' : '当前 1.4.10 暂未开放 32 位在线下载' }}
+                      {{ t('download.actions.armv7UnavailableTitle') }}
                     </span>
                     <span class="btn-dl-sub">
-                      {{ isEn ? 'Support will be officially integrated from next milestone release' : '底层构建与 CI 自动化已就绪，将于下个里程碑版本起正式随 Release 发布' }}
+                      {{ t('download.actions.armv7UnavailableSub') }}
                     </span>
                   </div>
                 </div>
@@ -493,13 +499,13 @@ onMounted(() => {
                   <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                     <path d="M4 8 h8 M8 4 l4 4 -4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
-                  <span>{{ isEn ? 'Switch to 64-bit Build' : '切换至 64 位版本' }}</span>
+                  <span>{{ t('download.actions.switchArm64') }}</span>
                 </button>
               </template>
             </div>
 
             <div class="url-preview">
-              <span class="url-label">{{ isEn ? 'Download Link' : '当前调用链接' }}:</span>
+              <span class="url-label">{{ t('download.actions.urlLabel') }}:</span>
               <code class="url-text">{{ activeDownloadUrl }}</code>
             </div>
           </div>
@@ -510,23 +516,23 @@ onMounted(() => {
           <header class="sec-head reveal">
             <div class="sec-rail">
               <span class="sec-num">02</span>
-              <span class="sec-label">{{ isEn ? 'Channels' : '备用渠道' }}</span>
+              <span class="sec-label">{{ t('download.channels.label') }}</span>
             </div>
-            <h2 class="h-section"><span class="line-mask"><span class="line-inner">{{ isEn ? 'Alternative Channels' : '备用与多元分流渠道' }}</span></span></h2>
-            <p class="lede sec-sub">{{ isEn ? 'Choose the channel that best suits your network conditions.' : '若上述通道下载受限，可通过以下途径高速获取应用包与最新构建' }}</p>
+            <h2 class="h-section"><span class="line-mask"><span class="line-inner">{{ t('download.channels.title') }}</span></span></h2>
+            <p class="lede sec-sub">{{ t('download.channels.sub') }}</p>
           </header>
 
-          <div class="channels-grid">
-            <!-- Mirror酱 -->
-            <article class="channel">
+          <div class="channels-grid" :class="{ 'is-two': !isZh }">
+            <!-- Mirror酱（仅中文） -->
+            <article v-if="isZh" class="channel">
               <div class="ch-head">
                 <span class="ch-num">01</span>
-                <h3>Mirror酱 国内镜像</h3>
+                <h3>{{ t('download.channels.mirrorTitle') }}</h3>
               </div>
-              <p class="body-text">专为大陆安卓用户打造的开源软件托管镜像，国内云服务器高速节点直连。</p>
+              <p class="body-text">{{ t('download.channels.mirrorDesc') }}</p>
               <div class="ch-links">
                 <a class="ch-link" :href="release.mirrorChyanUrl" target="_blank" rel="noopener">
-                  <span>前往 Mirror酱</span>
+                  <span>{{ t('download.channels.mirrorCta') }}</span>
                   <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
                     <path d="M4 12 L12 4 M6 4 h6 v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                   </svg>
@@ -534,19 +540,38 @@ onMounted(() => {
               </div>
             </article>
 
-            <!-- QQ群分流 -->
-            <article class="channel">
+            <!-- 社区交流：中文 QQ 群 / 非中文 Discord -->
+            <article v-if="isZh" class="channel">
               <div class="ch-head">
                 <span class="ch-num">02</span>
-                <h3>QQ 群文件</h3>
+                <h3>{{ t('download.channels.qqTitle') }}</h3>
               </div>
-              <p class="body-text">群号 729283213，群文件保存历史版本安装包、笔刷预设包与内测构建。</p>
+              <p class="body-text">{{ t('download.channels.qqDesc') }}</p>
               <div class="ch-links">
-                <button type="button" class="ch-link" @click="copyQQ">
-                  <span>{{ copiedQQ ? '已复制群号' : '复制群号 729283213' }}</span>
+                <button type="button" class="ch-link" @click="copyCommunity">
+                  <span>{{ copiedCommunity ? t('download.channels.qqCopied') : t('download.channels.qqCopy') }}</span>
                 </button>
-                <a class="ch-link" href="https://qm.qq.com/q/729283213" target="_blank" rel="noopener">
-                  <span>一键加群</span>
+                <a class="ch-link" :href="QQ_URL" target="_blank" rel="noopener">
+                  <span>{{ t('download.channels.qqJoin') }}</span>
+                  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                    <path d="M4 12 L12 4 M6 4 h6 v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <article v-else class="channel">
+              <div class="ch-head">
+                <span class="ch-num">01</span>
+                <h3>{{ t('download.channels.discordTitle') }}</h3>
+              </div>
+              <p class="body-text">{{ t('download.channels.discordDesc') }}</p>
+              <div class="ch-links">
+                <button type="button" class="ch-link" @click="copyCommunity">
+                  <span>{{ copiedCommunity ? t('download.channels.discordCopied') : t('download.channels.discordCopy') }}</span>
+                </button>
+                <a class="ch-link" :href="DISCORD_URL" target="_blank" rel="noopener">
+                  <span>{{ t('download.channels.discordJoin') }}</span>
                   <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
                     <path d="M4 12 L12 4 M6 4 h6 v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                   </svg>
@@ -557,13 +582,13 @@ onMounted(() => {
             <!-- GitHub Releases -->
             <article class="channel">
               <div class="ch-head">
-                <span class="ch-num">03</span>
-                <h3>GitHub Releases</h3>
+                <span class="ch-num">{{ isZh ? '03' : '02' }}</span>
+                <h3>{{ t('download.channels.githubTitle') }}</h3>
               </div>
-              <p class="body-text">历史里程碑版本、源码压缩包与完整提交记录都在这里。</p>
+              <p class="body-text">{{ t('download.channels.githubDesc') }}</p>
               <div class="ch-links">
                 <a class="ch-link" :href="release.releasesPage" target="_blank" rel="noopener">
-                  <span>浏览 Releases</span>
+                  <span>{{ t('download.channels.githubCta') }}</span>
                   <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
                     <path d="M4 12 L12 4 M6 4 h6 v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                   </svg>
@@ -578,10 +603,10 @@ onMounted(() => {
           <header class="sec-head reveal">
             <div class="sec-rail">
               <span class="sec-num">03</span>
-              <span class="sec-label">{{ isEn ? 'Release Notes' : '更新日志' }}</span>
+              <span class="sec-label">{{ t('download.changelog.label') }}</span>
             </div>
-            <h2 class="h-section"><span class="line-mask"><span class="line-inner">{{ release.version }} {{ isEn ? 'Changelog' : '版本特性详情' }}</span></span></h2>
-            <p class="lede sec-sub">{{ isEn ? 'What changed in this build.' : '本次构建的改动明细' }}</p>
+            <h2 class="h-section"><span class="line-mask"><span class="line-inner">{{ release.version }} {{ t('download.changelog.titleSuffix') }}</span></span></h2>
+            <p class="lede sec-sub">{{ t('download.changelog.sub') }}</p>
           </header>
 
           <div class="changelog-card">
@@ -609,29 +634,17 @@ onMounted(() => {
           <header class="sec-head reveal">
             <div class="sec-rail">
               <span class="sec-num">04</span>
-              <span class="sec-label">{{ isEn ? 'Install' : '安装说明' }}</span>
+              <span class="sec-label">{{ t('download.faq.label') }}</span>
             </div>
-            <h2 class="h-section"><span class="line-mask"><span class="line-inner">{{ isEn ? 'Installation FAQ' : '安装与使用常见问题' }}</span></span></h2>
-            <p class="lede sec-sub">{{ isEn ? 'Common questions before first launch.' : '首次安装与启动前后常被问到的问题' }}</p>
+            <h2 class="h-section"><span class="line-mask"><span class="line-inner">{{ t('download.faq.title') }}</span></span></h2>
+            <p class="lede sec-sub">{{ t('download.faq.sub') }}</p>
           </header>
 
           <div class="faq-grid">
-            <article class="faq-card">
-              <span class="ch-num">01</span>
-              <h4>系统提示「未在应用商店收录」或安全警告？</h4>
-              <p>ReveriePaint 是由社区推动的纯开源非营利项目，未向各家应用市场支付上架年费与认证费。在系统拦截页面点击「继续安装」，或在设置中退出「纯净模式」即可。代码全量开源于 GitHub，无广告、无内购、无后台追踪。</p>
-            </article>
-
-            <article class="faq-card">
-              <span class="ch-num">02</span>
-              <h4>手写笔压感与防误触如何设置？</h4>
-              <p>首次启动后进入「设置 - 手写笔与压感」校准压感过渡曲线。作画时打开快捷工具栏的「禁用画布触控」，主画布只响应笔尖，手指留给双指缩放与画布旋转。</p>
-            </article>
-
-            <article class="faq-card">
-              <span class="ch-num">03</span>
-              <h4>如何更新到后续新版本？</h4>
-              <p>直接下载新版 APK 覆盖安装即可，画作、图层、笔刷收藏与工程文件都会保留。也可以在应用内「关于」里检查最新发布。</p>
+            <article v-for="(item, idx) in faqItems" :key="idx" class="faq-card">
+              <span class="ch-num">{{ String(idx + 1).padStart(2, '0') }}</span>
+              <h4>{{ item.q }}</h4>
+              <p>{{ item.a }}</p>
             </article>
           </div>
         </section>
@@ -1039,6 +1052,9 @@ onMounted(() => {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: var(--col-gap);
+}
+.channels-grid.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .channel {
   display: flex;

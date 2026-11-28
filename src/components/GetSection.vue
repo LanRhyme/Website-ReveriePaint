@@ -3,11 +3,15 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { gsap, createEditorialContext, isFineHoverPointer } from '../composables/useGsap.js'
 import { useI18n } from '../composables/useI18n.js'
 
-const { t } = useI18n()
+const { t, isZh } = useI18n()
 const copied = ref(false)
 const getRef = ref(null)
 const panelRef = ref(null)
 let ctx = null
+
+const DISCORD_URL = 'https://discord.gg/METJeXY92t'
+const QQ_ID = '729283213'
+const QQ_URL = 'https://qm.qq.com/q/729283213'
 
 const primaryLinks = computed(() => t('get.primaryLinks') || [])
 
@@ -20,9 +24,9 @@ function onPanelMouseMove(e) {
   panelRef.value.style.setProperty('--my', my)
 }
 
-function copyQQ(e) {
+function copyCommunity(e) {
   if (!navigator?.clipboard?.writeText) return
-  navigator.clipboard.writeText('729283213')
+  navigator.clipboard.writeText(isZh.value ? QQ_ID : DISCORD_URL)
   copied.value = true
   if (e?.currentTarget) {
     gsap.fromTo(e.currentTarget, { scale: 0.97 }, { scale: 1, duration: 0.4, ease: 'back.out(2.5)' })
@@ -109,11 +113,11 @@ onUnmounted(() => {
               <p>{{ t('get.communityBody') }}</p>
             </div>
             <div class="dl-cell-links">
-              <button type="button" class="dl-chip" @click="copyQQ($event)">
-                {{ copied ? t('get.copiedQQ') : t('get.copyQQ') }}
+              <button type="button" class="dl-chip" @click="copyCommunity($event)">
+                {{ copied ? t('get.copiedCommunity') : t('get.copyCommunity') }}
               </button>
-              <a class="dl-chip" href="https://qm.qq.com/q/729283213" target="_blank" rel="noopener">
-                {{ t('get.joinQQ') }}
+              <a class="dl-chip" :href="isZh ? QQ_URL : DISCORD_URL" target="_blank" rel="noopener">
+                {{ t('get.joinCommunity') }}
               </a>
             </div>
           </div>
