@@ -107,7 +107,7 @@ button:focus-visible {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--ink-ghost);
@@ -115,7 +115,7 @@ button:focus-visible {
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-soft-2);
+  background: var(--ink-mid);
 }
 
 /* ════════════════════════════════════════════════
@@ -197,8 +197,51 @@ button:focus-visible {
   border: 0;
 }
 
+.h-editorial {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
 /* ════════════════════════════════════════════════
-   章节头：编号在左，标题在左栏，导语落在右栏并底对齐
+   画室章节头：无装饰性 eyebrow，仅靠排版比例与发丝线建立秩序
+   ════════════════════════════════════════════════ */
+.atelier-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: end;
+  border-top: 1px solid var(--ink);
+  padding-top: clamp(22px, 3vh, 32px);
+  margin-bottom: clamp(44px, 6vh, 76px);
+}
+.atelier-head .h-editorial,
+.atelier-head .h-section {
+  grid-column: 1 / 8;
+  max-width: 17em;
+}
+.atelier-sub {
+  grid-column: 8 / -1;
+  max-width: 30em;
+  margin-bottom: 0.25em;
+  text-wrap: balance;
+}
+
+.plate-veil {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+/* ════════════════════════════════════════════════
+   章节头（下载页保留使用）：编号在左，标题在左栏，导语落在右栏并底对齐
    ─────────────────────────────────────────────── */
 .sec-head {
   display: grid;
@@ -324,9 +367,17 @@ button:focus-visible {
   background: var(--ui-900);
   color: var(--ui-text);
 }
+.band-dark ::selection {
+  background: var(--paper);
+  color: var(--ui-900);
+}
+.band-dark .atelier-head {
+  border-top-color: rgba(240, 237, 231, 0.85);
+}
+.band-dark .h-editorial,
 .band-dark .h-section,
 .band-dark h3 {
-  color: #f4f3f0;
+  color: #f4f1ea;
 }
 .band-dark .eyebrow,
 .band-dark .sec-label,
@@ -449,17 +500,24 @@ button:focus-visible {
 
 /* ── 窄屏：章节头改为单列 ───────────────────────── */
 @media (max-width: 860px) {
+  .atelier-head,
   .sec-head {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 18px;
+    row-gap: 16px;
   }
+  .atelier-head .h-editorial,
+  .atelier-head .h-section,
+  .atelier-sub,
   .sec-head .h-section,
   .sec-sub {
     grid-column: 1;
   }
+  .atelier-head .h-editorial,
+  .atelier-head .h-section,
   .sec-head .h-section {
     max-width: 100%;
   }
+  .atelier-sub,
   .sec-sub {
     margin-bottom: 0;
   }

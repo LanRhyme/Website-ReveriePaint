@@ -38,11 +38,11 @@ const copyright = computed(() => {
 
         <nav class="foot-links" aria-label="页脚导航">
           <a
-            v-for="l in links"
-            :key="l.label"
+            v-for="(l, idx) in links"
+            :key="idx"
             :href="l.href"
-            target="_blank"
-            rel="noopener"
+            :target="l.href.startsWith('http') ? '_blank' : undefined"
+            :rel="l.href.startsWith('http') ? 'noopener' : undefined"
           >{{ l.label }}</a>
         </nav>
       </div>
@@ -104,12 +104,14 @@ const copyright = computed(() => {
 .foot-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 8px 24px;
   padding-top: 4px;
 }
 .foot-links a {
   position: relative;
   font-size: 0.84375rem;
+  line-height: 1.4;
   color: var(--ink-mid);
   transition: color var(--dur-fast);
 }

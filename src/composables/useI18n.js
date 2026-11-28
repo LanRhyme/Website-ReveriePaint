@@ -39,8 +39,8 @@ export const messages = {
       tagline: 'Android 原生数字绘画',
       nav: {
         features: '核心特性',
-        toolkit: '色彩工坊',
-        origin: '设计理念',
+        toolkit: '快捷窗口',
+        origin: '设计原则',
         get: '获取应用',
         docs: '使用文档'
       },
@@ -50,210 +50,143 @@ export const messages = {
       langTitle: '界面语言'
     },
     hero: {
-      eyebrow: 'Android 平板专业创作 · GPL‑3.0 开源 · QQ群 729283213',
       titleLine1: '把桌面级图像内核，',
       titleLine2: '装进安卓平板',
-      sub: '融合 Krita C++ 原生图像处理内核与现代化触控交互，具备 240+ 官方笔刷预设、动态稀疏瓦片图层、多协议压感手写笔专属调校与全流程事件流延时回放，让专业创作在移动端彻底摆脱妥协',
+      sub: '基于 Krita C++ 原生图像引擎开发，提供 240+ 官方笔刷预设、动态稀疏瓦片图层、多品牌手写笔压感调校与事件流延时回放。遵循 GPL-3.0 协议免费开源，无广告与内购。',
       downloadApk: '下载 APK',
       docs: '使用文档',
-      source: 'GitHub 源码',
-      statBrushes: '官方物理笔刷',
-      statBlend: '图层混合模式',
-      statFilters: '无损实时滤镜',
-      statLicense: '永久免费开源',
-      unitKinds: ' 种',
-      deviceAlt: 'ReveriePaint 画布上绘制的飞龙与猫的线稿',
-      deviceNote: '实机界面展示 · Android 平板专业创作体验'
+      source: 'GitHub',
+      colophon: 'Android 7.0+ · Krita C++ 内核 · 240+ 笔刷 · 25 种混合模式 · 35 种实时滤镜 · GPL-3.0',
+      deviceAlt: 'ReveriePaint 主画布，展示图层面板、笔刷工具栏与画作绘制界面'
     },
     features: {
-      eyebrow: '核心特性',
-      title: '不妥协的桌面级创作工作流',
-      sub: '摒弃移动端绘画软件常见的阉割与简化，把核心参数控制权完整交还给画师',
+      title: '专业创作工作流',
+      sub: '保留桌面级参数与笔刷控制权，针对 Android 平板触控与手写笔交互深度适配。',
       blocks: [
         {
           id: 'bench',
-          kicker: '笔刷工坊',
-          title: '深植 Krita 原生内核，自由掌控每一道笔触',
-          body: '直接复用 Krita 核心笔刷渲染引擎，提供真实的物理笔触与颜料混合模拟，笔尖形状印记、色彩涂抹混合、动态阻尼与压感曲线全开，支持保存为个人专属笔刷预设',
-          points: [
-            '复用 Krita 官方图像与物理颜料模拟内核',
-            '圆形、方形与自定义笔尖贴图导入',
-            '完整保留压感动态曲线与参数微调'
-          ],
-          alt: '笔刷工作台，左侧为参数分类，右侧为笔尖贴图选择、边缘羽化、抗锯齿与随机翻转设置'
+          label: '笔刷工作台',
+          title: 'Krita 引擎笔刷工作台',
+          body: '完整接入 Krita 笔刷渲染核心，支持生成式矢量笔尖、贴图笔尖库、默认/高斯/柔和羽化算法、圆度与罗盘旋转调节，并在右侧离线试画板实时预览笔触效果。',
+          tags: ['生成式矢量笔尖', '贴图笔尖库', '三种边缘羽化', '右侧实时试画板'],
+          alt: '笔刷工作台界面，左侧为笔尖外形与参数滑块，右侧为实时试画板'
         },
         {
           id: 'pen',
-          kicker: '手写笔适配',
-          title: '硬件级压感调校，深度适配多品牌手写笔',
-          body: '针对多品牌手写笔以及标准 Android 触控笔协议提供全方位底层调校，内置自定义压力过渡曲线与悬空光标预览，彻底告别断触与延迟',
-          points: [
-            '华为 M-Pencil 星闪 16K 压感与侧键手势',
-            'OPPO / 一加笔身触控滑动与真实纸感微震',
-            '三星 S Pen 与通用 Android 协议深度支持',
-            '多控制点自定义压力曲线与实时试笔区'
+          label: '手写笔适配',
+          title: '多品牌手写笔与压感曲线',
+          body: '内置可编辑压感映射曲线与五档预设模板，针对主流 Android 平板手写笔提供按键映射、侧滑手势与触觉震动适配，同时完整兼容标准 Android 触控笔协议。',
+          tags: [
+            'OPPO Pencil 2 Pro',
+            'HUAWEI M-Pencil',
+            'HONOR Magic-Pencil',
+            '三星 S Pen',
+            '小米灵感触控笔',
+            'vivo / iQOO Pencil',
+            '通用 Android 协议'
           ],
-          alt: '手写笔设置页，包含多品牌手写笔专属适配与自定义压力曲线微调'
+          alt: '手写笔设置页，包含自定义压感映射曲线与多品牌手写笔适配列表'
         },
         {
-          id: 'lasso',
-          kicker: '精准选区',
-          title: '逐点可控的多段折线套索',
-          body: '专为复杂插画构图打造的折线选区系统，节点落位精准，支持单点独立撤销与无缝闭合，协同加选、减选、反选与实时边缘羽化，让局部精修和构图微调精确到每一个像素',
-          points: [
-            '逐点精确落位与独立单点回溯撤销',
-            '支持加选、减选、反选与实时羽化',
-            '自由手绘与折线节点无缝混合'
-          ],
-          alt: '多段折线套索正在画布上框选区域，下方悬浮工具条提供闭合、撤销与羽化操作'
-        },
-        {
-          id: 'reference',
-          kicker: '悬浮参考',
-          title: '双模式悬浮参考窗，全局构图尽在掌控',
-          body: '画布上方自由悬浮、平移与缩放，不仅支持载入高分辨率外部参考图，更支持将当前主画布实时镜像投影，随时比对整体构图、翻转检查比例与局部明暗',
-          points: [
-            '外部参考图片与主画布镜像双模式',
-            '任意拖曳、双指缩放与独立锁定',
-            '零遮挡主工作区，保持沉浸心流'
-          ],
-          alt: '画布界面，悬浮参考窗口显示参考图像，主画布正在绘制人物线稿'
-        }
-      ],
-      pills: [
-        {
-          title: '35 种实时滤镜',
-          desc: '色彩调整、模糊平滑、边缘增强、通道映射、艺术效果与空间扭曲，实时渲染预览'
-        },
-        {
-          title: '25 种混合模式',
-          desc: '正片叠底、滤色、叠加、柔光、强光、颜色减淡等完整支持，图层效果直观可视'
-        },
-        {
-          title: '自由定制工具栏',
-          desc: '按个人绘画习惯随心布置 28 个常用工具位，画布界面干净纯粹'
+          id: 'stats',
+          label: '创作数据',
+          title: '本地创作统计与活跃日历',
+          body: '自动汇总累计作画时长、绘制笔画、作品数量与导出记录，并生成 52 周创作热力日历、常用画幅比例及高频笔刷偏好统计，所有数据仅保存在本地。',
+          tags: ['累计时长与笔画', '52 周活跃热力日历', '常用画幅比例', '高频笔刷排行'],
+          alt: '创作数据与成就页，展示累计作画时长、总笔画、52 周活跃热力日历与常用画笔统计'
         }
       ]
     },
     toolkit: {
-      eyebrow: '色彩工坊',
-      title: '直觉与法则并存的调色体验',
-      sub: '从经典色轮到 3D 受光球，让每一次取色都有据可循',
+      title: '自由排布的悬浮快捷窗口',
+      sub: '参考窗、取色器、图层面板与常用笔刷条均可独立悬浮停靠，按绘画习惯随时呼出或收起。',
+      showcase: {
+        alt: 'ReveriePaint 画布上同时悬浮展开参考窗、HSV 与 OKLCH 取色窗口、图层面板与快捷笔刷栏'
+      },
       colors: [
         {
-          title: 'SAI 经典 V-HSV 色轮',
-          desc: '还原 PaintTool SAI 标志性的取色模式：外侧色相环取色，内侧方形区域精准调节饱和度与明度，支持滑杆数值精确微调',
-          alt: 'PaintTool SAI 经典 V-HSV 色轮，色相环搭配方形饱和明度区域与 H/S/V 滑杆'
+          title: '悬浮参考窗',
+          desc: '支持载入外部高分辨率参考图，也支持实时镜像投影当前主画布；可自由拖曳位置、双指缩放与独立锁定。'
         },
         {
-          title: '色彩调和助手',
-          desc: '内置互补色、分裂互补、类似色、三等分等色彩理论法则，在色环上智能标定关联色彩，一键归档至工程色卡',
-          alt: '和谐色轮，在色环上渲染出关联色点'
+          title: '多模式悬浮取色',
+          desc: '支持经典 HSV 色轮与感知亮度均匀的 OKLCH 切片/色轮/滑块同屏呼出，并内置色彩调和与 3D 受光球。'
         },
         {
-          title: '3D 光影受光球',
-          desc: '模拟球体物理受光环境，拖曳光源光标即可即时提取受光点的高光、固有色、明暗交界与环境反光暗部',
-          alt: '3D 光影球取色面板，球体上指示受光点，标出高光、固有色与暗部'
+          title: '浮动图层面板',
+          desc: '将图层管理、图层组嵌套、剪贴蒙版、Alpha 锁定与 25 种混合模式收敛在轻量浮窗内，用完即收。'
         },
         {
-          title: '智能色卡与图片拾色',
-          desc: '内置基础调色板与莫兰迪精选色系，支持直接从导入的参考图片中批量提炼高质感专属色板',
-          alt: '色卡面板，含基本色、莫兰迪配色与从图片提取的色卡'
+          title: '快捷工具与笔刷条',
+          desc: '支持自定义 28 个常用工具槽位与笔刷快捷条贴边悬浮，单手即可快速切换笔刷、橡皮、吸管与套索。'
         }
       ],
-      specsEyebrow: '架构矩阵',
-      specsTitle: '专业、现代、可靠的底层架构',
-      specsSub: '基于现代 Android 与 Krita C++ 深度工程整合，带来前所未有的创作流畅度',
+      specsTitle: '底层架构与核心细节',
+      specsSub: '围绕 Android 平板性能与离线创作可靠性构建。',
       specs: [
         {
-          title: '图层与图层组管理',
-          desc: '动态稀疏瓦片内存管理，百层大画布轻盈顺畅；支持图层组嵌套折叠、剪贴蒙版、Alpha 锁定与 25 种混合模式'
+          title: '动态稀疏瓦片图层',
+          desc: '按需分配瓦片内存，百层大尺寸画布依然保持流畅响应；完整支持剪贴蒙版、Alpha 锁定与 25 种混合模式。'
         },
         {
-          title: '动画与悬浮创作辅助',
-          desc: '内置逐帧手绘动画时间轴与洋葱皮透视辅助；支持画布悬浮参考窗、自由双指视口变换与无损高精度裁剪'
+          title: '35 种实时无损滤镜',
+          desc: '覆盖色彩调整、高斯与动态模糊、边缘增强、通道映射及空间变形，所有滤镜均支持实时画布预览。'
         },
         {
-          title: '全流程事件流延时摄影',
-          desc: '零性能额外损耗记录所有笔迹、图层演变与滤镜变迁；随 .revp 独立工程文件完整归档，支持 0.5x–4x 倍速无缝拖动回放'
+          title: '逐帧动画时间轴',
+          desc: '内置逐帧手绘动画轨道与洋葱皮透视辅助，可直接完成动画草稿绘制与预览。'
         },
         {
-          title: '纸感触觉与莫兰迪美学',
-          desc: '集成真实纸张微摩擦音效与手写笔震动反馈；原生支持 Material You 动态取色与自由工作区底色定制'
+          title: '事件流延时回放',
+          desc: '以极低内存开销记录笔迹、图层与滤镜演变，随 .revp 工程完整归档，支持 0.5x–4x 倍速拖动回放。'
         },
         {
-          title: '触控手势与视口变换',
-          desc: '双指捏合流畅平移、缩放与任意角度旋转画布；双指点击撤销、三指点击重做与长按快捷吸色，丝滑跟手'
+          title: '触控手势与纸感反馈',
+          desc: '支持双指平移缩放旋转、双指轻点撤销、三指重做、长按吸色，以及纸面摩擦音效与压感震动反馈。'
         },
         {
-          title: '独立工程与离线安全',
-          desc: '基于 .revp 独立工程文件打包归档，支持多档后台静默自动保存与意外恢复机制，离线可用且不收集任何数据'
+          title: '独立离线工程',
+          desc: '全部数据打包为独立 .revp 文件保存在本地，支持后台多档自动保存与意外恢复，完全离线运行。'
         }
       ]
     },
     origin: {
-      eyebrow: '设计理念',
-      title: '纯粹、专注、不妥协的创作体验',
-      sub: '为真正热爱画画的人而打造，让工具成为双手的自然延伸',
+      title: '设计原则',
+      sub: '专注数字绘画本身，不以移动端为由削减核心功能。',
       pillars: [
         {
-          num: '01',
-          title: '拒绝功能阉割',
-          desc: '不以移动端为借口简化核心参数，完整保留桌面级图层混合、物理颜料计算与深度压感微调，让专业画师在平板上同样拥有无妥协的创作上限'
+          title: '保留桌面级参数',
+          desc: '完整移植 Krita 物理颜料计算与多维度笔刷设置，让画师在 Android 平板上同样拥有精准的笔触与图层控制。'
         },
         {
-          num: '02',
-          title: '沉浸心流状态',
-          desc: '零商业广告、零内购弹窗、完全离线可用，毫秒级自动保活与草稿恢复，界面与辅助工具静默退至画布之后，让注意力全然聚焦于画作本身'
+          title: '完全离线，零广告内购',
+          desc: '无开屏广告、无会员订阅、不收集任何画作或隐私数据，断网环境下依然可正常新建、编辑与导出工程。'
         },
         {
-          num: '03',
-          title: '纯粹开源基石',
-          desc: '基于 GPL‑3.0 协议全量开源，自研 .revp 独立工程与笔迹事件流开放归档，代码属于全球创作者社区，永不设限、永不捆绑'
+          title: 'GPL-3.0 开放源码',
+          desc: '应用源码与 .revp 工程归档格式全部开源，遵循 GPL-3.0 协议开放给所有创作者与开发者。'
         }
-      ],
-      quote: '让复杂的技术在画布背后无声运转，把最纯粹的掌控感交还给创作者'
+      ]
     },
     get: {
-      eyebrow: '获取应用',
-      title: '自由创作，现已就绪',
-      sub: '完全免费开源，不含任何商业广告与应用内购，随时随地开启专业创作',
-      meta: [
-        { k: '系统要求', v: 'Android 7.0+（API 24）' },
-        { k: '芯片架构', v: '64 位 (arm64‑v8a) / 32 位 (armeabi‑v7a)' },
-        { k: '开源协议', v: 'GPL‑3.0 开放源码' },
-        { k: '交流社群', v: 'QQ 群 729283213' }
+      title: '下载 ReveriePaint',
+      sub: '完全免费开源，支持 Android 7.0 及以上设备（64 位 / 32 位）。',
+      specLine: 'Android 7.0+ (API 24) · arm64-v8a / armeabi-v7a · GPL-3.0 开源协议',
+      primaryLinks: [
+        { text: '极速下载 APK', href: '/download/', primary: true },
+        { text: '使用文档', href: '/docs/' },
+        { text: 'GitHub Releases', href: 'https://github.com/LanRhyme/ReveriePaint/releases' },
+        { text: 'Mirror酱通道', href: 'https://mirrorchyan.com/zh/projects?rid=ReveriePaint&os=android' }
       ],
-      ways: [
-        {
-          title: '获取安装包',
-          body: 'ReveriePaint 完全免费开源，可直接访问 GitHub Releases 获取官方正式构建包，或通过第三方镜像通道下载',
-          links: [
-            { text: '极速下载 APK (加速通道)', href: '/download/', primary: true },
-            { text: '官方使用文档', href: '/docs/', primary: false },
-            { text: 'GitHub Releases 归档', href: 'https://github.com/LanRhyme/ReveriePaint/releases', primary: false },
-            { text: 'Mirror酱下载通道', href: 'https://mirrorchyan.com/zh/projects?rid=ReveriePaint&os=android', primary: false }
-          ]
-        },
-        {
-          title: '交流群',
-          body: '欢迎加入 ReveriePaint 创作者交流群，交流平板手绘体验、反馈功能建议与获取最新构建',
-          links: [
-            { text: '跳转加群', href: 'https://qm.qq.com/q/729283213', primary: false }
-          ]
-        },
-        {
-          title: '源码与共建',
-          body: '基于 Kotlin + Jetpack Compose 响应式架构与 C++ Krita 内核，欢迎提交 Issue 反馈与 PR 贡献代码',
-          links: [
-            { text: '浏览 GitHub 仓库', href: 'https://github.com/LanRhyme/ReveriePaint', primary: false },
-            { text: '提交 Issue 反馈', href: 'https://github.com/LanRhyme/ReveriePaint/issues', primary: false }
-          ]
-        }
-      ],
-      copyQQ: '复制群号: 729283213',
-      copiedQQ: '已复制群号 729283213',
-      starNote: '如果 ReveriePaint 对你的创作有所帮助，欢迎在 GitHub 为项目点亮 Star'
+      communityTitle: '创作者交流群',
+      communityBody: 'QQ 群 729283213 · 交流平板绘制体验、分享笔刷配置与反馈问题',
+      copyQQ: '复制群号 729283213',
+      copiedQQ: '已复制 729283213',
+      joinQQ: '加入 QQ 群',
+      sourceTitle: '开源与贡献',
+      sourceBody: '基于 Kotlin、Jetpack Compose 与 Krita C++ 内核开发，欢迎提交 Issue 或 PR',
+      repoLink: 'GitHub 仓库',
+      issueLink: '提交 Issue'
     },
     footer: {
       tagline: 'Android 原生数字绘画',
@@ -290,8 +223,8 @@ export const messages = {
       tagline: 'Android 原生數位繪畫',
       nav: {
         features: '核心特性',
-        toolkit: '色彩工坊',
-        origin: '設計理念',
+        toolkit: '快捷視窗',
+        origin: '設計原則',
         get: '取得應用',
         docs: '使用手冊'
       },
@@ -301,210 +234,143 @@ export const messages = {
       langTitle: '介面語言'
     },
     hero: {
-      eyebrow: 'Android 平板專業創作 · GPL‑3.0 開源 · QQ群 729283213',
       titleLine1: '把桌面級圖像核心，',
       titleLine2: '裝進安卓平板',
-      sub: '融合 Krita C++ 原生圖像處理核心與現代化觸控互動，具備 240+ 官方筆刷預設、動態稀疏瓦片圖層、多協議壓感手寫筆專屬調校與全流程事件流延時回放，讓專業創作在行動端徹底擺脫妥協',
+      sub: '基於 Krita C++ 原生圖像引擎開發，提供 240+ 官方筆刷預設、動態稀疏瓦片圖層、多品牌手寫筆壓感調校與事件流延時回放。遵循 GPL-3.0 協議免費開源，無廣告與內購。',
       downloadApk: '下載 APK',
       docs: '使用手冊',
-      source: 'GitHub 源碼',
-      statBrushes: '官方物理筆刷',
-      statBlend: '圖層混合模式',
-      statFilters: '無損即時濾鏡',
-      statLicense: '永久免費開源',
-      unitKinds: ' 種',
-      deviceAlt: 'ReveriePaint 畫布上繪製的飛龍與貓的線稿',
-      deviceNote: '實機介面展示 · Android 平板專業創作體驗'
+      source: 'GitHub',
+      colophon: 'Android 7.0+ · Krita C++ 核心 · 240+ 筆刷 · 25 種混合模式 · 35 種即時濾鏡 · GPL-3.0',
+      deviceAlt: 'ReveriePaint 主畫布，展示圖層面板、筆刷工具列與畫作繪製介面'
     },
     features: {
-      eyebrow: '核心特性',
-      title: '不妥協的桌面級創作工作流',
-      sub: '摒棄行動端繪畫軟體常見的閹割與簡化，把核心參數控制權完整交還給畫師',
+      title: '專業創作工作流',
+      sub: '保留桌面級參數與筆刷控制權，針對 Android 平板觸控與手寫筆互動深度適配。',
       blocks: [
         {
           id: 'bench',
-          kicker: '筆刷工坊',
-          title: '深植 Krita 原生核心，自由掌控每一道筆觸',
-          body: '直接複用 Krita 核心筆刷渲染引擎，提供真實的物理筆觸與顏料混合模擬，筆尖形狀印記、色彩塗抹混合、動態阻尼與壓感曲線全開，支援儲存為個人專屬筆刷預設',
-          points: [
-            '複用 Krita 官方圖像與物理顏料模擬核心',
-            '圓形、方形與自訂筆尖貼圖匯入',
-            '完整保留壓感動態曲線與參數微調'
-          ],
-          alt: '筆刷工作台，左側為參數分類，右側為筆尖貼圖選擇、邊緣羽化、抗鋸齒與隨機翻轉設定'
+          label: '筆刷工作台',
+          title: 'Krita 引擎筆刷工作台',
+          body: '完整接入 Krita 筆刷渲染核心，支援生成式向量筆尖、貼圖筆尖庫、預設/高斯/柔和羽化演算法、圓度與羅盤旋轉調節，並在右側離線試畫板即時預覽筆觸效果。',
+          tags: ['生成式向量筆尖', '貼圖筆尖庫', '三種邊緣羽化', '右側即時試畫板'],
+          alt: '筆刷工作台介面，左側為筆尖外形與參數滑桿，右側為即時試畫板'
         },
         {
           id: 'pen',
-          kicker: '手寫筆適配',
-          title: '硬體級壓感調校，深度適配多品牌手寫筆',
-          body: '針對多品牌手寫筆以及標準 Android 觸控筆協議提供全方位底層調校，內建自訂壓力過渡曲線與懸空游標預覽，徹底告別斷觸與延遲',
-          points: [
-            '華為 M-Pencil 星閃 16K 壓感與側鍵手勢',
-            'OPPO / 一加筆身觸控滑動與真實紙感微震',
-            '三星 S Pen 與通用 Android 協議深度支援',
-            '多控制點自訂壓力曲線與即時試筆區'
+          label: '手寫筆適配',
+          title: '多品牌手寫筆與壓感曲線',
+          body: '內建可編輯壓感映射曲線與五檔預設範本，針對主流 Android 平板手寫筆提供按鍵映射、側滑手勢與觸覺震動適配，同時完整相容標準 Android 觸控筆協議。',
+          tags: [
+            'OPPO Pencil 2 Pro',
+            'HUAWEI M-Pencil',
+            'HONOR Magic-Pencil',
+            '三星 S Pen',
+            '小米靈感觸控筆',
+            'vivo / iQOO Pencil',
+            '通用 Android 協議'
           ],
-          alt: '手寫筆設定頁，包含多品牌手寫筆專屬適配與自訂壓力曲線微調'
+          alt: '手寫筆設定頁，包含自訂壓感映射曲線與多品牌手寫筆適配列表'
         },
         {
-          id: 'lasso',
-          kicker: '精準選區',
-          title: '逐點可控的多段折線套索',
-          body: '專為複雜插畫構圖打造的折線選區系統，節點落位精準，支援單點獨立復原與無縫閉合，協同加選、減選、反選與即時邊緣羽化，讓局部精修和構圖微調精確到每一個像素',
-          points: [
-            '逐點精確落位與獨立單點回溯復原',
-            '支援加選、減選、反選與即時羽化',
-            '自由手繪與折線節點無縫混合'
-          ],
-          alt: '多段折線套索正在畫布上框選區域，下方懸浮工具列提供閉合、復原與羽化操作'
-        },
-        {
-          id: 'reference',
-          kicker: '懸浮參考',
-          title: '雙模式懸浮參考窗，全域構圖盡在掌控',
-          body: '畫布上方自由懸浮、平移與縮放，不僅支援載入高解析度外部參考圖，更支援將當前主畫布即時鏡像投影，隨時比對整體構圖、翻轉檢查比例與局部明暗',
-          points: [
-            '外部參考圖片與主畫布鏡像雙模式',
-            '任意拖曳、雙指縮放與獨立鎖定',
-            '零遮擋主工作區，保持沉浸心流'
-          ],
-          alt: '畫布介面，懸浮參考視窗顯示參考圖像，主畫布正在繪製人物線稿'
-        }
-      ],
-      pills: [
-        {
-          title: '35 種即時濾鏡',
-          desc: '色彩調整、模糊平滑、邊緣增強、色版映射、藝術效果與空間扭曲，即時渲染預覽'
-        },
-        {
-          title: '25 種混合模式',
-          desc: '正片疊底、濾色、疊加、柔光、強光、顏色減淡等完整支援，圖層效果直觀可視'
-        },
-        {
-          title: '自由自訂工具列',
-          desc: '按個人繪畫習慣隨心佈置 28 個常用工具位，畫布介面乾淨純粹'
+          id: 'stats',
+          label: '創作數據',
+          title: '本地創作統計與活躍日曆',
+          body: '自動彙整累計作畫時長、繪製筆畫、作品數量與匯出紀錄，並產生 52 週創作熱力日曆、常用畫幅比例及高頻筆刷偏好統計，所有資料僅儲存在本地。',
+          tags: ['累計時長與筆畫', '52 週活躍熱力日曆', '常用畫幅比例', '高頻筆刷排行'],
+          alt: '創作數據與成就頁，展示累計作畫時長、總筆畫、52 週活躍熱力日曆與常用畫筆統計'
         }
       ]
     },
     toolkit: {
-      eyebrow: '色彩工坊',
-      title: '直覺與法則並存的調色體驗',
-      sub: '從經典色輪到 3D 受光球，讓每一次取色都有據可循',
+      title: '自由排布的懸浮快捷視窗',
+      sub: '參考窗、取色器、圖層面板與常用筆刷條皆可獨立懸浮停靠，依繪畫習慣隨時呼出或收起。',
+      showcase: {
+        alt: 'ReveriePaint 畫布上同時懸浮展開參考窗、HSV 與 OKLCH 取色視窗、圖層面板與快捷筆刷欄'
+      },
       colors: [
         {
-          title: 'SAI 經典 V-HSV 色輪',
-          desc: '還原 PaintTool SAI 標誌性的取色模式：外側色相環取色，內側方形區域精準調節飽和度與明度，支援滑桿數值精確微調',
-          alt: 'PaintTool SAI 經典 V-HSV 色輪，色相環搭配方形飽和明度區域與 H/S/V 滑桿'
+          title: '懸浮參考窗',
+          desc: '支援載入外部高解析度參考圖，也支援即時鏡像投影目前主畫布；可自由拖曳位置、雙指縮放與獨立鎖定。'
         },
         {
-          title: '色彩調和助手',
-          desc: '內建互補色、分裂互補、類似色、三等分等色彩理論法則，在色環上智慧標定關聯色彩，一鍵歸檔至工程色卡',
-          alt: '和諧色輪，在色環上渲染出關聯色點'
+          title: '多模式懸浮取色',
+          desc: '支援經典 HSV 色輪與感知亮度均勻的 OKLCH 切片/色輪/滑桿同屏呼出，並內建色彩調和與 3D 受光球。'
         },
         {
-          title: '3D 光影受光球',
-          desc: '模擬球體物理受光環境，拖曳光源游標即可即時提取受光點的高光、固有色、明暗交界與環境反光暗部',
-          alt: '3D 光影球取色面板，球体上指示受光點，標出高光、固有色與暗部'
+          title: '浮動圖層面板',
+          desc: '將圖層管理、圖層群組嵌套、剪貼蒙版、Alpha 鎖定與 25 種混合模式收斂在輕量浮窗內，用完即收。'
         },
         {
-          title: '智慧色卡與圖片拾色',
-          desc: '內建基礎調色盤與莫蘭迪精選色系，支援直接從匯入的參考圖片中批量提煉高質感專屬色板',
-          alt: '色卡面板，含基本色、莫蘭迪配色與從圖片提取的色卡'
+          title: '快捷工具與筆刷條',
+          desc: '支援自訂 28 個常用工具槽位與筆刷快捷條貼邊懸浮，單手即可快速切換筆刷、橡皮、吸管與套索。'
         }
       ],
-      specsEyebrow: '架構矩陣',
-      specsTitle: '專業、現代、可靠的底層架構',
-      specsSub: '基於現代 Android 與 Krita C++ 深度工程整合，帶來前所未有的創作流暢度',
+      specsTitle: '底層架構與核心細節',
+      specsSub: '圍繞 Android 平板效能與離線創作可靠性建構。',
       specs: [
         {
-          title: '圖層與圖層組管理',
-          desc: '動態稀疏瓦片記憶體管理，百層大畫布輕盈順暢；支援圖層組嵌套折疊、剪貼蒙版、Alpha 鎖定與 25 種混合模式'
+          title: '動態稀疏瓦片圖層',
+          desc: '依需求分配瓦片記憶體，百層大尺寸畫布依然保持流暢響應；完整支援剪貼蒙版、Alpha 鎖定與 25 種混合模式。'
         },
         {
-          title: '動畫與懸浮創作輔助',
-          desc: '內建逐幀手繪動畫時間軸與洋蔥皮透視輔助；支援畫布懸浮參考窗、自由雙指視口變換與無損高精度裁剪'
+          title: '35 種即時無損濾鏡',
+          desc: '涵蓋色彩調整、高斯與動態模糊、邊緣增強、色版映射及空間變形，所有濾鏡皆支援即時畫布預覽。'
         },
         {
-          title: '全流程事件流延時攝影',
-          desc: '零性能額外損耗記錄所有筆跡、圖層演變與濾鏡變遷；隨 .revp 獨立工程文件完整歸檔，支援 0.5x–4x 倍速無縫拖動回放'
+          title: '逐幀動畫時間軸',
+          desc: '內建逐幀手繪動畫軌道與洋蔥皮透視輔助，可直接完成動畫草稿繪製與預覽。'
         },
         {
-          title: '紙感觸覺與莫蘭迪美學',
-          desc: '整合真實紙張微摩擦音效與手寫筆震動反饋；原生支援 Material You 動態取色與自由工作區底色自訂'
+          title: '事件流延時回放',
+          desc: '以極低記憶體開銷記錄筆跡、圖層與濾鏡演變，隨 .revp 工程完整歸檔，支援 0.5x–4x 倍速拖動回放。'
         },
         {
-          title: '觸控手勢與視口變換',
-          desc: '雙指捏合流暢平移、縮放與任意角度旋轉畫布；雙指點擊復原、三指點擊重做與長按快捷吸色，絲滑跟手'
+          title: '觸控手勢與紙感反饋',
+          desc: '支援雙指平移縮放旋轉、雙指輕點復原、三指重做、長按吸色，以及紙面摩擦音效與壓感震動反饋。'
         },
         {
-          title: '獨立工程與離線安全',
-          desc: '基於 .revp 獨立工程文件打包歸檔，支援多檔後台靜默自動儲存與意外恢復機制，離線可用且不收集任何數據'
+          title: '獨立離線工程',
+          desc: '全部資料打包為獨立 .revp 檔案儲存在本地，支援後台多檔自動儲存與意外恢復，完全離線運行。'
         }
       ]
     },
     origin: {
-      eyebrow: '設計理念',
-      title: '純粹、專注、不妥協的創作體驗',
-      sub: '為真正熱愛畫畫的人而打造，讓工具成為雙手的自然延伸',
+      title: '設計原則',
+      sub: '專注數位繪畫本身，不以行動端為由削減核心能力。',
       pillars: [
         {
-          num: '01',
-          title: '拒絕功能閹割',
-          desc: '不以行動端為藉口簡化核心參數，完整保留桌面級圖層混合、物理顏料計算與深度壓感微調，讓專業畫師在平板上同樣擁有無妥協的創作上限'
+          title: '保留桌面級參數',
+          desc: '完整移植 Krita 物理顏料計算與多維度筆刷設定，讓畫師在 Android 平板上同樣擁有精準的筆觸與圖層控制。'
         },
         {
-          num: '02',
-          title: '沉浸心流狀態',
-          desc: '零商業廣告、零內購彈窗、完全離線可用，毫秒級自動保活與草稿恢復，介面與輔助工具靜默退至畫布之後，讓注意力全然聚焦於畫作本身'
+          title: '完全離線，零廣告內購',
+          desc: '無開屏廣告、無會員訂閱、不收集任何畫作或隱私資料，斷網環境下依然可正常新增、編輯與匯出工程。'
         },
         {
-          num: '03',
-          title: '純粹開源基石',
-          desc: '基於 GPL‑3.0 協議全量開源，自研 .revp 獨立工程與筆跡事件流開放歸檔，程式碼屬於全球創作者社群，永不設限、永不捆綁'
+          title: 'GPL-3.0 開放源碼',
+          desc: '應用源碼與 .revp 工程歸檔格式全部開源，遵循 GPL-3.0 協議開放給所有創作者與開發者。'
         }
-      ],
-      quote: '讓複雜的技術在畫布背後無聲運轉，把最純粹的掌控感交還給創作者'
+      ]
     },
     get: {
-      eyebrow: '取得應用',
-      title: '自由創作，現已就緒',
-      sub: '完全免費開源，不含任何商業廣告與應用內購，隨時隨地開啟專業創作',
-      meta: [
-        { k: '系統要求', v: 'Android 7.0+（API 24）' },
-        { k: '晶片架構', v: '64 位元 (arm64‑v8a) / 32 位元 (armeabi‑v7a)' },
-        { k: '開源協議', v: 'GPL‑3.0 開放源碼' },
-        { k: '交流社群', v: 'QQ 群 729283213' }
+      title: '下載 ReveriePaint',
+      sub: '完全免費開源，支援 Android 7.0 及以上裝置（64 位元 / 32 位元）。',
+      specLine: 'Android 7.0+ (API 24) · arm64-v8a / armeabi-v7a · GPL-3.0 開源協議',
+      primaryLinks: [
+        { text: '極速下載 APK', href: '/download/', primary: true },
+        { text: '使用手冊', href: '/docs/' },
+        { text: 'GitHub Releases', href: 'https://github.com/LanRhyme/ReveriePaint/releases' },
+        { text: 'Mirror醬通道', href: 'https://mirrorchyan.com/zh/projects?rid=ReveriePaint&os=android' }
       ],
-      ways: [
-        {
-          title: '取得安裝包',
-          body: 'ReveriePaint 完全免費開源，可直接造訪 GitHub Releases 取得官方正式構建包，或透過第三方鏡像通道下載',
-          links: [
-            { text: '極速下載 APK (加速通道)', href: '/download/', primary: true },
-            { text: '官方使用手冊', href: '/docs/', primary: false },
-            { text: 'GitHub Releases 歸檔', href: 'https://github.com/LanRhyme/ReveriePaint/releases', primary: false },
-            { text: 'Mirror醬下載通道', href: 'https://mirrorchyan.com/zh/projects?rid=ReveriePaint&os=android', primary: false }
-          ]
-        },
-        {
-          title: '交流群',
-          body: '歡迎加入 ReveriePaint 創作者交流群，交流平板手繪體驗、回饋功能建議與取得最新構建',
-          links: [
-            { text: '跳轉加群', href: 'https://qm.qq.com/q/729283213', primary: false }
-          ]
-        },
-        {
-          title: '源碼與共建',
-          body: '基於 Kotlin + Jetpack Compose 響應式架構與 C++ Krita 核心，歡迎提交 Issue 回饋與 PR 貢獻程式碼',
-          links: [
-            { text: '瀏覽 GitHub 倉庫', href: 'https://github.com/LanRhyme/ReveriePaint', primary: false },
-            { text: '提交 Issue 回饋', href: 'https://github.com/LanRhyme/ReveriePaint/issues', primary: false }
-          ]
-        }
-      ],
-      copyQQ: '複製群號: 729283213',
-      copiedQQ: '已複製群號 729283213',
-      starNote: '如果 ReveriePaint 對你的創作有所幫助，歡迎在 GitHub 為專案點亮 Star'
+      communityTitle: '創作者交流群',
+      communityBody: 'QQ 群 729283213 · 交流平板繪製體驗、分享筆刷設定與回饋建議',
+      copyQQ: '複製群號 729283213',
+      copiedQQ: '已複製 729283213',
+      joinQQ: '加入 QQ 群',
+      sourceTitle: '開源與貢獻',
+      sourceBody: '基於 Kotlin、Jetpack Compose 與 Krita C++ 核心開發，歡迎提交 Issue 或 PR',
+      repoLink: 'GitHub 倉庫',
+      issueLink: '提交 Issue'
     },
     footer: {
       tagline: 'Android 原生數位繪畫',
@@ -541,10 +407,10 @@ export const messages = {
       tagline: 'Native Android Digital Painting',
       nav: {
         features: 'Features',
-        toolkit: 'Color Studio',
-        origin: 'Philosophy',
-        get: 'Get App',
-        docs: 'Documentation'
+        toolkit: 'Quick Windows',
+        origin: 'Principles',
+        get: 'Download',
+        docs: 'Docs'
       },
       download: 'Download',
       mobileDownload: 'Download APK from Releases',
@@ -552,210 +418,143 @@ export const messages = {
       langTitle: 'Language'
     },
     hero: {
-      eyebrow: 'Android Tablet Painting · GPL‑3.0 Open Source · QQ Group 729283213',
       titleLine1: 'Desktop-class raster engine,',
       titleLine2: 'built for Android tablets',
-      sub: 'Powered by the Krita C++ native raster engine with modern touch interactions, featuring 240+ official brush presets, dynamic sparse-tile layers, multi-protocol stylus tuning, and event-stream time-lapse replay, bringing uncompromised professional creation to mobile devices',
+      sub: 'Powered by the Krita C++ native raster engine with 240+ official brush presets, dynamic sparse-tile layers, multi-brand stylus pressure tuning, and event-stream time-lapse replay. Free and open source under GPL-3.0.',
       downloadApk: 'Download APK',
       docs: 'Documentation',
-      source: 'GitHub Source',
-      statBrushes: 'Official Brushes',
-      statBlend: 'Blend Modes',
-      statFilters: 'Live Filters',
-      statLicense: 'Free & Open Source',
-      unitKinds: '',
-      deviceAlt: 'Line art of dragon and cat drawn on ReveriePaint canvas',
-      deviceNote: 'Real Device Capture · Professional Android Tablet Creation'
+      source: 'GitHub',
+      colophon: 'Android 7.0+ · Krita C++ Core · 240+ Brushes · 25 Blend Modes · 35 Live Filters · GPL-3.0',
+      deviceAlt: 'ReveriePaint canvas showing layers panel, brush docks, and artwork in progress'
     },
     features: {
-      eyebrow: 'Core Features',
-      title: 'Uncompromising Desktop-Grade Workflow',
-      sub: 'Discarding mobile simplifications and giving full creative parameter control back to artists',
+      title: 'Professional Creation Workflow',
+      sub: 'Desktop-grade brush parameters and layer control, engineered specifically for Android touch and stylus input.',
       blocks: [
         {
           id: 'bench',
-          kicker: 'Brush Studio',
-          title: 'Rooted in Krita Core, Master Every Stroke',
-          body: 'Directly reusing the core Krita brush engine, providing authentic physical strokes and paint mixing. Brush tips, smudge blending, dynamic damping, and pressure curves are fully configurable and exportable as custom presets',
-          points: [
-            'Krita official raster and physical paint simulation engine',
-            'Round, square, and custom brush tip texture imports',
-            'Full pressure dynamic curves and parameter fine-tuning'
-          ],
-          alt: 'Brush studio with parameter categories on the left and brush tip textures, feathering, and antialiasing on the right'
+          label: 'Brush Studio',
+          title: 'Krita-Powered Brush Studio',
+          body: 'Built directly on Krita\'s brush rendering core with procedural vector tips, brush tip libraries, Default/Gaussian/Soft feathering, aspect ratio and compass rotation, plus an offline scratchpad for instant stroke testing.',
+          tags: ['Procedural Vector Tip', 'Brush Tip Library', 'Three Feather Profiles', 'Live Scratchpad'],
+          alt: 'Brush Studio interface with tip controls on the left and live scratchpad on the right'
         },
         {
           id: 'pen',
-          kicker: 'Stylus Tuning',
-          title: 'Hardware-level Pressure Tuning, Tailored for Multi-brand Styluses',
-          body: 'Low-level optimizations for multi-brand styluses and standard Android stylus protocols. Features custom pressure curves and hover cursor preview, eliminating jitter and latency',
-          points: [
-            'HUAWEI M-Pencil NearLink 16K pressure & side-key shortcuts',
-            'OPPO / OnePlus touch slide gestures and paper-like haptic vibration',
-            'Deep support for Samsung S Pen and universal Android protocols',
-            'Multi-point custom pressure curves and live scratchpad'
+          label: 'Stylus Tuning',
+          title: 'Multi-Brand Stylus & Pressure Curves',
+          body: 'Includes an editable pressure mapping curve with five quick presets, tailored button mappings, slide gestures, and haptic feedback for major Android tablet styluses alongside standard Android stylus protocols.',
+          tags: [
+            'OPPO Pencil 2 Pro',
+            'HUAWEI M-Pencil',
+            'HONOR Magic-Pencil',
+            'Samsung S Pen',
+            'Xiaomi Stylus',
+            'vivo / iQOO Pencil',
+            'Android Stylus Protocol'
           ],
-          alt: 'Stylus settings page with multi-brand profiles and custom pressure curve tuning'
+          alt: 'Stylus settings showing custom pressure curve mapping and supported stylus hardware'
         },
         {
-          id: 'lasso',
-          kicker: 'Precision Selection',
-          title: 'Point-by-point Multi-segment Polygonal Lasso',
-          body: 'Designed for complex illustration compositions, featuring precise nodal snapping, single-point undo, seamless closing, add/subtract/invert modes, and live feathering down to each pixel',
-          points: [
-            'Precise point placement with independent single-node undo',
-            'Add, subtract, invert modes with live edge feathering',
-            'Seamless blending of freehand drawing and polygon nodes'
-          ],
-          alt: 'Polygonal lasso selecting an area on canvas with floating toolbar for closing, undoing, and feathering'
-        },
-        {
-          id: 'reference',
-          kicker: 'Floating Reference',
-          title: 'Dual-mode Floating Reference Window, Complete Compositional Control',
-          body: 'Freely floating, panning, and zooming above the canvas. Supports loading high-res external reference images or live mirroring the main canvas to check composition, symmetry, and values anytime',
-          points: [
-            'External reference image and canvas mirroring dual modes',
-            'Free drag, pinch zoom, and independent lock',
-            'Zero obstruction to main workspace, maintaining creative flow'
-          ],
-          alt: 'Canvas interface with floating reference window displaying reference image while main canvas shows linework'
-        }
-      ],
-      pills: [
-        {
-          title: '35 Real-time Filters',
-          desc: 'Color adjustments, blurs, edge enhancements, channel mapping, artistic effects, and warping with instant preview'
-        },
-        {
-          title: '25 Blend Modes',
-          desc: 'Full support for Multiply, Screen, Overlay, Soft Light, Hard Light, Color Dodge, and more'
-        },
-        {
-          title: 'Customizable Toolbar',
-          desc: 'Arrange up to 28 frequently used tool slots to match your habits, keeping the workspace clean'
+          id: 'stats',
+          label: 'Creation Stats',
+          title: 'Local Creation Metrics & Heatmap',
+          body: 'Automatically aggregates total drawing time, stroke counts, artworks, and exports, visualized through a 52-week activity heatmap, preferred canvas ratios, and most-used brushes—stored strictly on-device.',
+          tags: ['Hours & Strokes', '52-Week Heatmap', 'Canvas Ratios', 'Top Brushes'],
+          alt: 'Creation Stats & Insights page showing drawing hours, stroke count, 52-week heatmap, and brush usage'
         }
       ]
     },
     toolkit: {
-      eyebrow: 'Color Studio',
-      title: 'Intuitive & Methodical Color Experience',
-      sub: 'From classic color wheels to 3D lighting spheres, grounding every color choice',
+      title: 'Floating Quick Windows',
+      sub: 'Reference viewer, color pickers, layer stack, and brush strips float independently and tuck away whenever you need full canvas space.',
+      showcase: {
+        alt: 'ReveriePaint canvas displaying floating reference window, HSV and OKLCH pickers, layer stack, and brush dock'
+      },
       colors: [
         {
-          title: 'SAI Classic V-HSV Wheel',
-          desc: 'Recreates the iconic PaintTool SAI color picker: outer hue ring paired with an inner saturation/value square, with slider precision',
-          alt: 'PaintTool SAI classic V-HSV wheel with square saturation/value box and H/S/V sliders'
+          title: 'Floating Reference Window',
+          desc: 'Load high-res external reference images or mirror the live canvas in real time, with free drag, pinch zoom, and position lock.'
         },
         {
-          title: 'Color Harmony Assistant',
-          desc: 'Built-in color theory rules including complementary, split-complementary, analogous, and triadic, marking related colors directly on the ring',
-          alt: 'Color harmony wheel displaying linked harmonious color markers'
+          title: 'Multi-Mode Color Pickers',
+          desc: 'Open classic HSV and perceptually uniform OKLCH pickers together, with built-in color harmony and 3D lighting sphere modes.'
         },
         {
-          title: '3D Lighting Sphere',
-          desc: 'Simulates physical light on a sphere; drag the light cursor to instantly extract highlight, base color, terminator, and ambient bounce',
-          alt: '3D sphere color panel showing light source, highlights, base colors, and shadow values'
+          title: 'Floating Layer Panel',
+          desc: 'Nested layer groups, clipping masks, alpha lock, and 25 blend modes stay organized in a compact movable window.'
         },
         {
-          title: 'Smart Palette & Image Extraction',
-          desc: 'Built-in essential palettes and Morandi themes, with batch color extraction directly from imported reference pictures',
-          alt: 'Palette panel with basic swatches, Morandi colors, and extracted palettes'
+          title: 'Dockable Tool & Brush Strips',
+          desc: 'Arrange up to 28 quick tool slots and favorite brush strips along the canvas edges for fast one-tap switching.'
         }
       ],
-      specsEyebrow: 'Tech Matrix',
-      specsTitle: 'Professional, Modern, and Resilient Architecture',
-      specsSub: 'Engineered with modern Android architectures and Krita C++ integration for unparalleled creative smoothness',
+      specsTitle: 'Architecture & Core Capabilities',
+      specsSub: 'Engineered for native Android performance and reliable offline workflows.',
       specs: [
         {
-          title: 'Layers & Group Management',
-          desc: 'Dynamic sparse-tile memory management keeping 100+ layer canvases fluid; supports group nesting, clipping masks, alpha lock, and 25 blend modes'
+          title: 'Sparse-Tile Layer Engine',
+          desc: 'Allocates tile memory dynamically so 100+ layer canvases stay responsive, with nested groups, clipping masks, alpha lock, and 25 blend modes.'
         },
         {
-          title: 'Animation & Floating Aids',
-          desc: 'Built-in frame-by-frame animation timeline and onion skinning; floating reference window, smooth viewport transforms, and lossless cropping'
+          title: '35 Real-Time Filters',
+          desc: 'Live canvas preview across color adjustments, Gaussian and motion blurs, edge enhancement, channel mapping, and spatial distortion.'
+        },
+        {
+          title: 'Frame Animation Timeline',
+          desc: 'Built-in frame-by-frame drawing timeline with onion skinning for drafting and previewing motion directly inside the app.'
         },
         {
           title: 'Event-Stream Time-Lapse',
-          desc: 'Records all strokes, layers, and filters with zero performance overhead; bundled within .revp files with 0.5x–4x playback'
+          desc: 'Records every stroke, layer change, and filter inside .revp files with minimal overhead, scrubbing smoothly from 0.5x to 4x.'
         },
         {
-          title: 'Paper Acoustics & Aesthetics',
-          desc: 'Integrated paper friction acoustic feedback and stylus haptic vibration; native Material You dynamic colors and custom canvas background tones'
+          title: 'Gestures & Paper Haptics',
+          desc: 'Two-finger pan/zoom/rotate, two-finger tap undo, three-finger redo, long-press eyedropper, paper friction acoustics, and stylus haptics.'
         },
         {
-          title: 'Touch Gestures & Transforms',
-          desc: 'Fluid two-finger pan, zoom, and rotate; two-finger tap undo, three-finger redo, and long-press eyedropper with instant responsiveness'
-        },
-        {
-          title: 'Standalone Project & Security',
-          desc: 'Packaged into self-contained .revp project files with multi-tier background auto-save and draft recovery; works completely offline with zero data collection'
+          title: 'Standalone Offline .revp',
+          desc: 'All project data is packaged locally into self-contained .revp files with multi-tier background auto-save and crash recovery.'
         }
       ]
     },
     origin: {
-      eyebrow: 'Philosophy',
-      title: 'Pure, Focused, Uncompromised Experience',
-      sub: 'Built for passionate artists, making the tool a natural extension of your hands',
+      title: 'Design Principles',
+      sub: 'Focused on digital painting itself, without cutting core desktop capabilities on mobile.',
       pillars: [
         {
-          num: '01',
-          title: 'No Feature Cuts',
-          desc: 'No simplifying core features under the pretext of being mobile. Desktop-grade layer blending, physical paint calculation, and deep pressure tuning remain intact'
+          title: 'Full Parameter Control',
+          desc: 'Retains Krita\'s physical pigment engine and detailed brush settings so tablet artists get the same precision as desktop workflows.'
         },
         {
-          num: '02',
-          title: 'Immersive Creative Flow',
-          desc: 'Zero ads, zero in-app purchases, completely offline, with millisecond-level auto-save and recovery, keeping attention entirely focused on the artwork'
+          title: 'Offline & Ad-Free',
+          desc: 'Zero splash ads, zero subscriptions, and zero telemetry. Create, edit, and export projects cleanly without an internet connection.'
         },
         {
-          num: '03',
-          title: 'Pure Open-Source Foundation',
-          desc: 'Fully open source under GPL‑3.0 with open .revp project files and event streams. Belonging to the global creative community, never locked in'
+          title: 'GPL-3.0 Open Source',
+          desc: 'Full application source code and the .revp project specification are openly available under the GPL-3.0 license.'
         }
-      ],
-      quote: 'Letting complex technology run silently behind the canvas, handing pure creative control back to the artist'
+      ]
     },
     get: {
-      eyebrow: 'Get App',
-      title: 'Create Freely, Ready Now',
-      sub: 'Completely free and open-source, without ads or in-app purchases. Professional digital painting anywhere, anytime',
-      meta: [
-        { k: 'OS Requirement', v: 'Android 7.0+ (API 24)' },
-        { k: 'Architecture', v: '64-bit (arm64‑v8a) & 32-bit (armeabi‑v7a)' },
-        { k: 'License', v: 'GPL‑3.0 Open Source' },
-        { k: 'Community', v: 'QQ Group 729283213' }
+      title: 'Download ReveriePaint',
+      sub: 'Free and open source for Android 7.0+ devices (64-bit & 32-bit).',
+      specLine: 'Android 7.0+ (API 24) · arm64-v8a / armeabi-v7a · GPL-3.0 License',
+      primaryLinks: [
+        { text: 'Fast Download APK', href: '/download/', primary: true },
+        { text: 'Documentation', href: '/docs/' },
+        { text: 'GitHub Releases', href: 'https://github.com/LanRhyme/ReveriePaint/releases' },
+        { text: 'MirrorChyan', href: 'https://mirrorchyan.com/zh/projects?rid=ReveriePaint&os=android' }
       ],
-      ways: [
-        {
-          title: 'Get Installation Package',
-          body: 'ReveriePaint is completely free and open source. Download the official release directly from GitHub Releases or via third-party mirrors',
-          links: [
-            { text: 'Fast Download APK (Mirrors)', href: '/download/', primary: true },
-            { text: 'Documentation', href: '/docs/', primary: false },
-            { text: 'GitHub Releases', href: 'https://github.com/LanRhyme/ReveriePaint/releases', primary: false },
-            { text: 'MirrorChyan Fast Channel', href: 'https://mirrorchyan.com/zh/projects?rid=ReveriePaint&os=android', primary: false }
-          ]
-        },
-        {
-          title: 'Community Group',
-          body: 'Join the ReveriePaint creators group to share tablet drawing experiences, provide suggestions, and receive update notifications',
-          links: [
-            { text: 'Join Group', href: 'https://qm.qq.com/q/729283213', primary: false }
-          ]
-        },
-        {
-          title: 'Source & Contributing',
-          body: 'Built with Kotlin, Jetpack Compose, and the C++ Krita engine. Issues and pull requests are warmly welcomed',
-          links: [
-            { text: 'Browse GitHub Repo', href: 'https://github.com/LanRhyme/ReveriePaint', primary: false },
-            { text: 'Submit Issue', href: 'https://github.com/LanRhyme/ReveriePaint/issues', primary: false }
-          ]
-        }
-      ],
-      copyQQ: 'Copy Group ID: 729283213',
-      copiedQQ: 'Copied Group ID 729283213',
-      starNote: 'If ReveriePaint has been useful to your work, a Star on GitHub is appreciated'
+      communityTitle: 'Creator Community',
+      communityBody: 'QQ Group 729283213 · Share tablet workflows, brush presets, and feedback',
+      copyQQ: 'Copy QQ ID 729283213',
+      copiedQQ: 'Copied 729283213',
+      joinQQ: 'Join QQ Group',
+      sourceTitle: 'Source & Contributing',
+      sourceBody: 'Built with Kotlin, Jetpack Compose, and Krita C++. Issues and pull requests are welcome',
+      repoLink: 'GitHub Repository',
+      issueLink: 'Submit Issue'
     },
     footer: {
       tagline: 'Native Android Digital Painting',
@@ -792,9 +591,9 @@ export const messages = {
       tagline: 'Android ネイティブ デジタルペイント',
       nav: {
         features: 'コア機能',
-        toolkit: 'カラー工房',
-        origin: '設計思想',
-        get: 'アプリを入手',
+        toolkit: 'クイックウィンドウ',
+        origin: '設計原則',
+        get: '入手',
         docs: 'ドキュメント'
       },
       download: 'ダウンロード',
@@ -803,210 +602,143 @@ export const messages = {
       langTitle: '表示言語'
     },
     hero: {
-      eyebrow: 'Android タブレット プロ制作 · GPL‑3.0 オープンソース · QQグループ 729283213',
       titleLine1: 'デスクトップ級の画像処理エンジンを、',
       titleLine2: 'Android タブレットへ',
-      sub: 'Krita C++ ネイティブ画像処理エンジンと最新のタッチ操作を融合。240以上の公式ブラシプリセット、動的スパースタイルレイヤー、各社スタイラスペン対応の筆圧調整、イベント記録によるタイムラプス再生を備え、妥協のないプロの制作環境を実現します',
+      sub: 'Krita C++ ネイティブ画像処理コアを採用し、240以上の公式ブラシプリセット、動的スパースタイルレイヤー、各社スタイラス対応の筆圧調整、イベント記録タイムラプスを備えています。GPL-3.0 で完全無料・広告なし。',
       downloadApk: 'APK をダウンロード',
       docs: 'ドキュメント',
-      source: 'GitHub ソース',
-      statBrushes: '公式フィジカルブラシ',
-      statBlend: 'レイヤー描画モード',
-      statFilters: 'リアルタイムフィルター',
-      statLicense: '完全無料・オープンソース',
-      unitKinds: ' 種類',
-      deviceAlt: 'ReveriePaint キャンバスで描かれたドラゴンと猫の線画',
-      deviceNote: '実機画面 · Android タブレットでのプロ創作体験'
+      source: 'GitHub',
+      colophon: 'Android 7.0+ · Krita C++ コア · 240+ ブラシ · 25 描画モード · 35 フィルター · GPL-3.0',
+      deviceAlt: 'ReveriePaint のメインキャンバス。レイヤーパネル・ブラシバーと制作画面'
     },
     features: {
-      eyebrow: 'コア機能',
-      title: '妥協なきデスクトップ級の創作環境',
-      sub: 'モバイル特有の機能制限を排し、細部まで思い通りのコントロールを創作者へ',
+      title: 'プロ仕様の制作ワークフロー',
+      sub: 'デスクトップ級のパラメータ調整とブラシ制御を、Android タブレットのタッチとペン操作向けに最適化しました。',
       blocks: [
         {
           id: 'bench',
-          kicker: 'ブラシ工房',
-          title: 'Krita ネイティブコアを採用、自在なストローク表現',
-          body: 'Krita のコアブラシ描画エンジンを直接採用し、リアルな筆致と混色シミュレーションを提供。ブラシ先端テクスチャ、混色・にじみ、動的ダンピング、筆圧カーブを自由に微調整し、プリセットとして保存可能',
-          points: [
-            'Krita 公式画像処理と絵の具シミュレーションコア',
-            '円形・四角形およびカスタムブラシ先端テクスチャの読み込み',
-            '筆圧ダイナミックカーブと各種パラメータの精密調整'
-          ],
-          alt: 'ブラシ工房。左側にパラメータ分類、右側にブラシ先端テクスチャ選択やアンチエイリアス設定'
+          label: 'ブラシ工房',
+          title: 'Krita コア採用のブラシ工房',
+          body: 'Krita のブラシ描画エンジンを直接統合。生成式ベクター先端、テクスチャライブラリ、3種類のエッジぼかし、真円率コンパスを調整し、右側の試し書きボードで即座に描き味を確認できます。',
+          tags: ['生成式ベクター先端', '先端テクスチャ集', '3種のエッジぼかし', 'リアルタイム試し書き'],
+          alt: 'ブラシ工房画面。左側に先端形状とパラメータ設定、右側に試し書きボードを表示'
         },
         {
           id: 'pen',
-          kicker: 'スタイラスペン最適化',
-          title: 'ハードウェア級の筆圧調整、各社スタイラスに深層対応',
-          body: '各社スタイラスペンおよび Android 標準プロトコル向けに深層チューニング。カスタム筆圧レスポンス曲線とホバーカーソルプレビューを搭載し、遅延や途切れを徹底排除',
-          points: [
-            'HUAWEI M-Pencil NearLink 16K筆圧およびサイドキー操作',
-            'OPPO / OnePlus スライド操作および紙の質感を模した微振動フィードバック',
-            'Samsung S Pen および汎用 Android プロトコルの完全サポート',
-            'マルチポイントカスタム筆圧カーブとリアルタイム試し書きエリア'
+          label: 'スタイラス対応',
+          title: '各社スタイラスと筆圧カーブ調整',
+          body: '編集可能な筆圧カーブと5つのプリセットを内蔵。主要Androidタブレットのスタイラス固有のボタン割り当てや微振動に加え、汎用Androidプロトコルにも完全対応します。',
+          tags: [
+            'OPPO Pencil 2 Pro',
+            'HUAWEI M-Pencil',
+            'HONOR Magic-Pencil',
+            'Samsung S Pen',
+            'Xiaomi スタイラス',
+            'vivo / iQOO Pencil',
+            '汎用 Android プロトコル'
           ],
-          alt: 'スタイラスペン設定画面。ブランド別最適化とカスタム筆圧カーブ微調整'
+          alt: 'スタイラス設定画面。カスタム筆圧カーブと対応スタイラス一覧を表示'
         },
         {
-          id: 'lasso',
-          kicker: '高精度選択範囲',
-          title: '1点ずつ制御可能なポリラインなげなわ',
-          body: '複雑な構図向けに設計された折れ線選択ツール。正確な頂点配置、1点ごとの取り消し、シームレスなパス閉じ、追加・削除・反転およびリアルタイムぼかしに対応',
-          points: [
-            '正確な頂点配置とステップごとの取り消し',
-            '追加・一部除外・反転とリアルタイム境界ぼかし',
-            'フリーハンド描画と多角形ノードのシームレスな切り替え'
-          ],
-          alt: 'キャンバス上でポリラインなげなわが範囲選択中、下部のフローティングバーで結合・取り消し・ぼかしを操作'
-        },
-        {
-          id: 'reference',
-          kicker: 'フローティング参照',
-          title: 'デュアルモード参照ウィンドウ、全体の構図を自在に俯瞰',
-          body: 'キャンバス上に自由に浮かべ、移動・拡大縮小が可能。高解像度の外部画像読み込みはもちろん、メインキャンバスのリアルタイム左右反転・ミラー投影に対応',
-          points: [
-            '外部参照画像とキャンバス反転ミラーの2モード',
-            '自由ドラッグ、2本指ピンチ拡大縮小、独立ロック',
-            'メイン作業領域を邪魔せず、没入感を持続'
-          ],
-          alt: 'キャンバス画面。フローティング参照ウィンドウが表示され、メイン画面で人物線画を制作中'
-        }
-      ],
-      pills: [
-        {
-          title: '35 種類のリアルタイムフィルター',
-          desc: '色調補正、ぼかし、輪郭強調、チャンネル操作、アート効果、変形などリアルタイムプレビューに対応'
-        },
-        {
-          title: '25 種類の描画モード',
-          desc: '乗算、スクリーン、オーバーレイ、ソフトライト、ハードライト、覆い焼きなど多彩な描画モードを網羅'
-        },
-        {
-          title: 'カスタマイズ可能なツールバー',
-          desc: '描画スタイルに合わせて28箇所のツールスロットを自由配置、すっきりとした作業空間をキープ'
+          id: 'stats',
+          label: '制作データ',
+          title: 'ローカル制作統計とヒートマップ',
+          body: '累計制作時間、総ストローク数、作品数、書き出し履歴を自動集計し、52週間の制作ヒートマップや定番キャンバス比率、愛用ブラシの統計を端末内に保存します。',
+          tags: ['累計時間・総画数', '52週間ヒートマップ', 'よく使うキャンバス比率', '愛用ブラシ統計'],
+          alt: '制作データ画面。累計制作時間、総ストローク数、52週間ヒートマップとブラシ傾向を表示'
         }
       ]
     },
     toolkit: {
-      eyebrow: 'カラー工房',
-      title: '直感と理論が調和する配色システム',
-      sub: '定番のカラーサークルから3D陰影球まで、色彩選びを的確にサポート',
+      title: '自由配置のフローティングウィンドウ',
+      sub: '参照ウィンドウ、カラーピッカー、レイヤー、ブラシバーをキャンバス上に独立配置し、必要なときだけ素早く呼び出せます。',
+      showcase: {
+        alt: '参照ウィンドウ、HSV・OKLCH ピッカー、レイヤーパネル、ブラシバーを同時に展開した実機画面'
+      },
       colors: [
         {
-          title: 'SAI スタイル V-HSV カラーサークル',
-          desc: 'PaintTool SAI 伝統のカラーピッカーを再現。外周の色相環と内側の彩度・明度スクエア、さらに数値スライダーで精密に調整可能',
-          alt: 'SAI クラシック V-HSV カラーホイール'
+          title: 'フローティング参照',
+          desc: '外部の高解像度画像とメインキャンバスのリアルタイム反転ミラーに対応。自由移動、ピンチ拡大縮小、位置ロックが可能です。'
         },
         {
-          title: 'ハーモニー配色アシスタント',
-          desc: '補色、分裂補色、類似色、トライアドなど色彩理論に基づく配色パターンをサークル上に自動表示し、パレットへ一括保存',
-          alt: 'サークル上に関連色を表示する調和カラーサークル'
+          title: 'マルチモード配色ウィンドウ',
+          desc: '定番の HSV サークルと知覚均等な OKLCH スライス／サークル／スライダーを同時表示でき、ハーモニー配色や 3D 陰影球にも対応します。'
         },
         {
-          title: '3D 陰影ライティング球',
-          desc: '球体の立体的な受光環境をシミュレート。光源カーソルをドラッグするだけで、ハイライト、固有色、明暗境界線、反射光を即座にサンプリング',
-          alt: '3D陰影球カラーパネル。受光点やハイライト、陰影の色を抽出'
+          title: '独立レイヤーパネル',
+          desc: 'レイヤー管理、グループ階層化、クリッピング、不透明度ロック、25種の描画モードをコンパクトな浮動パネルにまとめました。'
         },
         {
-          title: 'スマートパレット＆画像カラー抽出',
-          desc: '基本カラーやモランディパレットを内蔵。読み込んだ参考画像から高品位な配色を一括抽出することも可能',
-          alt: '基本色や画像抽出パレットが並ぶカラーパレットパネル'
+          title: 'カスタムツール＆ブラシバー',
+          desc: '28枠のツールスロットとブラシバーをキャンバス周縁に配置でき、ペン・消しゴム・スポイトを素早く切り替えられます。'
         }
       ],
-      specsEyebrow: 'アーキテクチャ',
-      specsTitle: 'プロフェッショナルで堅牢な基盤設計',
-      specsSub: '最新の Android と Krita C++ の深層統合により、比類なき快適さを実現',
+      specsTitle: 'アーキテクチャと基盤仕様',
+      specsSub: 'Android ネイティブの軽快な動作とオフライン制作の信頼性を重視した設計です。',
       specs: [
         {
-          title: 'レイヤー＆グループ管理',
-          desc: '動的スパースタイルメモリ管理により100枚を超えるレイヤーも軽快に動作。グループの階層化、クリッピングマスク、不透明度ロック、25種類の描画モードに対応'
+          title: '動的スパースタイルレイヤー',
+          desc: '必要なタイルのみメモリを確保し、100枚を超えるレイヤーでも軽快に動作。グループ階層・クリッピング・25種の描画モードに対応。'
         },
         {
-          title: 'アニメーション＆制作補助',
-          desc: '手描きコマ打ちアニメーションタイムラインとオニオンスキン機能を内蔵。キャンバス参照ウィンドウや自由な2本指視点変換、高精度トリミングを搭載'
+          title: '35 種類のリアルタイムフィルター',
+          desc: '色調補正、ガウス・モーションぼかし、輪郭強調、チャンネル操作、空間変形をリアルタイムでキャンバス上にプレビュー。'
         },
         {
-          title: '全プロセス イベント記録タイムラプス',
-          desc: '描画処理に負荷をかけることなくストロークやレイヤー、フィルターの変遷を記録。.revp 形式に完全保存され、0.5x〜4x の可変速再生が可能'
+          title: 'コマ打ちアニメーション',
+          desc: '手描きコマ打ちタイムラインとオニオンスキン表示を内蔵し、アプリ内でそのままラフアニメを確認できます。'
         },
         {
-          title: '紙の触覚とモランディの美学',
-          desc: '紙との摩擦音やペン先の微振動フィードバックを統合。Material You 動的カラーと作業領域のカスタム背景色に対応'
+          title: 'イベント記録タイムラプス',
+          desc: '描画に負荷をかけずストロークとレイヤー履歴を .revp に保存し、0.5x〜4x の可変速スクラブ再生に対応。'
         },
         {
-          title: 'タッチジェスチャーと視点変換',
-          desc: '2本指ピンチで滑らかに移動・拡大・回転。2本指タップで取り消し、3本指タップでやり直し、長押しスポイトなど直感的な操作感'
+          title: 'タッチ操作と紙の触覚',
+          desc: '2本指での移動・拡大・回転、2本指タップで戻す、3本指でやり直し、長押しスポイト、紙の摩擦音と微振動フィードバックに対応。'
         },
         {
-          title: 'スタンドアロンプロジェクト＆安全保存',
-          desc: '完全自己完結の .revp 形式で保存。バックグラウンド自動保存と不意のクラッシュ復旧に対応し、完全オフライン動作でプライバシーを保護'
+          title: '完全オフライン .revp 形式',
+          desc: 'すべてのデータを独立した .revp ファイルでローカル保存。多段階の自動保存とクラッシュ復旧を備え、オフラインで完結します。'
         }
       ]
     },
     origin: {
-      eyebrow: '設計思想',
-      title: '純粋・集中・妥協のない創作体験',
-      sub: '絵を愛するすべての人のために、ツールを手の一部のようになじませる',
+      title: '設計原則',
+      sub: 'モバイルであってもコア機能を削らず、純粋な制作環境を提供します。',
       pillars: [
         {
-          num: '01',
-          title: '機能の簡略化を排す',
-          desc: 'モバイルだからとコア機能を削ることなく、デスクトップ級のレイヤー合成、絵の具シミュレーション、細やかな筆圧微調整をそのまま搭載'
+          title: 'デスクトップ級の制御性',
+          desc: 'Krita の物理混色と詳細なブラシ設定をそのまま継承し、タブレットでも緻密な描画コントロールを実現します。'
         },
         {
-          num: '02',
-          title: '没入できるクリエイティブフロー',
-          desc: '広告や課金表示は一切なし、完全オフライン動作。ミリ秒単位の自動保存と復元を備え、余計なUIを極力省いて創作に没頭できます'
+          title: '完全オフライン・広告なし',
+          desc: '広告表示、課金要素、データ収集は一切ありません。ネット接続なしでも制作・編集・書き出しが完結します。'
         },
         {
-          num: '03',
-          title: '揺るぎないオープンソース基盤',
-          desc: 'GPL‑3.0 ライセンスに基づく完全オープンソース。独自形式 .revp とストロークイベントを公開し、特定の囲い込みを行わない自由な創作を支えます'
+          title: 'GPL-3.0 オープンソース',
+          desc: 'アプリのソースコードと .revp プロジェクト形式は GPL-3.0 ライセンスのもと全面公開されています。'
         }
-      ],
-      quote: '複雑な技術はキャンバスの裏側に隠し、描く歓びと確かな手応えを創作者へ'
+      ]
     },
     get: {
-      eyebrow: 'アプリを入手',
-      title: '自由な創作を、今すぐ',
-      sub: '完全無料かつオープンソース。広告や課金は一切なし、いつでもプロレベルの創作を',
-      meta: [
-        { k: 'システム要件', v: 'Android 7.0+（API 24）' },
-        { k: 'アーキテクチャ', v: '64-bit (arm64‑v8a) / 32-bit (armeabi‑v7a)' },
-        { k: 'ライセンス', v: 'GPL‑3.0 オープンソース' },
-        { k: 'コミュニティ', v: 'QQ グループ 729283213' }
+      title: 'ReveriePaint をダウンロード',
+      sub: '完全無料・オープンソース。Android 7.0 以上（64-bit / 32-bit）に対応しています。',
+      specLine: 'Android 7.0+ (API 24) · arm64-v8a / armeabi-v7a · GPL-3.0 ライセンス',
+      primaryLinks: [
+        { text: 'APK を高速ダウンロード', href: '/download/', primary: true },
+        { text: 'ドキュメント', href: '/docs/' },
+        { text: 'GitHub Releases', href: 'https://github.com/LanRhyme/ReveriePaint/releases' },
+        { text: 'MirrorChyan', href: 'https://mirrorchyan.com/zh/projects?rid=ReveriePaint&os=android' }
       ],
-      ways: [
-        {
-          title: 'インストールパッケージの入手',
-          body: 'ReveriePaint は完全無料かつオープンソースです。GitHub Releases より公式ビルドを入手するか、高速ミラー配信をご利用ください',
-          links: [
-            { text: '高速ダウンロード APK (ミラー)', href: '/download/', primary: true },
-            { text: '公式ドキュメント', href: '/docs/', primary: false },
-            { text: 'GitHub Releases', href: 'https://github.com/LanRhyme/ReveriePaint/releases', primary: false },
-            { text: 'MirrorChyan 高速ダウンロード', href: 'https://mirrorchyan.com/zh/projects?rid=ReveriePaint&os=android', primary: false }
-          ]
-        },
-        {
-          title: 'コミュニティグループ',
-          body: 'ReveriePaint クリエイター交流グループへ参加し、タブレットでの描き味やご要望を共有しましょう',
-          links: [
-            { text: 'グループに参加', href: 'https://qm.qq.com/q/729283213', primary: false }
-          ]
-        },
-        {
-          title: 'ソースコードと開発参加',
-          body: 'Kotlin + Jetpack Compose および C++ Krita エンジンで構築。Issue や Pull Request でのご参加を歓迎します',
-          links: [
-            { text: 'GitHub リポジトリを見る', href: 'https://github.com/LanRhyme/ReveriePaint', primary: false },
-            { text: 'フィードバック・Issue を投稿', href: 'https://github.com/LanRhyme/ReveriePaint/issues', primary: false }
-          ]
-        }
-      ],
-      copyQQ: 'グループ番号をコピー: 729283213',
-      copiedQQ: 'コピーしました: 729283213',
-      starNote: 'ReveriePaint が制作の役に立ったら、GitHub での Star を歓迎します'
+      communityTitle: 'クリエイター交流グループ',
+      communityBody: 'QQ グループ 729283213 · 描き味の相談、ブラシ設定の共有、フィードバックはこちら',
+      copyQQ: '番号をコピー 729283213',
+      copiedQQ: 'コピーしました 729283213',
+      joinQQ: 'グループに参加',
+      sourceTitle: 'ソースコードと貢献',
+      sourceBody: 'Kotlin・Jetpack Compose・Krita C++ コアで構築。Issue や PR を歓迎します',
+      repoLink: 'GitHub リポジトリ',
+      issueLink: 'Issue を投稿'
     },
     footer: {
       tagline: 'Android ネイティブ デジタルペイント',
@@ -1060,7 +792,6 @@ export function toggleLang() {
   setLang(nextMap[currentLang.value] || 'zh-CN')
 }
 
-// 初始化时设定 document.documentElement.lang
 if (typeof document !== 'undefined') {
   document.documentElement.lang = currentLang.value
 }
@@ -1073,7 +804,6 @@ export function useI18n() {
       if (current && current[key] !== undefined) {
         current = current[key]
       } else {
-        // fallback to zh-CN
         let fallback = messages['zh-CN']
         for (const fbKey of keys) {
           if (fallback && fallback[fbKey] !== undefined) {

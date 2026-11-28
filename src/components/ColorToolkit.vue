@@ -1,48 +1,23 @@
 <script setup>
-import { ref, computed } from 'vue'
-import { gsap, isFineHoverPointer } from '../composables/useGsap.js'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { gsap, ScrollTrigger, createEditorialContext, isFineHoverPointer } from '../composables/useGsap.js'
 import { useI18n } from '../composables/useI18n.js'
-import wheel from '../assets/shots/ui-wheel.webp'
-import harmony from '../assets/shots/harmony.webp'
-import sphere3d from '../assets/shots/ui-sphere3d.webp'
-import palette from '../assets/shots/ui-palette.webp'
+import { headerDarkRef } from '../composables/useAtelierBus.js'
+import colorReference from '../assets/shots/color-reference.webp'
+import colorReferenceEn from '../assets/shots/color-reference-en.webp'
 
-const { t } = useI18n()
+const { t, isZh } = useI18n()
 
-const colorShots = [wheel, harmony, sphere3d, palette]
-const colors = computed(() => {
-  const list = t('toolkit.colors') || []
-  return list.map((item, idx) => ({
-    ...item,
-    shot: colorShots[idx],
-    num: String(idx + 9).padStart(2, '0')
-  }))
-})
-
+const colorReferenceSrc = computed(() => (isZh.value ? colorReference : colorReferenceEn))
+const showcase = computed(() => t('toolkit.showcase') || {})
+const windows = computed(() => t('toolkit.colors') || [])
 const specs = computed(() => t('toolkit.specs') || [])
 
-const activeColorIndex = ref(0)
-const colorRowRef = ref(null)
+const sectionRef = ref(null)
+const darkBandRef = ref(null)
 
-function onColorScroll() {
-  if (!colorRowRef.value) return
-  const el = colorRowRef.value
-  const itemWidth = el.scrollWidth / colors.value.length
-  activeColorIndex.value = Math.min(
-    colors.value.length - 1,
-    Math.max(0, Math.round(el.scrollLeft / itemWidth))
-  )
-}
-
-function scrollToColor(index) {
-  const el = colorRowRef.value
-  if (!el) return
-  el.querySelectorAll('.c-item')[index]?.scrollIntoView({
-    behavior: 'smooth',
-    block: 'nearest',
-    inline: 'center'
-  })
-}
+let headerTrigger = null
+let ctx = null
 
 function onPlateMouseMove(e) {
   if (!isFineHoverPointer(e)) return
@@ -51,11 +26,11 @@ function onPlateMouseMove(e) {
   const x = (e.clientX - rect.left) / rect.width - 0.5
   const y = (e.clientY - rect.top) / rect.height - 0.5
   gsap.to(el, {
-    rotationY: x * 4,
-    rotationX: -y * 4,
+    rotationY: x * 2.5,
+    rotationX: -y * 2.5,
     duration: 0.55,
     ease: 'power2.out',
-    transformPerspective: 1200
+    transformPerspective: 1600
   })
 }
 
@@ -67,71 +42,110 @@ function onPlateMouseLeave(e) {
   }
   gsap.to(e.currentTarget, { rotationY: 0, rotationX: 0, duration: 0.8, ease: 'power3.out' })
 }
+
+onMounted(() => {
+  if (darkBandRef.value) {
+    headerTrigger = ScrollTrigger.create({
+      trigger: darkBandRef.value,
+      start: 'top 68px',
+      end: 'bottom 68px',
+      onEnter: () => { headerDarkRef.value = true },
+      onEnterBack: () => { headerDarkRef.value = true },
+      onLeave: () => { headerDarkRef.value = false },
+      onLeaveBack: () => { headerDarkRef.value = false }
+    })
+  }
+
+  if (sectionRef.value) {
+    ctx = createEditorialContext(sectionRef.value, (reduced) => {
+      if (reduced) return
+
+      gsap.fromTo(
+        '.windows-stage .plate-veil',
+        { clipPath: 'inset(0 0 12% 0)', opacity: 0.35 },
+        {
+          clipPath: 'inset(0 0 0% 0)',
+          opacity: 1,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.windows-stage', start: 'top 84%', once: true }
+        }
+      )
+
+      gsap.fromTo(
+        '.window-note',
+        { y: 14, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.07,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.windows-notes', start: 'top 86%', once: true }
+        }
+      )
+
+      gsap.fromTo(
+        '.spec-cell',
+        { y: 14, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.05,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.spec-grid', start: 'top 86%', once: true }
+        }
+      )
+    })
+  }
+})
+
+onUnmounted(() => {
+  headerTrigger?.kill()
+  headerDarkRef.value = false
+  ctx?.revert()
+})
 </script>
 
 <template>
-  <section id="toolkit" class="toolkit">
-    <!-- 深色带：整页最暗的一段，取色器图版直接放进去 -->
-    <div class="band-dark">
+  <section id="toolkit" ref="sectionRef" class="toolkit">
+    <div ref="darkBandRef" class="band-dark">
       <div class="shell band-inner">
-        <header class="sec-head reveal">
-          <div class="sec-rail">
-            <span class="sec-num">02</span>
-            <span class="sec-label">{{ t('toolkit.eyebrow') }}</span>
-          </div>
-          <h2 class="h-section">
-            <span class="line-mask"><span class="line-inner" style="--d: 70ms">{{ t('toolkit.title') }}</span></span>
-          </h2>
-          <p class="sec-sub lede">{{ t('toolkit.sub') }}</p>
+        <header class="atelier-head">
+          <h2 class="h-editorial">{{ t('toolkit.title') }}</h2>
+          <p class="atelier-sub lede">{{ t('toolkit.sub') }}</p>
         </header>
 
-        <div ref="colorRowRef" class="color-row" @scroll.passive="onColorScroll">
-          <figure
-            v-for="(c, i) in colors"
-            :key="c.title"
-            class="c-item reveal"
-            :style="{ '--d': `${i * 90}ms` }"
-          >
-            <div class="plate" @mousemove="onPlateMouseMove" @mouseleave="onPlateMouseLeave">
-              <div class="plate-img c-shot">
-                <img :src="c.shot" :alt="c.alt" loading="lazy" decoding="async" />
-              </div>
+        <div class="windows-stage">
+          <div class="plate" @mousemove="onPlateMouseMove" @mouseleave="onPlateMouseLeave">
+            <div class="plate-img plate-veil showcase-img">
+              <img :src="colorReferenceSrc" :alt="showcase.alt" loading="lazy" decoding="async" />
             </div>
-            <figcaption>
-              <p class="plate-cap"><b>PL. {{ c.num }}</b></p>
-              <h3>{{ c.title }}</h3>
-              <p class="c-desc">{{ c.desc }}</p>
-            </figcaption>
-          </figure>
-        </div>
+          </div>
 
-        <div class="mobile-dots" aria-hidden="true">
-          <button
-            v-for="(_, i) in colors"
-            :key="i"
-            type="button"
-            class="dot"
-            :class="{ active: activeColorIndex === i }"
-            :aria-label="`切换到第 ${i + 1} 项色彩功能`"
-            @click="scrollToColor(i)"
-          ></button>
+          <div class="windows-notes">
+            <article v-for="(w, i) in windows" :key="i" class="window-note">
+              <h3>{{ w.title }}</h3>
+              <p>{{ w.desc }}</p>
+            </article>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 回到浅色：架构矩阵 -->
     <div class="shell">
-      <div class="rest reveal">
-        <div class="rest-head">
-          <span class="sec-num">02 / B</span>
-          <span class="sec-label">{{ t('toolkit.specsEyebrow') }}</span>
-          <span class="rest-line" aria-hidden="true"></span>
-        </div>
-        <div class="rest-list">
-          <div v-for="s in specs" :key="s.title" class="rest-item">
-            <h4>{{ s.title }}</h4>
+      <div class="spec-section">
+        <header class="atelier-head">
+          <h2 class="h-editorial">{{ t('toolkit.specsTitle') }}</h2>
+          <p class="atelier-sub lede">{{ t('toolkit.specsSub') }}</p>
+        </header>
+
+        <div class="spec-grid">
+          <article v-for="(s, idx) in specs" :key="idx" class="spec-cell">
+            <h3>{{ s.title }}</h3>
             <p>{{ s.desc }}</p>
-          </div>
+          </article>
         </div>
       </div>
     </div>
@@ -145,160 +159,96 @@ function onPlateMouseLeave(e) {
 
 .band-dark {
   padding-block: var(--sec-air);
-  background:
-    radial-gradient(120% 90% at 50% -10%, #22262c 0%, #17191c 58%, #141619 100%);
+  background: radial-gradient(120% 90% at 50% -10%, #241f1b 0%, #191613 62%, #14110f 100%);
 }
 .band-inner {
   position: relative;
 }
 
-/* 深色带里的角标改成半透明白 */
-.c-item .plate::before {
+/* ── 居中 880px 悬浮快捷窗口主视觉 + 同宽 2×2 说明 ── */
+.windows-stage {
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.windows-stage .plate::before {
   filter: invert(1);
-  opacity: 0.22;
+  opacity: 0.2;
 }
-
-/* ── 四张色彩图版 ─────────────────────────── */
-.color-row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--col-gap);
+.showcase-img {
+  aspect-ratio: 1024 / 724;
+  background: #14110f;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
-
-.c-item {
-  display: flex;
-  flex-direction: column;
-}
-
-.c-shot {
-  aspect-ratio: 3 / 4.6;
-  background: #101215;
-}
-.c-shot img {
+.showcase-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
-  transition: transform var(--dur-slow) var(--ease-out-expo);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .c-item:hover .c-shot img {
-    transform: scale(1.025);
-  }
-  .c-item:hover h3 {
-    color: #fff;
-  }
+.windows-notes {
+  margin-top: clamp(28px, 4vh, 44px);
+  padding-top: 24px;
+  border-top: 1px solid rgba(239, 233, 223, 0.2);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 44px;
 }
 
-.c-item figcaption {
-  margin-top: 16px;
-}
-.c-item .plate-cap {
-  color: var(--ui-text-dim);
-  margin-bottom: 8px;
-}
-.c-item h3 {
+.window-note h3 {
   font-size: 0.9375rem;
   font-weight: 500;
-  letter-spacing: -0.012em;
-  color: #edecea;
-  transition: color var(--dur-fast);
+  color: #efe9df;
 }
-.c-desc {
+.window-note p {
   margin-top: 8px;
-  font-size: 0.8125rem;
-  line-height: 1.8;
+  font-size: 0.84375rem;
+  line-height: 1.78;
   color: var(--ui-text-dim);
 }
 
-/* ── 手机端指示点 ─────────────────────────── */
-.mobile-dots {
-  display: none;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-  margin-top: 28px;
-}
-.mobile-dots .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.3);
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  transition: width 0.35s var(--ease-out-expo), background 0.3s;
-}
-.mobile-dots .dot.active {
-  width: 22px;
-  background: #fff;
-}
-
-/* ── 架构矩阵（浅色） ─────────────────────── */
-.rest {
+/* ── 3×2 紧凑发丝线规格矩阵 ─────────────────── */
+.spec-section {
   padding-top: var(--sec-air);
-  padding-bottom: var(--sec-air);
+  padding-bottom: clamp(40px, 5.5vh, 64px);
 }
 
-.rest-head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 26px;
-}
-.rest-line {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-
-.rest-list {
+.spec-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--col-gap);
+  column-gap: clamp(24px, 3vw, 44px);
   row-gap: 0;
 }
-.rest-item {
-  padding-block: 24px;
+
+.spec-cell {
+  padding-block: 22px;
   border-top: 1px solid var(--line);
 }
-/* 三列时，每列第一项的线由父级提供，避免双线 */
-.rest-list .rest-item:nth-child(-n + 3) {
-  border-top: 1px solid var(--ink);
+.spec-cell:nth-child(-n + 3) {
+  border-top-color: var(--ink);
 }
-.rest-item + .rest-item {
-  border-left: 0;
-}
-.rest-item h4 {
+
+.spec-cell h3 {
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ink);
-  letter-spacing: -0.01em;
 }
-.rest-item p {
-  margin-top: 10px;
+.spec-cell p {
+  margin-top: 8px;
   font-size: 0.84375rem;
-  line-height: 1.85;
+  line-height: 1.8;
   color: var(--ink-mid);
 }
 
-@media (max-width: 1024px) {
-  .rest-list {
+@media (max-width: 960px) {
+  .spec-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .rest-list .rest-item:nth-child(-n + 3) {
-    border-top: 1px solid var(--line);
+  .spec-cell:nth-child(-n + 3) {
+    border-top-color: var(--line);
   }
-  .rest-list .rest-item:nth-child(-n + 2) {
-    border-top: 1px solid var(--ink);
-  }
-}
-
-@media (max-width: 980px) {
-  .color-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 20px;
+  .spec-cell:nth-child(-n + 2) {
+    border-top-color: var(--ink);
   }
 }
 
@@ -306,42 +256,27 @@ function onPlateMouseLeave(e) {
   .band-dark {
     padding: 48px 0 52px;
   }
-  .color-row {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    gap: 14px;
-    padding-block: 4px 8px;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-    scrollbar-width: none;
+  .windows-notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 20px;
   }
-  .color-row::-webkit-scrollbar {
-    display: none;
+  .window-note + .window-note {
+    padding-top: 18px;
+    border-top: 1px solid rgba(239, 233, 223, 0.1);
   }
-  .c-item {
-    flex: 0 0 clamp(232px, 76vw, 300px);
-    scroll-snap-align: center;
+  .spec-section {
+    padding: 44px 0 36px;
   }
-  .mobile-dots {
-    display: flex;
-  }
-  .rest {
-    padding-top: 44px;
-    padding-bottom: 56px;
-  }
-  .rest-list {
+  .spec-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .rest-list .rest-item {
-    border-top: 1px solid var(--line);
+  .spec-cell {
+    padding-block: 18px;
+    border-top-color: var(--line);
   }
-  .rest-list .rest-item:first-child {
-    border-top: 1px solid var(--ink);
-  }
-  .rest-item {
-    padding-block: 20px;
+  .spec-cell:first-child {
+    border-top-color: var(--ink);
   }
 }
 </style>

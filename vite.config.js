@@ -18,6 +18,16 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         download: resolve(__dirname, 'download/index.html')
+      },
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three')) {
+            return 'three-vendor'
+          }
+          if (id.includes('node_modules/gsap') || id.includes('node_modules/lenis')) {
+            return 'motion-vendor'
+          }
+        }
       }
     }
   },

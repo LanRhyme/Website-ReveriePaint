@@ -1,104 +1,88 @@
 <script setup>
-import { ref, computed } from 'vue'
-import { gsap, isFineHoverPointer } from '../composables/useGsap.js'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { gsap, createEditorialContext, isFineHoverPointer } from '../composables/useGsap.js'
 import { useI18n } from '../composables/useI18n.js'
 
 const { t } = useI18n()
 const copied = ref(false)
 const getRef = ref(null)
+let ctx = null
+
+const primaryLinks = computed(() => t('get.primaryLinks') || [])
 
 function copyQQ(e) {
   if (!navigator?.clipboard?.writeText) return
   navigator.clipboard.writeText('729283213')
   copied.value = true
   if (e?.currentTarget) {
-    gsap.fromTo(e.currentTarget, { scale: 0.98 }, { scale: 1, duration: 0.4, ease: 'back.out(2.5)' })
+    gsap.fromTo(e.currentTarget, { scale: 0.97 }, { scale: 1, duration: 0.4, ease: 'back.out(2.5)' })
   }
   setTimeout(() => (copied.value = false), 2200)
 }
 
-function onLinkMouseMove(e) {
+function onBtnMouseMove(e) {
   if (!isFineHoverPointer(e)) return
   const el = e.currentTarget
   const rect = el.getBoundingClientRect()
   const dx = e.clientX - rect.left - rect.width / 2
-  gsap.to(el, { x: dx * 0.04, duration: 0.3, ease: 'power2.out' })
+  const dy = e.clientY - rect.top - rect.height / 2
+  gsap.to(el, { x: dx * 0.1, y: dy * 0.1, duration: 0.28, ease: 'power2.out' })
 }
 
-function onLinkMouseLeave(e) {
+function onBtnMouseLeave(e) {
   if (!e?.currentTarget) return
   if (!isFineHoverPointer(e)) {
-    gsap.set(e.currentTarget, { x: 0 })
+    gsap.set(e.currentTarget, { x: 0, y: 0 })
     return
   }
-  gsap.to(e.currentTarget, { x: 0, duration: 0.5, ease: 'elastic.out(1, 0.6)' })
+  gsap.to(e.currentTarget, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.6)' })
 }
 
-const meta = computed(() => t('get.meta') || [])
-const ways = computed(() => {
-  const list = t('get.ways') || []
-  return list.map((w, idx) => ({
-    ...w,
-    primary: idx === 0,
-    isQQ: idx === 1,
-    num: String(idx + 1).padStart(2, '0')
-  }))
+onMounted(() => {
+  if (!getRef.value) return
+  ctx = createEditorialContext(getRef.value, (reduced) => {
+    if (reduced) return
+    gsap.fromTo(
+      '.dl-panel',
+      { y: 18, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.75,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.dl-panel', start: 'top 86%', once: true }
+      }
+    )
+  })
+})
+
+onUnmounted(() => {
+  ctx?.revert()
 })
 </script>
 
 <template>
   <section id="get" ref="getRef" class="get">
     <div class="shell">
-      <header class="sec-head reveal">
-        <div class="sec-rail">
-          <span class="sec-num">04</span>
-          <span class="sec-label">{{ t('get.eyebrow') }}</span>
-        </div>
-        <h2 class="h-section">
-          <span class="line-mask"><span class="line-inner" style="--d: 70ms">{{ t('get.title') }}</span></span>
-        </h2>
-        <p class="sec-sub lede">{{ t('get.sub') }}</p>
-      </header>
-
-      <dl class="meta reveal">
-        <div v-for="m in meta" :key="m.k" class="meta-item">
-          <dt>{{ m.k }}</dt>
-          <dd>{{ m.v }}</dd>
-        </div>
-      </dl>
-
-      <div class="ways">
-        <article
-          v-for="(w, i) in ways"
-          :key="i"
-          class="way reveal"
-          :class="{ primary: w.primary }"
-          :style="{ '--d': `${i * 80}ms` }"
-        >
-          <div class="way-head">
-            <span class="way-num">{{ w.num }}</span>
-            <h3>{{ w.title }}</h3>
+      <div class="dl-panel">
+        <div class="dl-top">
+          <div class="dl-head">
+            <h2 class="h-editorial dl-title">{{ t('get.title') }}</h2>
+            <p class="dl-sub">{{ t('get.sub') }}</p>
+            <p class="dl-spec">{{ t('get.specLine') }}</p>
           </div>
-          <p class="way-body">{{ w.body }}</p>
 
-          <div class="way-links">
-            <button v-if="w.isQQ" type="button" class="way-link" @click="copyQQ($event)">
-              <span>{{ copied ? t('get.copiedQQ') : t('get.copyQQ') }}</span>
-              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-                <rect x="5" y="5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" />
-                <path d="M3 11 V3 h8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
-              </svg>
-            </button>
-
+          <div class="dl-actions">
             <a
-              v-for="l in w.links"
-              :key="l.text"
+              v-for="(l, idx) in primaryLinks"
+              :key="idx"
               :href="l.href"
-              class="way-link"
+              class="dl-btn"
+              :class="{ 'is-primary': l.primary }"
               :target="l.href.startsWith('http') ? '_blank' : undefined"
               :rel="l.href.startsWith('http') ? 'noopener' : undefined"
-              @mousemove="onLinkMouseMove"
-              @mouseleave="onLinkMouseLeave"
+              @mousemove="onBtnMouseMove"
+              @mouseleave="onBtnMouseLeave"
             >
               <span>{{ l.text }}</span>
               <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
@@ -106,249 +90,201 @@ const ways = computed(() => {
               </svg>
             </a>
           </div>
-        </article>
-      </div>
+        </div>
 
-      <p class="colophon reveal">
-        <span>{{ t('get.starNote') }}</span>
-        <a class="colophon-link" href="https://github.com/LanRhyme/ReveriePaint" target="_blank" rel="noopener">GitHub ↗</a>
-      </p>
+        <div class="dl-bottom">
+          <div class="dl-cell">
+            <div class="dl-cell-copy">
+              <h3>{{ t('get.communityTitle') }}</h3>
+              <p>{{ t('get.communityBody') }}</p>
+            </div>
+            <div class="dl-cell-links">
+              <button type="button" class="dl-chip" @click="copyQQ($event)">
+                {{ copied ? t('get.copiedQQ') : t('get.copyQQ') }}
+              </button>
+              <a class="dl-chip" href="https://qm.qq.com/q/729283213" target="_blank" rel="noopener">
+                {{ t('get.joinQQ') }}
+              </a>
+            </div>
+          </div>
+
+          <div class="dl-cell">
+            <div class="dl-cell-copy">
+              <h3>{{ t('get.sourceTitle') }}</h3>
+              <p>{{ t('get.sourceBody') }}</p>
+            </div>
+            <div class="dl-cell-links">
+              <a class="dl-chip" href="https://github.com/LanRhyme/ReveriePaint" target="_blank" rel="noopener">
+                {{ t('get.repoLink') }}
+              </a>
+              <a class="dl-chip" href="https://github.com/LanRhyme/ReveriePaint/issues" target="_blank" rel="noopener">
+                {{ t('get.issueLink') }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
 .get {
-  padding-block: var(--sec-air);
+  padding-top: clamp(24px, 3.5vh, 44px);
+  padding-bottom: clamp(64px, 9vh, 108px);
 }
 
-/* ── 规格表 ─────────────────────────────────── */
-.meta {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--line);
-  margin-bottom: clamp(40px, 6vh, 64px);
-}
-.meta-item {
-  padding: 18px 24px 22px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.meta-item + .meta-item {
-  padding-left: 24px;
-  border-left: 1px solid var(--line);
-}
-.meta-item dt {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-soft-2);
-}
-.meta-item dd {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--ink);
-  line-height: 1.45;
-}
-
-/* ── 三个入口 ───────────────────────────────── */
-.ways {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: start;
-  column-gap: var(--col-gap);
-}
-.way:nth-child(1) {
-  grid-column: 1 / 6;
-}
-.way:nth-child(2) {
-  grid-column: 6 / 9;
-}
-.way:nth-child(3) {
-  grid-column: 9 / -1;
-}
-.way {
-  display: flex;
-  flex-direction: column;
-  padding-top: 20px;
-  border-top: 1px solid var(--ink);
-}
-.way-head {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-.way-num {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.16em;
-  color: var(--ochre);
-}
-.way h3 {
-  font-size: 1.0625rem;
-  font-weight: 500;
-  letter-spacing: -0.012em;
-}
-.way-body {
-  margin-top: 12px;
-  font-size: 0.875rem;
-  line-height: 1.85;
-  color: var(--ink-mid);
-  flex: 1;
-}
-
-.way-links {
-  margin-top: 22px;
-  display: flex;
-  flex-direction: column;
-}
-.way-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  padding: 11px 0;
-  border: 0;
-  border-top: 1px solid var(--line-faint);
-  background: transparent;
-  font-family: inherit;
-  font-size: 0.84375rem;
-  font-weight: 500;
-  color: var(--ink-soft);
-  text-align: left;
-  cursor: pointer;
-  transition: color var(--dur-fast);
-}
-.way-link svg {
-  flex-shrink: 0;
-  color: var(--ink-ghost);
-  transition: transform var(--dur-fast) var(--ease-out-expo), color var(--dur-fast);
-}
-@media (hover: hover) and (pointer: fine) {
-  .way-link:hover {
-    color: var(--ink);
-  }
-  .way-link:hover svg {
-    transform: translate(2px, -2px);
-    color: var(--ink);
-  }
-}
-
-/* 首个入口：深色块，重心里排第一 */
-.way.primary {
-  padding: 26px 26px 22px;
-  border-top: 0;
-  background: var(--ui-900);
+.dl-panel {
+  background: radial-gradient(120% 100% at 10% 0%, #241f1b 0%, #191613 68%, #15120f 100%);
   color: var(--ui-text);
+  border-radius: 6px;
+  padding: clamp(28px, 4.5vw, 52px);
+  box-shadow: var(--shadow-l);
 }
-.way.primary h3 {
-  color: #fff;
+
+.dl-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 28px 40px;
 }
-.way.primary .way-num {
-  color: rgba(255, 255, 255, 0.4);
+
+.dl-head {
+  max-width: 36em;
 }
-.way.primary .way-body {
+
+.dl-title {
+  color: #f6f2eb;
+}
+
+.dl-sub {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.75;
   color: var(--ui-text-dim);
 }
-.way.primary .way-link {
-  border-top-color: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.82);
-}
-.way.primary .way-link svg {
-  color: rgba(255, 255, 255, 0.4);
-}
-@media (hover: hover) and (pointer: fine) {
-  .way.primary .way-link:hover {
-    color: #fff;
-  }
-  .way.primary .way-link:hover svg {
-    color: #fff;
-  }
+
+.dl-spec {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #cbc2b4;
 }
 
-/* ── 版权说明 ─────────────────────────────── */
-.colophon {
-  margin-top: clamp(40px, 6vh, 64px);
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  font-size: 0.8125rem;
-  color: var(--ink-soft-2);
+.dl-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
-  align-items: baseline;
-}
-.colophon-link {
-  color: var(--ink);
-  border-bottom: 1px solid var(--line-strong);
-  padding-bottom: 1px;
-  transition: border-color var(--dur-fast);
-}
-.colophon-link:hover {
-  border-bottom-color: var(--ink);
 }
 
-@media (max-width: 1024px) {
-  .meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 18px;
+  border-radius: 3px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #efe9df;
+  border: 1px solid rgba(239, 233, 223, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  will-change: transform;
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+.dl-btn.is-primary {
+  background: #efe9df;
+  color: #191613;
+  border-color: #efe9df;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dl-btn:hover {
+    border-color: rgba(239, 233, 223, 0.48);
+    background: rgba(255, 255, 255, 0.1);
   }
-  .meta-item:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
-  }
-  .meta-item:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
-  .meta-item:nth-child(even) {
-    padding-left: 24px;
-    border-left: 1px solid var(--line);
-  }
-  .ways {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    row-gap: 36px;
-  }
-  .way:nth-child(1) {
-    grid-column: 1 / -1;
-  }
-  .way:nth-child(2) {
-    grid-column: 1 / 2;
-  }
-  .way:nth-child(3) {
-    grid-column: 2 / 3;
+  .dl-btn.is-primary:hover {
+    background: #ffffff;
+    border-color: #ffffff;
   }
 }
 
-@media (max-width: 700px) {
+.dl-bottom {
+  margin-top: clamp(28px, 4vh, 42px);
+  padding-top: clamp(22px, 3vh, 30px);
+  border-top: 1px solid rgba(239, 233, 223, 0.14);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 48px;
+}
+
+.dl-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.dl-cell-copy h3 {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #efe9df;
+}
+.dl-cell-copy p {
+  margin-top: 6px;
+  font-size: 0.84375rem;
+  line-height: 1.72;
+  color: var(--ui-text-dim);
+}
+
+.dl-cell-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dl-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 2px;
+  border: 1px solid rgba(239, 233, 223, 0.18);
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.78125rem;
+  color: #e2dbd0;
+  cursor: pointer;
+  transition: border-color var(--dur-fast), color var(--dur-fast), background var(--dur-fast);
+}
+.dl-chip:hover {
+  border-color: rgba(239, 233, 223, 0.45);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 760px) {
   .get {
-    padding: 48px 0 56px;
+    padding: 20px 0 56px;
   }
-  .ways {
+  .dl-panel {
+    padding: 24px 20px;
+  }
+  .dl-bottom {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 0;
+    gap: 24px;
   }
-  .way,
-  .way:nth-child(1),
-  .way:nth-child(2),
-  .way:nth-child(3) {
-    grid-column: 1;
-    padding-block: 20px;
+  .dl-actions {
+    width: 100%;
   }
-  .way.primary {
-    padding: 22px 20px 18px;
-    margin-bottom: 4px;
+  .dl-btn.is-primary {
+    flex: 1 1 100%;
+    justify-content: center;
   }
-  .way-body {
-    margin-top: 10px;
-  }
-  .way-links {
-    margin-top: 16px;
-  }
-  .way-link {
-    padding: 12px 0;
+  .dl-btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 }
 </style>

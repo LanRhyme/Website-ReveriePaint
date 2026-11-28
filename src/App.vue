@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, onUnmounted } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 import HeroSection from './components/HeroSection.vue'
 import FeatureBlocks from './components/FeatureBlocks.vue'
@@ -8,22 +8,45 @@ import OriginStory from './components/OriginStory.vue'
 import GetSection from './components/GetSection.vue'
 import AppFooter from './components/AppFooter.vue'
 import FluidCanvas from './components/FluidCanvas.vue'
-import { initReveal } from './composables/useReveal.js'
-import { initGsapScroll } from './composables/useGsap.js'
+import { ScrollTrigger, initGsapScroll } from './composables/useGsap.js'
+import { setChapterTheme, headerDarkRef } from './composables/useAtelierBus.js'
+
+const chapterTriggers = []
 
 onMounted(() => {
-  // 两个初始化互不牵连：任一挂掉都不该让整页内容停在不可见状态
-  try {
-    initReveal()
-  } catch (err) {
-    console.error('[reveal] init failed', err)
-    document.querySelectorAll('.reveal, .reveal-fade').forEach((el) => el.classList.add('is-in'))
-  }
   try {
     initGsapScroll()
+
+    const chapters = [
+      { id: 'top', theme: 'hero' },
+      { id: 'features', theme: 'features' },
+      { id: 'toolkit', theme: 'toolkit' },
+      { id: 'origin', theme: 'origin' },
+      { id: 'get', theme: 'get' }
+    ]
+
+    chapters.forEach(({ id, theme }) => {
+      const el = document.getElementById(id)
+      if (!el) return
+      chapterTriggers.push(
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 45%',
+          end: 'bottom 45%',
+          onEnter: () => setChapterTheme(theme),
+          onEnterBack: () => setChapterTheme(theme)
+        })
+      )
+    })
   } catch (err) {
     console.error('[gsap] init failed', err)
   }
+})
+
+onUnmounted(() => {
+  chapterTriggers.forEach((st) => st.kill())
+  chapterTriggers.length = 0
+  headerDarkRef.value = false
 })
 </script>
 

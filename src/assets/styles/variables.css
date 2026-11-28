@@ -1,80 +1,75 @@
 :root {
-  /* ── 画布纸感底 ───────────────────────────── */
-  --paper: #f5f2ec;
-  --paper-warm: #efeae1;
-  --paper-deep: #e6e0d5;
-  --card: #fdfcfa;
+  /* ── 暖纸底（Cold-Press Paper） ────────────── */
+  --paper: #f6f2eb;
+  --paper-warm: #ede7dc;
+  --paper-deep: #e2d9cb;
+  --card: #fbf8f3;
 
-  /* ── 墨色（渐层文字与结构线） ──────────────── */
-  --ink: #14161a;
-  --ink-soft: #2b2f36;
-  --ink-mid: #5d646e;
-  --ink-soft-2: #8d949e;
-  --ink-ghost: #b8bcc2;
+  /* ── 墨色（保证纸底 >= 4.5:1 对比度） ─────── */
+  --ink: #1b1815;
+  --ink-soft: #312c27;
+  --ink-mid: #575049;
+  --ink-soft-2: #726a61;
+  --ink-ghost: #bdb5a9;
 
-  /* ── 界面深灰（对齐 app 自身的暗色 UI） ────── */
-  --ui-900: #17191c;
-  --ui-800: #1e2126;
-  --ui-700: #262a2f;
-  --ui-600: #32373d;
-  --ui-line: rgba(255, 255, 255, 0.08);
-  --ui-text: #e8e9ea;
-  --ui-text-dim: #9aa0a7;
+  /* ── 暖深咖界面色（对齐 ReveriePaint 实机界面） */
+  --ui-900: #191613;
+  --ui-800: #221e1a;
+  --ui-700: #2c2722;
+  --ui-600: #3a342d;
+  --ui-line: rgba(239, 233, 223, 0.1);
+  --ui-text: #efe9df;
+  --ui-text-dim: #aba397;
 
-  /* ── 界面强调色（截图里出现的那个蓝） ──────── */
-  --accent: #5b7fc7;
-  --accent-deep: #46689f;
+  /* ── 强调色（实机滑块与开关的暖砂褐） ─────── */
+  --accent: #8f6848;
+  --accent-deep: #735136;
+  --accent-faint: rgba(143, 104, 72, 0.12);
+  --sand-ui: #d9c5a9;
 
-  /* ── 第二墨色：只给编号用，像铅印里的套色 ───── */
+  /* ── 辅助套色 ─────────────────────────────── */
   --ochre: #8a5b45;
-
-  /* ── 莫兰迪点缀 ───────────────────────────── */
-  --moss: #9da98e;
-  --bean: #c3a39e;
-  --haze: #8fa3b4;
-  --sand: #c8b48d;
-  --mauve: #a79bb6;
-  --clay: #b08a75;
+  --moss: #8e9c7f;
+  --bean: #bc9690;
+  --haze: #7f95a8;
+  --sand: #bea87e;
+  --mauve: #998ca9;
+  --clay: #a87f69;
 
   /* ── 边框 ─────────────────────────────────── */
-  --line: rgba(20, 22, 26, 0.1);
-  --line-strong: rgba(20, 22, 26, 0.18);
-  --line-faint: rgba(20, 22, 26, 0.055);
+  --line: rgba(27, 24, 21, 0.11);
+  --line-strong: rgba(27, 24, 21, 0.22);
+  --line-faint: rgba(27, 24, 21, 0.06);
 
   /* ── 字体 ─────────────────────────────────── */
+  --font-display: "Instrument Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC",
+    ui-serif, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans CN", sans-serif;
   --font-serif: "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "Songti SC",
     "STSong", ui-serif, serif;
-  --font-mono: "Space Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
-    monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-features: "cv02", "cv03", "cv04", "cv11", "kern";
 
-  /* ── 缓动 ─────────────────────────────────── */
+  /* ── 缓动与节奏 ───────────────────────────── */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* ── 时长（统一节奏，避免各组件各写一套） ──── */
   --dur-fast: 0.24s;
   --dur-mid: 0.5s;
   --dur-slow: 0.8s;
 
-  /* ── 圆角 ─────────────────────────────────── */
+  /* ── 圆角与阴影 ───────────────────────────── */
   --r-s: 10px;
   --r-m: 16px;
   --r-l: 22px;
+  --shadow-s: 0 1px 2px rgba(25, 22, 19, 0.06), 0 3px 10px rgba(25, 22, 19, 0.04);
+  --shadow-m: 0 3px 8px rgba(25, 22, 19, 0.07), 0 16px 38px rgba(25, 22, 19, 0.09);
+  --shadow-l: 0 8px 20px rgba(25, 22, 19, 0.1), 0 30px 72px rgba(25, 22, 19, 0.14);
 
-  /* ── 阴影 ─────────────────────────────────── */
-  --shadow-s: 0 1px 2px rgba(20, 22, 26, 0.05), 0 2px 8px rgba(20, 22, 26, 0.04);
-  --shadow-m: 0 2px 6px rgba(20, 22, 26, 0.06), 0 12px 32px rgba(20, 22, 26, 0.07);
-  --shadow-l: 0 4px 14px rgba(20, 22, 26, 0.08), 0 28px 70px rgba(20, 22, 26, 0.12);
-
-  /* ── 版心与节奏 ───────────────────────────── */
-  --shell: 1360px;
+  /* ── 版心与栅格 ───────────────────────────── */
+  --shell: 1180px;
   --gutter: clamp(20px, 5vw, 64px);
   --nav-h: 68px;
-  /* 12 栏栅格：所有横向边界都落在这套栏线上 */
   --col-gap: clamp(16px, 1.7vw, 24px);
-  /* 章节上下留白，全站统一，章首线两侧的空气才会相等 */
-  --sec-air: clamp(64px, 8.5vh, 104px);
+  --sec-air: clamp(68px, 9vh, 112px);
 }

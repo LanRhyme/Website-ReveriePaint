@@ -3,6 +3,7 @@ import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { getLenis } from '../composables/useLenis.js'
 import { gsap, isFineHoverPointer } from '../composables/useGsap.js'
 import { useI18n, SUPPORTED_LANGS } from '../composables/useI18n.js'
+import { headerDarkRef } from '../composables/useAtelierBus.js'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 
 const { t, currentLang, setLang } = useI18n()
@@ -131,7 +132,14 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="site-header" :class="{ 'is-scrolled': isScrolled, 'has-menu': menuOpen }">
+  <header
+    class="site-header"
+    :class="{
+      'is-scrolled': isScrolled,
+      'has-menu': menuOpen,
+      'is-dark': headerDarkRef && !menuOpen
+    }"
+  >
     <div class="shell bar">
       <a class="brand" href="/" @click.prevent="handleBrandClick">
         <span class="brand-mark" aria-hidden="true">
@@ -261,10 +269,56 @@ onUnmounted(() => {
   border-bottom: 1px solid transparent;
 }
 .site-header.is-scrolled {
-  background: rgba(245, 242, 236, 0.78);
+  background: rgba(246, 242, 235, 0.84);
   backdrop-filter: saturate(140%) blur(16px);
   -webkit-backdrop-filter: saturate(140%) blur(16px);
   border-bottom-color: var(--line-faint);
+}
+
+.site-header.is-dark {
+  background: rgba(25, 22, 19, 0.86);
+  backdrop-filter: saturate(140%) blur(16px);
+  -webkit-backdrop-filter: saturate(140%) blur(16px);
+  border-bottom-color: rgba(239, 233, 223, 0.1);
+}
+.site-header.is-dark .brand-mark,
+.site-header.is-dark .brand-text b {
+  color: #efe9df;
+}
+.site-header.is-dark .brand-text i,
+.site-header.is-dark .nav-link {
+  color: var(--ui-text-dim);
+}
+.site-header.is-dark .nav-link.active,
+.site-header.is-dark .nav-link:hover {
+  color: #f6f2eb;
+}
+.site-header.is-dark .nav-link::after {
+  background: #efe9df;
+}
+.site-header.is-dark .cta {
+  background: #efe9df;
+  color: #191613;
+}
+.site-header.is-dark .cta:hover {
+  background: #ffffff;
+}
+.site-header.is-dark .progress span {
+  background: #efe9df;
+  opacity: 0.35;
+}
+.site-header.is-dark .menu-toggle {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(239, 233, 223, 0.18);
+  color: #efe9df;
+}
+.site-header.is-dark :deep(.lang-trigger) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(239, 233, 223, 0.14);
+  color: #efe9df;
+}
+.site-header.is-dark :deep(.lang-trigger:hover) {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .bar {
