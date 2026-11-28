@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { gsap, createEditorialContext, isFineHoverPointer } from '../composables/useGsap.js'
+import { emitPigmentSplash } from '../composables/useAtelierBus.js'
 import { useI18n } from '../composables/useI18n.js'
 import brushStudio from '../assets/shots/brush-studio.webp'
 import brushStudioEn from '../assets/shots/brush-studio-en.webp'
@@ -10,6 +11,8 @@ import creationStats from '../assets/shots/creation-stats.webp'
 import creationStatsEn from '../assets/shots/creation-stats-en.webp'
 
 const { t, isZh } = useI18n()
+
+const TAG_SPLASH_COLORS = ['#8f6848', '#7f95a8', '#8e9c7f']
 
 const blocks = computed(() => {
   const list = t('features.blocks') || []
@@ -21,12 +24,21 @@ const blocks = computed(() => {
   ]
   return media.map((m, idx) => ({
     ...m,
+    num: String(idx + 1).padStart(2, '0'),
+    splashColor: TAG_SPLASH_COLORS[idx % TAG_SPLASH_COLORS.length],
     ...(list[idx] || {})
   }))
 })
 
 const sectionRef = ref(null)
 let ctx = null
+
+function onTagEnter(e, color) {
+  if (!isFineHoverPointer(e)) return
+  const nx = e.clientX / Math.max(1, window.innerWidth)
+  const ny = 1 - e.clientY / Math.max(1, window.innerHeight)
+  emitPigmentSplash(nx, ny, color, 0.085, 0.28)
+}
 
 function onPlateMouseMove(e) {
   if (!isFineHoverPointer(e)) return
@@ -58,32 +70,35 @@ onMounted(() => {
   ctx = createEditorialContext(sectionRef.value, (reduced) => {
     if (reduced) return
 
+    const desktop = window.innerWidth > 960
+
     gsap.fromTo(
       '.atelier-head',
       { y: 18, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        duration: 0.75,
+        duration: 0.65,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '.atelier-head', start: 'top 86%', once: true }
+        scrollTrigger: { trigger: '.atelier-head', start: 'top 90%', once: true }
       }
     )
 
     sectionRef.value.querySelectorAll('.feat-row').forEach((row) => {
       const veil = row.querySelector('.plate-veil')
+      const plate = row.querySelector('.feat-plate')
       const copy = row.querySelector('.feat-copy')
 
       if (veil) {
         gsap.fromTo(
           veil,
-          { clipPath: 'inset(0 0 12% 0)', opacity: 0.3 },
+          { y: 18, opacity: 0 },
           {
-            clipPath: 'inset(0 0 0% 0)',
+            y: 0,
             opacity: 1,
-            duration: 0.9,
+            duration: 0.75,
             ease: 'power3.out',
-            scrollTrigger: { trigger: row, start: 'top 84%', once: true }
+            scrollTrigger: { trigger: row, start: 'top 88%', once: true }
           }
         )
       }
@@ -91,15 +106,50 @@ onMounted(() => {
       if (copy) {
         gsap.fromTo(
           copy,
-          { y: 18, opacity: 0 },
+          { opacity: 0 },
           {
-            y: 0,
             opacity: 1,
-            duration: 0.8,
+            duration: 0.65,
             ease: 'power3.out',
-            scrollTrigger: { trigger: row, start: 'top 82%', once: true }
+            scrollTrigger: { trigger: row, start: 'top 88%', once: true }
           }
         )
+      }
+
+      if (desktop) {
+        if (plate) {
+          gsap.fromTo(
+            plate,
+            { y: 28 },
+            {
+              y: -28,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: row,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.85
+              }
+            }
+          )
+        }
+
+        if (copy) {
+          gsap.fromTo(
+            copy,
+            { y: -14 },
+            {
+              y: 14,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: row,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.9
+              }
+            }
+          )
+        }
       }
     })
   })
@@ -134,11 +184,19 @@ onUnmounted(() => {
           </div>
 
           <div class="feat-copy">
-            <span class="feat-label">{{ b.label }}</span>
+            <div class="feat-meta">
+              <span class="feat-num tabular">{{ b.num }}</span>
+              <span class="feat-sep" aria-hidden="true">/</span>
+              <span class="feat-label">{{ b.label }}</span>
+            </div>
             <h3 class="h-block">{{ b.title }}</h3>
             <p class="body-text">{{ b.body }}</p>
             <ul class="tag-line">
-              <li v-for="(tag, ti) in b.tags" :key="ti">{{ tag }}</li>
+              <li
+                v-for="(tag, ti) in b.tags"
+                :key="ti"
+                @mouseenter="onTagEnter($event, b.splashColor)"
+              >{{ tag }}</li>
             </ul>
           </div>
         </article>
@@ -156,18 +214,18 @@ onUnmounted(() => {
 .feat-list {
   display: flex;
   flex-direction: column;
-  gap: clamp(64px, 9.5vh, 112px);
+  gap: clamp(80px, 11.5vh, 144px);
 }
 
 .feat-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 68px);
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.92fr);
+  gap: clamp(36px, 5vw, 84px);
   align-items: center;
 }
 
 .feat-row.is-flip {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.48fr);
 }
 .feat-row.is-flip .feat-plate {
   order: 2;
@@ -176,28 +234,52 @@ onUnmounted(() => {
   order: 1;
 }
 
+.feat-plate {
+  will-change: transform;
+}
+
 .shot-ratio {
   aspect-ratio: 1024 / 724;
+  overflow: hidden;
   background: var(--ui-900);
   box-shadow: var(--shadow-m);
 }
 .shot-ratio img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .feat-copy {
-  max-width: 40ch;
+  max-width: 44ch;
+  will-change: transform;
+}
+
+.feat-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.feat-num {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1;
+  color: var(--ink-ghost);
+}
+
+.feat-sep {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--line-strong);
 }
 
 .feat-label {
-  display: block;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.08em;
   color: var(--accent);
-  margin-bottom: 10px;
 }
 
 .feat-copy h3 {
@@ -208,7 +290,7 @@ onUnmounted(() => {
 }
 
 .tag-line {
-  margin-top: 20px;
+  margin-top: 22px;
   list-style: none;
   display: flex;
   flex-wrap: wrap;
@@ -222,6 +304,21 @@ onUnmounted(() => {
   border-radius: 2px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.34);
+  transition: border-color var(--dur-fast), background var(--dur-fast), color var(--dur-fast);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tag-line li:hover {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.62);
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 960px) {
+  .feat-plate,
+  .feat-copy {
+    will-change: auto;
+  }
 }
 
 @media (max-width: 860px) {

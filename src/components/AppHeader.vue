@@ -35,8 +35,13 @@ function update() {
   const max = document.documentElement.scrollHeight - window.innerHeight
   progress.value = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0
 
-  // 视口上方三分之一处所属章节即为当前章节
-  const line = y + window.innerHeight * 0.32
+  if (max > 0 && max - y <= 80) {
+    activeId.value = 'get'
+    return
+  }
+
+  // 视口上方约三分之一处所属章节即为当前章节
+  const line = y + window.innerHeight * 0.35
   let cur = ''
   for (const item of navItems.value) {
     const el = document.getElementById(item.id)

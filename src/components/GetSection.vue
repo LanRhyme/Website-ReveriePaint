@@ -6,9 +6,19 @@ import { useI18n } from '../composables/useI18n.js'
 const { t } = useI18n()
 const copied = ref(false)
 const getRef = ref(null)
+const panelRef = ref(null)
 let ctx = null
 
 const primaryLinks = computed(() => t('get.primaryLinks') || [])
+
+function onPanelMouseMove(e) {
+  if (!isFineHoverPointer(e) || !panelRef.value) return
+  const rect = panelRef.value.getBoundingClientRect()
+  const mx = `${Math.round(((e.clientX - rect.left) / rect.width) * 100)}%`
+  const my = `${Math.round(((e.clientY - rect.top) / rect.height) * 100)}%`
+  panelRef.value.style.setProperty('--mx', mx)
+  panelRef.value.style.setProperty('--my', my)
+}
 
 function copyQQ(e) {
   if (!navigator?.clipboard?.writeText) return
@@ -44,13 +54,13 @@ onMounted(() => {
     if (reduced) return
     gsap.fromTo(
       '.dl-panel',
-      { y: 18, opacity: 0 },
+      { y: 24, opacity: 0 },
       {
         y: 0,
         opacity: 1,
         duration: 0.75,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '.dl-panel', start: 'top 86%', once: true }
+        scrollTrigger: { trigger: '.dl-panel', start: 'top 88%', once: true }
       }
     )
   })
@@ -64,7 +74,7 @@ onUnmounted(() => {
 <template>
   <section id="get" ref="getRef" class="get">
     <div class="shell">
-      <div class="dl-panel">
+      <div ref="panelRef" class="dl-panel" @mousemove="onPanelMouseMove">
         <div class="dl-top">
           <div class="dl-head">
             <h2 class="h-editorial dl-title">{{ t('get.title') }}</h2>
@@ -130,28 +140,32 @@ onUnmounted(() => {
 
 <style scoped>
 .get {
-  padding-top: clamp(24px, 3.5vh, 44px);
-  padding-bottom: clamp(64px, 9vh, 108px);
+  padding-top: clamp(56px, 8vh, 96px);
+  padding-bottom: clamp(64px, 9vh, 112px);
 }
 
 .dl-panel {
-  background: radial-gradient(120% 100% at 10% 0%, #241f1b 0%, #191613 68%, #15120f 100%);
+  --mx: 12%;
+  --my: 10%;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(110% 100% at var(--mx) var(--my), rgba(217, 197, 169, 0.08) 0%, transparent 54%),
+    radial-gradient(120% 100% at 10% 0%, #241f1b 0%, #191613 68%, #15120f 100%);
   color: var(--ui-text);
   border-radius: 6px;
-  padding: clamp(28px, 4.5vw, 52px);
+  padding: clamp(32px, 4.5vw, 60px);
   box-shadow: var(--shadow-l);
 }
 
 .dl-top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 28px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 68px);
+  align-items: end;
 }
 
 .dl-head {
-  max-width: 36em;
+  max-width: 38em;
 }
 
 .dl-title {
@@ -159,14 +173,14 @@ onUnmounted(() => {
 }
 
 .dl-sub {
-  margin-top: 12px;
-  font-size: 0.9375rem;
-  line-height: 1.75;
+  margin-top: 14px;
+  font-size: 0.96875rem;
+  line-height: 1.78;
   color: var(--ui-text-dim);
 }
 
 .dl-spec {
-  margin-top: 16px;
+  margin-top: 18px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
@@ -174,17 +188,18 @@ onUnmounted(() => {
 }
 
 .dl-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 .dl-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 12px 18px;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 18px;
   border-radius: 3px;
   font-size: 0.875rem;
   font-weight: 500;
@@ -264,9 +279,16 @@ onUnmounted(() => {
   background: rgba(255, 255, 255, 0.06);
 }
 
+@media (max-width: 900px) {
+  .dl-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
 @media (max-width: 760px) {
   .get {
-    padding: 20px 0 56px;
+    padding: 36px 0 56px;
   }
   .dl-panel {
     padding: 24px 20px;
@@ -276,15 +298,7 @@ onUnmounted(() => {
     gap: 24px;
   }
   .dl-actions {
-    width: 100%;
-  }
-  .dl-btn.is-primary {
-    flex: 1 1 100%;
-    justify-content: center;
-  }
-  .dl-btn {
-    flex: 1 1 auto;
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

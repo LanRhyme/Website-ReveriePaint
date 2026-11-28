@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { createWatercolorEngine } from '../webgl/watercolorEngine.js'
-import { onChapterTheme } from '../composables/useAtelierBus.js'
+import { onChapterTheme, onScrollMotion, onPigmentSplash } from '../composables/useAtelierBus.js'
 
 /**
  * 全屏水彩纸感画布
@@ -15,6 +15,8 @@ const useStaticFallback = ref(true)
 
 let engine = null
 let unsubChapter = null
+let unsubScroll = null
+let unsubSplash = null
 let resizeRaf = 0
 
 const FALLBACK_PALETTE = [
@@ -98,6 +100,12 @@ onMounted(async () => {
       unsubChapter = onChapterTheme((chapter) => {
         engine?.setChapter(chapter)
       })
+      unsubScroll = onScrollMotion((progress, velocity) => {
+        engine?.setScrollProgress(progress, velocity)
+      })
+      unsubSplash = onPigmentSplash((nx, ny, color, radius, strength) => {
+        engine?.splash(nx, ny, color, radius, strength)
+      })
     }
   }
 })
@@ -107,6 +115,8 @@ onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
   window.removeEventListener('pointermove', handlePointerMove)
   unsubChapter?.()
+  unsubScroll?.()
+  unsubSplash?.()
   engine?.dispose()
   engine = null
 })

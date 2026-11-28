@@ -77,27 +77,50 @@ onMounted(() => {
       { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.08 }
     )
       .fromTo(
-        '.hero-sub, .hero-actions, .hero-colophon',
+        '.hero-sub, .hero-actions, .hero-foot-rail',
         { y: 14, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.72, stagger: 0.06 },
         '-=0.52'
       )
       .fromTo(
         '.hero-plate-veil',
-        { clipPath: 'inset(0 0 10% 0)', scale: 1.02, opacity: 0.2 },
-        { clipPath: 'inset(0 0 0% 0)', scale: 1, opacity: 1, duration: 0.95, ease: 'power4.out' },
-        '-=0.68'
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.85, ease: 'power3.out' },
+        '-=0.62'
       )
 
-    if (stageRef.value && window.innerWidth > 960) {
-      gsap.to(stageRef.value, {
-        y: 18,
+    if (window.innerWidth > 960) {
+      const scrubCfg = {
+        trigger: heroRef.value,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 0.9
+      }
+
+      gsap.to('.hero-copy', {
+        y: -48,
+        opacity: 0.25,
+        ease: 'none',
+        scrollTrigger: scrubCfg
+      })
+
+      if (stageRef.value) {
+        gsap.to(stageRef.value, {
+          y: 34,
+          ease: 'none',
+          scrollTrigger: scrubCfg
+        })
+      }
+
+      gsap.to('.hero-foot-rail', {
+        opacity: 0,
+        y: -12,
         ease: 'none',
         scrollTrigger: {
           trigger: heroRef.value,
           start: 'top top',
-          end: 'bottom top',
-          scrub: 1.1
+          end: '35% top',
+          scrub: 0.6
         }
       })
     }
@@ -111,40 +134,47 @@ onUnmounted(() => {
 
 <template>
   <section id="top" ref="heroRef" class="hero">
-    <div class="shell hero-grid">
-      <div class="hero-copy">
-        <h1 class="hero-title">
-          <span class="line-clip"><span class="hero-line">{{ t('hero.titleLine1') }}</span></span>
-          <span class="line-clip"><em class="hero-line">{{ t('hero.titleLine2') }}</em></span>
-        </h1>
+    <div class="shell hero-shell">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span class="line-clip"><span class="hero-line">{{ t('hero.titleLine1') }}</span></span>
+            <span class="line-clip"><em class="hero-line">{{ t('hero.titleLine2') }}</em></span>
+          </h1>
 
-        <p class="hero-sub">{{ t('hero.sub') }}</p>
+          <p class="hero-sub">{{ t('hero.sub') }}</p>
 
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/download/" @mousemove="onBtnMouseMove" @mouseleave="onBtnMouseLeave">
-            {{ t('hero.downloadApk') }}
-            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-              <path d="M4 12 L12 4 M6 4 h6 v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-          <a class="btn btn-quiet" href="/docs/">{{ t('hero.docs') }}</a>
-          <a class="btn btn-quiet" href="https://github.com/LanRhyme/ReveriePaint" target="_blank" rel="noopener">
-            {{ t('hero.source') }}
-          </a>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/download/" @mousemove="onBtnMouseMove" @mouseleave="onBtnMouseLeave">
+              {{ t('hero.downloadApk') }}
+              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                <path d="M4 12 L12 4 M6 4 h6 v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="btn btn-quiet" href="/docs/">{{ t('hero.docs') }}</a>
+            <a class="btn btn-quiet" href="https://github.com/LanRhyme/ReveriePaint" target="_blank" rel="noopener">
+              {{ t('hero.source') }}
+            </a>
+          </div>
         </div>
 
-        <p class="hero-colophon">{{ t('hero.colophon') }}</p>
+        <div ref="stageRef" class="hero-stage">
+          <figure class="hero-plate">
+            <div ref="plateRef" class="plate" @mousemove="onPlateMouseMove" @mouseleave="onPlateMouseLeave">
+              <div class="plate-img hero-plate-img hero-plate-veil">
+                <div ref="shineRef" class="plate-shine" aria-hidden="true"></div>
+                <img :src="heroCanvas" :alt="t('hero.deviceAlt')" fetchpriority="high" decoding="async" />
+              </div>
+            </div>
+          </figure>
+        </div>
       </div>
 
-      <div ref="stageRef" class="hero-stage">
-        <figure class="hero-plate">
-          <div ref="plateRef" class="plate" @mousemove="onPlateMouseMove" @mouseleave="onPlateMouseLeave">
-            <div class="plate-img hero-plate-img hero-plate-veil">
-              <div ref="shineRef" class="plate-shine" aria-hidden="true"></div>
-              <img :src="heroCanvas" :alt="t('hero.deviceAlt')" fetchpriority="high" decoding="async" />
-            </div>
-          </div>
-        </figure>
+      <div class="hero-foot-rail">
+        <p class="hero-colophon">{{ t('hero.colophon') }}</p>
+        <div class="hero-scroll-cue" aria-hidden="true">
+          <span class="cue-line"><span></span></span>
+        </div>
       </div>
     </div>
   </section>
@@ -153,16 +183,27 @@ onUnmounted(() => {
 <style scoped>
 .hero {
   position: relative;
-  padding-top: calc(var(--nav-h) + clamp(36px, 6.5vh, 72px));
-  padding-bottom: clamp(56px, 8vh, 96px);
-  overflow: hidden;
+  min-height: min(94svh, 940px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: calc(var(--nav-h) + clamp(36px, 6vh, 72px));
+  padding-bottom: clamp(28px, 4.5vh, 48px);
+  overflow-x: clip;
+}
+
+.hero-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
-  gap: clamp(32px, 4.5vw, 64px);
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.38fr);
+  gap: clamp(36px, 4.5vw, 76px);
   align-items: center;
+  margin-block: auto;
 }
 
 .line-clip {
@@ -178,9 +219,9 @@ onUnmounted(() => {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.1vw, 2.75rem);
-  line-height: 1.18;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.35rem, 3.85vw, 4.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   font-weight: 400;
   color: var(--ink-soft);
 }
@@ -191,15 +232,15 @@ onUnmounted(() => {
 }
 
 .hero-sub {
-  margin-top: 20px;
-  max-width: 34em;
-  font-size: 0.9375rem;
+  margin-top: 22px;
+  max-width: 36em;
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
   line-height: 1.84;
   color: var(--ink-mid);
 }
 
 .hero-actions {
-  margin-top: 28px;
+  margin-top: 30px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -243,15 +284,59 @@ onUnmounted(() => {
   }
 }
 
-.hero-colophon {
-  margin-top: 28px;
-  padding-top: 16px;
+.hero-foot-rail {
+  margin-top: clamp(32px, 5vh, 56px);
+  padding-top: 18px;
   border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.hero-colophon {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
   line-height: 1.6;
   color: var(--ink-mid);
+}
+
+.hero-scroll-cue {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cue-line {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 28px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.cue-line span {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 12px;
+  background: var(--ink);
+  animation: cueDrop 2.2s var(--ease-out-expo) infinite;
+}
+
+@keyframes cueDrop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(240%);
+    opacity: 0;
+  }
 }
 
 .hero-stage {
@@ -264,6 +349,7 @@ onUnmounted(() => {
   background: var(--ui-900);
   box-shadow: var(--shadow-l);
   will-change: transform;
+  overflow: hidden;
 }
 .plate-shine {
   position: absolute;
@@ -275,21 +361,31 @@ onUnmounted(() => {
   mix-blend-mode: overlay;
 }
 .hero-plate-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
 @media (max-width: 960px) {
+  .hero {
+    min-height: auto;
+  }
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 32px;
+    margin-block: 0;
   }
   .hero-title {
     font-size: clamp(2rem, 5.8vw, 3rem);
   }
   .hero-sub {
     max-width: 44em;
+  }
+  .hero-scroll-cue {
+    display: none;
   }
 }
 

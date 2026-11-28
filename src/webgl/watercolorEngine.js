@@ -157,6 +157,7 @@ const DISPLAY_FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uFluid;
   uniform float uAspect;
   uniform float uTime;
+  uniform float uScrollY;
   uniform vec3 uChapA;
   uniform vec3 uChapB;
   uniform vec3 uChapC;
@@ -187,10 +188,15 @@ const DISPLAY_FRAGMENT_SHADER = /* glsl */ `
     float coarseTooth = noise(paperCoord * 36.0 + vec2(1.3, 2.7));
     float tooth = (fineTooth * 0.65 + coarseTooth * 0.35) - 0.5;
 
-    // 2. 章节环境角部淡彩晕染（随滚动丝滑过渡）
-    float wA = smoothstep(0.95, 0.0, length((vUv - vec2(0.08, 0.88)) * vec2(uAspect, 1.0)) * 0.85);
-    float wB = smoothstep(0.92, 0.0, length((vUv - vec2(0.92, 0.72)) * vec2(uAspect, 1.0)) * 0.9);
-    float wC = smoothstep(0.98, 0.0, length((vUv - vec2(0.28, 0.16)) * vec2(uAspect, 1.0)) * 0.85);
+    // 2. 章节环境角部淡彩晕染（随滚动视差缓移）
+    float phase = uScrollY * 6.28318;
+    vec2 cA = vec2(0.08 + sin(phase) * 0.04, 0.88 - uScrollY * 0.14);
+    vec2 cB = vec2(0.92 - cos(phase * 0.8) * 0.04, 0.72 - (uScrollY - 0.5) * 0.16);
+    vec2 cC = vec2(0.28 + sin(phase * 0.5) * 0.05, 0.16 + uScrollY * 0.14);
+
+    float wA = smoothstep(0.95, 0.0, length((vUv - cA) * vec2(uAspect, 1.0)) * 0.85);
+    float wB = smoothstep(0.92, 0.0, length((vUv - cB) * vec2(uAspect, 1.0)) * 0.9);
+    float wC = smoothstep(0.98, 0.0, length((vUv - cC) * vec2(uAspect, 1.0)) * 0.85);
 
     vec3 ambientColor = vec3(0.956, 0.941, 0.910);
     float ambientAlpha = 0.0;
@@ -297,6 +303,7 @@ export async function createWatercolorEngine(containerEl) {
     uFluid: { value: rtB.texture },
     uAspect: { value: width / Math.max(1, height) },
     uTime: { value: 0 },
+    uScrollY: { value: 0 },
     uChapA: { value: currentChap[0] },
     uChapB: { value: currentChap[1] },
     uChapC: { value: currentChap[2] }
@@ -339,6 +346,11 @@ export async function createWatercolorEngine(containerEl) {
   let hasPointer = false
   let colorCursor = 0
   let chapterLerping = false
+  let targetScrollY = 0
+  let currentScrollY = 0
+  let scrollLerping = false
+  let lastScrollSplashAt = 0
+  let marginSideToggle = false
   const splashQueue = []
 
   // 初次加载播撒 4 朵轻柔莫兰迪水彩晕染
@@ -417,6 +429,16 @@ export async function createWatercolorEngine(containerEl) {
       if (maxDelta < 0.002) chapterLerping = false
     }
 
+    if (scrollLerping) {
+      currentScrollY += (targetScrollY - currentScrollY) * (1 - Math.exp(-dt * 7))
+      displayUniforms.uScrollY.value = currentScrollY
+      if (Math.abs(targetScrollY - currentScrollY) < 0.001) {
+        currentScrollY = targetScrollY
+        displayUniforms.uScrollY.value = currentScrollY
+        scrollLerping = false
+      }
+    }
+
     // 固定 ~30fps 步长推进水彩扩散，确保 8-bit 纹理衰减丝滑且不占满 GPU
     const stepInterval = 1 / 30
     if (simAcc >= stepInterval || splashQueue.length > 0 || pointerDirty) {
@@ -427,7 +449,7 @@ export async function createWatercolorEngine(containerEl) {
 
     renderer.render(displayScene, camera)
 
-    if (now < activeUntil || splashQueue.length > 0 || pointerDirty || chapterLerping) {
+    if (now < activeUntil || splashQueue.length > 0 || pointerDirty || chapterLerping || scrollLerping) {
       rafId = requestAnimationFrame(loop)
     }
   }
@@ -469,6 +491,27 @@ export async function createWatercolorEngine(containerEl) {
     }
     chapterLerping = true
     wake(2400)
+  }
+
+  function setScrollProgress(progress, velocity = 0) {
+    if (disposed || contextLost) return
+    const clamped = Math.min(1, Math.max(0, Number(progress) || 0))
+    if (Math.abs(clamped - targetScrollY) > 0.0005) {
+      targetScrollY = clamped
+      scrollLerping = true
+      wake(1800)
+    }
+
+    const now = performance.now()
+    if (Math.abs(velocity) > 6 && now - lastScrollSplashAt > 420) {
+      lastScrollSplashAt = now
+      marginSideToggle = !marginSideToggle
+      const nx = marginSideToggle ? 0.06 : 0.94
+      const ny = velocity > 0 ? 0.24 : 0.76
+      const c = POINTER_MORANDI[colorCursor]
+      colorCursor = (colorCursor + 1) % POINTER_MORANDI.length
+      splash(nx, ny, c, 0.11, 0.24)
+    }
   }
 
   function resize() {
@@ -531,6 +574,7 @@ export async function createWatercolorEngine(containerEl) {
     onPointerMove,
     splash,
     setChapter,
+    setScrollProgress,
     resize,
     dispose() {
       disposed = true

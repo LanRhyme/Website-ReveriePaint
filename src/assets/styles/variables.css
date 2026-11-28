@@ -67,9 +67,9 @@
   --shadow-l: 0 8px 20px rgba(25, 22, 19, 0.1), 0 30px 72px rgba(25, 22, 19, 0.14);
 
   /* ── 版心与栅格 ───────────────────────────── */
-  --shell: 1180px;
-  --gutter: clamp(20px, 5vw, 64px);
+  --shell: 1440px;
+  --gutter: clamp(20px, 3.8vw, 56px);
   --nav-h: 68px;
-  --col-gap: clamp(16px, 1.7vw, 24px);
-  --sec-air: clamp(68px, 9vh, 112px);
+  --col-gap: clamp(18px, 2vw, 32px);
+  --sec-air: clamp(76px, 10vh, 132px);
 }
