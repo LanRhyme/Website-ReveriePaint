@@ -46,9 +46,9 @@ export default defineConfig({
           items: [
             { text: '画笔与压感', link: '/guide/brush' },
             { text: '手写笔与压感声学', link: '/guide/stylus' },
-            { text: '笔刷工坊与导入', link: '/guide/brush-studio' },
-            { text: '色彩与取色', link: '/guide/color' },
-            { text: '形状、透视与对称', link: '/guide/shapes-guides' },
+            { text: '笔刷工坊、引擎与导入', link: '/guide/brush-studio' },
+            { text: '色彩、取色与区域填充', link: '/guide/color' },
+            { text: '形状、透视、文本与分格', link: '/guide/shapes-guides' },
             { text: '选区、变换与液化', link: '/guide/selection-transform' },
             { text: '滤镜与线稿提取', link: '/guide/filters' }
           ]
@@ -68,13 +68,14 @@ export default defineConfig({
           collapsed: false,
           items: [
             { text: '逐帧动画与洋葱皮', link: '/guide/animation' },
-            { text: '导出与回放', link: '/guide/export' }
+            { text: '导出与延时摄影', link: '/guide/export' }
           ]
         },
         {
-          text: '工程',
+          text: '工程与协同',
           collapsed: false,
           items: [
+            { text: '多人茶绘（Beta）', link: '/guide/collab' },
             { text: '工程、备份与 WebDAV', link: '/guide/project' },
             { text: '设置与性能', link: '/guide/settings' }
           ]

@@ -170,8 +170,8 @@ export const messages = {
     },
     get: {
       title: '下载 ReveriePaint',
-      sub: '完全免费开源，支持 Android 7.0 及以上设备（64 位 / 32 位）',
-      specLine: 'Android 7.0+ (API 24) · arm64-v8a / armeabi-v7a · GPL-3.0 开源协议',
+      sub: '完全免费开源，支持 Android 6.0 及以上设备（64 位 / 32 位）',
+      specLine: 'Android 6.0+ (API 23) · arm64-v8a / armeabi-v7a · GPL-3.0 开源协议',
       primaryLinks: [
         { text: '极速下载 APK', href: '/download/', primary: true },
         { text: '使用文档', href: '/docs/' },
@@ -464,8 +464,8 @@ export const messages = {
     },
     get: {
       title: '下載 ReveriePaint',
-      sub: '完全免費開源，支援 Android 7.0 及以上裝置（64 位元 / 32 位元）',
-      specLine: 'Android 7.0+ (API 24) · arm64-v8a / armeabi-v7a · GPL-3.0 開源協議',
+      sub: '完全免費開源，支援 Android 6.0 及以上裝置（64 位元 / 32 位元）',
+      specLine: 'Android 6.0+ (API 23) · arm64-v8a / armeabi-v7a · GPL-3.0 開源協議',
       primaryLinks: [
         { text: '極速下載 APK', href: '/download/', primary: true },
         { text: '使用手冊', href: '/docs/' },
@@ -758,8 +758,8 @@ export const messages = {
     },
     get: {
       title: 'Download ReveriePaint',
-      sub: 'Free and open source for Android 7.0+ devices (64-bit & 32-bit).',
-      specLine: 'Android 7.0+ (API 24) · arm64-v8a / armeabi-v7a · GPL-3.0 License',
+      sub: 'Free and open source for Android 6.0+ devices (64-bit & 32-bit).',
+      specLine: 'Android 6.0+ (API 23) · arm64-v8a / armeabi-v7a · GPL-3.0 License',
       primaryLinks: [
         { text: 'Fast Download APK', href: '/download/', primary: true },
         { text: 'Documentation', href: '/docs/' },
@@ -1017,8 +1017,8 @@ export const messages = {
     },
     get: {
       title: 'ReveriePaint をダウンロード',
-      sub: '完全無料・オープンソース。Android 7.0 以上（64-bit / 32-bit）に対応しています。',
-      specLine: 'Android 7.0+ (API 24) · arm64-v8a / armeabi-v7a · GPL-3.0 ライセンス',
+      sub: '完全無料・オープンソース。Android 6.0 以上（64-bit / 32-bit）に対応しています。',
+      specLine: 'Android 6.0+ (API 23) · arm64-v8a / armeabi-v7a · GPL-3.0 ライセンス',
       primaryLinks: [
         { text: 'APK をダウンロード', href: '/download/', primary: true },
         { text: 'ドキュメント', href: '/docs/' },
