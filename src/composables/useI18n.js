@@ -762,7 +762,7 @@ export const messages = {
       specLine: 'Android 6.0+ (API 23) · arm64-v8a / armeabi-v7a · GPL-3.0 License',
       primaryLinks: [
         { text: 'Fast Download APK', href: '/download/', primary: true },
-        { text: 'Documentation', href: '/docs/' },
+        { text: 'Documentation', href: '/docs/en/' },
         { text: 'GitHub Releases', href: 'https://github.com/LanRhyme/ReveriePaint/releases' },
         { text: 'Discord Community', href: 'https://discord.gg/METJeXY92t' }
       ],
@@ -856,7 +856,7 @@ export const messages = {
       tagline: 'Native Android Digital Painting',
       links: [
         { label: 'Download APK', href: '/download/' },
-        { label: 'Documentation', href: '/docs/' },
+        { label: 'Documentation', href: '/docs/en/' },
         { label: 'GitHub', href: 'https://github.com/LanRhyme/ReveriePaint' },
         { label: 'Releases', href: 'https://github.com/LanRhyme/ReveriePaint/releases' },
         { label: 'Discord', href: 'https://discord.gg/METJeXY92t' },

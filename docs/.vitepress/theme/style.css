@@ -264,3 +264,12 @@
   border-radius: 6px;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
 }
+
+/* ── 英文页侧边目录：长标题换行，避免被省略号截断 ───────── */
+html[lang="en"] .VPDocAsideOutline .outline-link {
+  line-height: 1.45;
+  padding: 3px 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}

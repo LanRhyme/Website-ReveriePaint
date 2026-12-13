@@ -2,21 +2,39 @@
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 
-const { page } = useData()
+const { page, theme } = useData()
+
+const FALLBACK = {
+  tag: '开源协同',
+  desc: '发现表述偏差或希望补充技巧？欢迎直接发起 PR 共同完善',
+  editOnGithub: '在 GitHub 上编辑此页',
+  webIde: 'Web IDE 在线编写',
+  feedback: '反馈问题',
+  issueTitlePrefix: '[文档反馈] ',
+  issueTitleFallback: '文档内容建议',
+  issuePageLabel: '**相关页面**：',
+  issueBodyLabel: '**建议内容或错误描述**：'
+}
+
+const i18n = computed(() => ({ ...FALLBACK, ...theme.value.docI18n?.contribute }))
+
+const path = computed(() => page.value.relativePath || 'index.md')
 
 const editUrl = computed(() => {
-  const path = page.value.relativePath || 'index.md'
-  return `https://github.com/LanRhyme/Website-ReveriePaint/edit/main/docs/${path}`
+  return `https://github.com/LanRhyme/Website-ReveriePaint/edit/main/docs/${path.value}`
 })
 
 const webIdeUrl = computed(() => {
-  const path = page.value.relativePath || 'index.md'
-  return `https://github.dev/LanRhyme/Website-ReveriePaint/blob/main/docs/${path}`
+  return `https://github.dev/LanRhyme/Website-ReveriePaint/blob/main/docs/${path.value}`
 })
 
 const issueUrl = computed(() => {
-  const title = encodeURIComponent(`[文档反馈] ${page.value.title || '文档内容建议'}`)
-  const body = encodeURIComponent(`**相关页面**：${page.value.relativePath}\n\n**建议内容或错误描述**：\n`)
+  const title = encodeURIComponent(
+    `${i18n.value.issueTitlePrefix}${page.value.title || i18n.value.issueTitleFallback}`
+  )
+  const body = encodeURIComponent(
+    `${i18n.value.issuePageLabel}${path.value}\n\n${i18n.value.issueBodyLabel}\n`
+  )
   return `https://github.com/LanRhyme/Website-ReveriePaint/issues/new?title=${title}&body=${body}`
 })
 </script>
@@ -24,34 +42,34 @@ const issueUrl = computed(() => {
 <template>
   <div v-if="page.relativePath" class="doc-contribute-bar">
     <div class="contribute-left">
-      <span class="contribute-tag">开源协同</span>
-      <span class="contribute-desc">发现表述偏差或希望补充技巧？欢迎直接发起 PR 共同完善</span>
+      <span class="contribute-tag">{{ i18n.tag }}</span>
+      <span class="contribute-desc">{{ i18n.desc }}</span>
     </div>
 
     <div class="contribute-right">
-      <a :href="editUrl" target="_blank" rel="noopener" class="contribute-btn primary" title="跳转至 GitHub 源码在线编辑">
+      <a :href="editUrl" target="_blank" rel="noopener" class="contribute-btn primary" :title="i18n.editOnGithub">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
           <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
         </svg>
-        <span>在 GitHub 编辑此页</span>
+        <span>{{ i18n.editOnGithub }}</span>
       </a>
 
-      <a :href="webIdeUrl" target="_blank" rel="noopener" class="contribute-btn" title="在网页版 VS Code 中打开">
+      <a :href="webIdeUrl" target="_blank" rel="noopener" class="contribute-btn" :title="i18n.webIde">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="16 18 22 12 16 6" />
           <polyline points="8 6 2 12 8 18" />
         </svg>
-        <span>Web IDE</span>
+        <span>{{ i18n.webIde }}</span>
       </a>
 
-      <a :href="issueUrl" target="_blank" rel="noopener" class="contribute-btn ghost" title="提交 Issue 报告">
+      <a :href="issueUrl" target="_blank" rel="noopener" class="contribute-btn ghost" :title="i18n.feedback">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10" />
           <line x1="12" y1="8" x2="12" y2="12" />
           <line x1="12" y1="16" x2="12.01" y2="16" />
         </svg>
-        <span>反馈问题</span>
+        <span>{{ i18n.feedback }}</span>
       </a>
     </div>
   </div>

@@ -1,10 +1,12 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { gsap, createEditorialContext, isFineHoverPointer } from '../composables/useGsap.js'
 import { useI18n } from '../composables/useI18n.js'
 import heroCanvas from '../assets/shots/hero-canvas.webp'
 
-const { t } = useI18n()
+const { t, currentLang } = useI18n()
+
+const docsHref = computed(() => (currentLang.value === 'en' ? '/docs/en/' : '/docs/'))
 
 const heroRef = ref(null)
 const stageRef = ref(null)
@@ -151,7 +153,7 @@ onUnmounted(() => {
                 <path d="M4 12 L12 4 M6 4 h6 v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
-            <a class="btn btn-quiet" href="/docs/">{{ t('hero.docs') }}</a>
+            <a class="btn btn-quiet" :href="docsHref">{{ t('hero.docs') }}</a>
             <a class="btn btn-quiet" href="https://github.com/LanRhyme/ReveriePaint" target="_blank" rel="noopener">
               {{ t('hero.source') }}
             </a>
