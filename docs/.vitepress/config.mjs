@@ -81,6 +81,18 @@ export default defineConfig({
           ]
         },
         {
+          text: '插件与扩展',
+          collapsed: false,
+          items: [
+            { text: '插件系统概览', link: '/guide/plugins' },
+            { text: 'AI 开发提示词', link: '/guide/plugin-ai-prompts' },
+            { text: '包规范与 Manifest', link: '/guide/plugin-manifest' },
+            { text: 'Host API 与权限手册', link: '/guide/plugin-api' },
+            { text: 'QuickJS 脚本与交互 UI', link: '/guide/plugin-script-ui' },
+            { text: 'Shader、WASM 与资源包', link: '/guide/plugin-shader-wasm' }
+          ]
+        },
+        {
           text: '参考',
           collapsed: false,
           items: [

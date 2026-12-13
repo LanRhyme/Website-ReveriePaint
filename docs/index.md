@@ -17,6 +17,7 @@ ReveriePaint 是基于 **Krita 渲染内核** 的 Android 原生绘画应用：�
 | **图层** | 图层类型、混合模式、剪贴蒙版、Alpha 锁定、3D 参考图层 | [图层体系](/guide/layers) · [3D 参考图层](/guide/layer-3d) |
 | **动画** | 逐帧时间轴、洋葱皮、SRT 分镜、动画与延时摄影导出 | [逐帧动画](/guide/animation) · [导出与回放](/guide/export) |
 | **工程与协同** | 多人茶绘、`.revp` 工程、自动保存与快照恢复、WebDAV 同步、设置项 | [多人茶绘](/guide/collab) · [工程与备份](/guide/project) · [设置与性能](/guide/settings) |
+| **插件与扩展** | `.revplugin` 沙盒插件架构、Manifest、Host API、UI、Shader/WASM 与 AI 提示词 | [插件系统](/guide/plugins) · [AI 开发提示词](/guide/plugin-ai-prompts) · [Host API](/guide/plugin-api) |
 | **参考** | 常见问题、问题反馈、文档贡献 | [常见问题](/guide/faq) |
 
 ## 软件基准
@@ -38,6 +39,7 @@ ReveriePaint 是基于 **Krita 渲染内核** 的 Android 原生绘画应用：�
 - **参考**：3D 参考图层（人体/头部/猫等模型，可摆骨骼、调打光、提线稿）、双页独立缩放参考窗口
 - **动画**：逐帧时间轴、洋葱皮、图层组聚合、SRT 分镜与多音频条、动画导出（GIF / MP4 / PNG 序列）
 - **协同与工程**：多人在线茶绘（Beta）、原生 `.revp`、Krita `.kra`、PSD 分层导入导出、自动保存与崩溃快照恢复、WebDAV 云同步
+- **插件与扩展**：`.revplugin` 沙盒扩展体系，支持 QuickJS 脚本宏/面板/WebView、GLES Shader 滤镜、WASM 像素算法与资源包导入（见 [插件文档](/guide/plugins) 与 [AI 提示词](/guide/plugin-ai-prompts)）
 - **延时摄影**：实时帧捕获延时摄影，支持自由倍速预览与 MP4 / GIF / PNG 序列导出
 
 ## 界面速览

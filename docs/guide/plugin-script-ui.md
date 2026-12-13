@@ -1,0 +1,79 @@
+# QuickJS 脚本与交互 UI 开发指南
+
+## 1. QuickJS 运行环境与基础工具
+
+ReveriePaint 静态内置 `quickjs-ng` 作为 `script_js` 运行引擎:
+
+- **资源配额**: 宏脚本/控制台为 `32 MiB` 堆 / `1 MiB` 栈（`eval 5s` / `call 10s`）；常驻控件树面板与落笔回调为 `16 MiB` 堆 / `1 MiB` 栈
+- **全局桥接对象**:
+  - `host.invoke(method, argsObject) -> string`: 返回 JSON 字符串 `{"ok":bool,"value":...|"error":...}`，脚本侧须 `JSON.parse` 取值；入参包含 `BigInt` 或循环引用时会抛出 JS 异常，未显式返回值或返回 `undefined` 时 `value` 收口为 `null`
+  - `host.log(...args)`: 输出至管理页「运行日志」
+  - `host.base64.encode(Uint8Array)` / `host.base64.decode(string)`: 内置高效 Base64 编解码
+
+```js
+function invoke(method, args) {
+  const res = JSON.parse(host.invoke(method, args || {}));
+  if (!res.ok) throw new Error(res.error || "host invoke failed");
+  return res.value;
+}
+
+function main(params) {
+  const doc = invoke("document.info");
+  host.log("document:", doc.width, "x", doc.height, "params:", JSON.stringify(params));
+  return { ok: true };
+}
+```
+
+## 2. 受限控件树 DSL (`PluginWidgetTree`)
+
+当 `panels[]` 或 `dialogs[]` 不含 `html` 与 `params` 字段时，宿主通过 `ctx = { surface, id, action, value, state }` 调用声明入口，脚本返回 `{ tree: { title?, width?, items }, state? }`
+
+::: tip 严格校验约定
+控件树校验遵循 fail-closed 策略: `slider` 数值超限不自动钳制，缺失 `label` 不回落，任何超限将报错阻断整棵树
+:::
+
+### 结构预算
+
+- **整树 JSON**: `<= 512 KiB`
+- **常规节点数**: `<= 64`（`list` 内部节点独立计数，单列表 `<= 200` 项、单项 `<= 12` 节点、合计 `<= 1600` 节点）
+- **嵌套深度**: `<= 4`（顶层 `items` 为第 `1` 层）
+- **文本长度上限**: `title <= 60`、`label <= 100`、`text <= 500`、`input <= 200`、`badge <= 100`、`valueText <= 40`
+
+### 支持的 21 种节点类型
+
+- **布局容器 (5 种)**:
+  `section`（`{label, items}`，非空）、`row`（`{gap?, equal?, items}`）、`column`（`{gap?, items}`）、`grid`（`{columns, gap?, items}`）、`card`（`{title?, items}`）
+- **基础与扩展组件 (13 种)**:
+  `text`、`button`（`style`: `default` / `primary` / `danger`）、`slider`、`toggle`、`select`（选项为纯字符串数组，数量 `1..16`，`value` 为下标）、`color`（`#RRGGBB`）、`spacer`、`divider`、`input`（聚焦自动屏蔽画布快捷键防误删图层）、`progress`、`badge`（`tone`: `neutral` / `accent` / `warning` / `error`）、`tabs`（`2..6` 项）、`swatches`（`1..24` 色块）
+- **自绘交互画布 `canvas`**:
+  支持 `rect`、`circle`、`line`、`path`（`<= 64` 点）、`arc`、`gradientRect`、`text` 等最多 `128` 条矢量指令与最大 `256x256` RGBA8888 像素缓冲；指定 `id` 时响应点击/拖拽事件 `{ phase: "tap" | "move" | "end", x, y }`
+- **位图显示 `image`**:
+  仅接受 `{type:"workspace", key, rev?}`（推荐大图，更新同 key 时须换 `rev`）、`{type:"package", path, rev?}` 或 `{type:"inline", dataBase64}`（`<= 64 KiB`），`fit` 支持 `contain` / `cover` / `fill`
+- **虚拟化列表 `list`**:
+  `{ height (60..480), gap, items: [{ key?, nodes }] }`，列表项内禁止继续嵌套 `list`
+
+## 3. 沙盒 WebView HTML UI (`PluginWebViewHost`)
+
+当 `panels[]` 或 `dialogs[]` 声明 `"html": "ui/index.html"` 时，宿主在隔离虚拟源（`https://<sanitized>-<hash16>.plugin.reverie.local/`）内加载本地 HTML:
+
+- **隔离策略**: 禁用 `domStorage`，严格拦截一切外网请求与跨插件跳转，强制注入 `CSP` 与 `nosniff` 响应头，并在聚焦时自动屏蔽画布快捷键
+- **莫兰迪主题 CSS 变量**:
+  自动同步 `--rv-bg`、`--rv-panel`、`--rv-panel-hi`、`--rv-text`、`--rv-sub-text`、`--rv-accent`、`--rv-accent-hi`、`--rv-on-accent`、`--rv-hairline`、`--rv-warning`、`--rv-error`、`--rv-radius-panel`、`--rv-radius-card` 并在主题切换时派发 `reverie-theme-change` 事件
+- **宿主桥 `window.reverie`**:
+  - `window.reverie.invoke(method, argsObject)` — 同步返回已解析对象 `{ok, value|error}`
+  - `await window.reverie.invokeAsync(method, argsObject)` — 在后台 IO 协程执行并返回 `Promise`
+  - `window.reverie.log(...args)` — 输出诊断日志
+
+## 4. 工具落笔回调 (`tools[].stroke`)
+
+`script_js` 在 `manifest.tools[]` 中声明 `"stroke": { "onStart", "onMove", "onEnd", "intervalMs"? }` 后，可对画笔落笔过程做出逐帧响应:
+
+- **零阻塞派发**: 运行于独立 `reverie-plugin-stroke-dispatch` 线程，绝不阻塞触摸与出墨线程
+- **禁用 `host.invoke`**: 回调执行时运行令牌锁定为 `STROKE_CALLBACK_TOKEN`，所有 `host.invoke` 均被拦截返回 `script run superseded`
+- **通过 `ctx.snapshot` 只读感知**: 宿主在落笔帧将 `doc`、`view`、`brush`、`selection` 分组直接注入 `ctx.snapshot`（未取到的分组缺席）
+- **返回值白名单**: 可省略或返回 `{ size?, opacity?, flow?, secondaryColor?, overlay? }`，其中 `overlay` 可在抬笔前实时绘制独立回调辅助图形，连续失败多次后工具自动安全断开且保留画布已有笔迹
+
+## 5. 跨插件消息总线与定时任务
+
+- **总线 (`bus.emit` / `bus.poll`)**: 须同时申请 `plugin_bus` 权限并在 `manifest.bus` 中明确声明 `publish` 与 `subscribe` 主题集合，消息体由宿主自动打上真实 `from` 发送者标识
+- **定时器 (`jobs.after` / `jobs.afterScript` / `jobs.cancel`)**: 支持最长 `10` 分钟延时（每插件同时最多 `8` 个），插件停用、升级、卸载或切换文档时按 `pluginId` 定向清理，不波及其他插件
