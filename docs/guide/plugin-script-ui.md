@@ -7,7 +7,8 @@ ReveriePaint 静态内置 `quickjs-ng` 作为 `script_js` 运行引擎:
 - **资源配额**: 宏脚本/控制台为 `32 MiB` 堆 / `1 MiB` 栈（`eval 5s` / `call 10s`）；常驻控件树面板与落笔回调为 `16 MiB` 堆 / `1 MiB` 栈
 - **全局桥接对象**:
   - `host.invoke(method, argsObject) -> string`: 返回 JSON 字符串 `{"ok":bool,"value":...|"error":...}`，脚本侧须 `JSON.parse` 取值；入参包含 `BigInt` 或循环引用时会抛出 JS 异常，未显式返回值或返回 `undefined` 时 `value` 收口为 `null`
-  - `host.log(...args)`: 输出至管理页「运行日志」
+  - `host.log(...args)`: 输出至管理页「运行日志」，在「脚本控制台」运行期间同步以 `[log] <msg>` 实时回显至输出区
+  - `console.log` / `info` / `warn` / `error`: 全局别名，复用 `host.log` 与控制台实时回显
   - `host.base64.encode(Uint8Array)` / `host.base64.decode(string)`: 内置高效 Base64 编解码
 
 ```js
@@ -19,10 +20,12 @@ function invoke(method, args) {
 
 function main(params) {
   const doc = invoke("document.info");
-  host.log("document:", doc.width, "x", doc.height, "params:", JSON.stringify(params));
+  console.log("document:", doc.width, "x", doc.height, "params:", JSON.stringify(params));
   return { ok: true };
 }
 ```
+
+- **脚本内调用 WASM (`wasm.run`)**: `script_js` 申请 `document_meta` 权限后，可经 `invoke("wasm.run", { module: "wasm/main.wasm", width, height, data, params, timeoutMs })` 就地处理 Base64 预乘 RGBA8 缓冲并返回 `{width, height, format: "rgba8_premul", data}`
 
 ## 2. 受限控件树 DSL (`PluginWidgetTree`)
 

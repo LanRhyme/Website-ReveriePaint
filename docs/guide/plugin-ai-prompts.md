@@ -53,8 +53,8 @@ ReveriePaint 主仓库完整历史达 `1.6 GB`，且 `third_party` 含 `264 MB` 
    - `vendor/reverie-paint/plugin-samples/` 相关样例与 `selftest`
 
 ### 第二步：用官方 Skill 脚本生成统一标准结构
-1. 在独立插件项目根目录运行脚手架命令，生成统一布局（`plugin/`、`pack.sh`、`.gitignore`、`README.md` 与 `plugin/i18n/zh-CN.json`）:
-   `python3 vendor/reverie-paint/.agents/skills/reverie-plugin-dev/scripts/pack_plugin.py --init . --type <script_js|filter_shader|pixel_wasm|resource_pack> --id <plugin_id> --name "<plugin_name>"`
+1. 在独立插件项目根目录运行脚手架命令，生成统一布局（`plugin/`、`pack.sh`、`.gitignore`、`README.md` 与 `plugin/i18n/zh-CN.json`；`pixel_wasm` 可追加 `--lang <c|rust|zig>` 生成 C / Rust `#![no_std]` / Zig 骨架）:
+   `python3 vendor/reverie-paint/.agents/skills/reverie-plugin-dev/scripts/pack_plugin.py --init . --type <script_js|filter_shader|pixel_wasm|resource_pack> [--lang c|rust|zig] --id <plugin_id> --name "<plugin_name>"`
 2. 所有插件包内文件（`manifest.json`、源码、资源、`params.json`、`i18n/`、`README.md`）都放在 `plugin/` 目录下
 
 ### 第三步：按我的需求开发实现并打包验收
@@ -108,10 +108,10 @@ my-reverie-plugin/
 4. `tools[]` / `panels[]` / `dialogs[]`（各 `<= 8` 条）仅限 `type: "script_js"` 声明
 
 ### 三、运行时规范
-1. **QuickJS (`script_js`)**: 无 Node.js / DOM，仅提供 `host.invoke(method, argsObject)`、`host.log(...)` 与 `host.base64.{encode,decode}`；返回值是 JSON 字符串，必须 `const res = JSON.parse(host.invoke(...)); if (!res.ok) throw new Error(res.error);`；`pixels.read`/`pixels.write` 为预乘 RGBA8 Base64；工具 `stroke` 落笔回调内**禁止**调用 `host.invoke`（只读 `ctx.snapshot`，返回 `{size, opacity, flow, secondaryColor, overlay}`）
+1. **QuickJS (`script_js`)**: 无 Node.js / DOM，提供 `host.invoke(method, argsObject)`、`host.log(...)` / `console.{log,info,warn,error}` 与 `host.base64.{encode,decode}`；返回值是 JSON 字符串，必须 `const res = JSON.parse(host.invoke(...)); if (!res.ok) throw new Error(res.error);`；私有 KV 用 `store.{get,set,delete,keys,clear}`；`pixels.read`/`pixels.write` 与 `wasm.run`（`document_meta` 权限，按需调用包内 `.wasm`）均为预乘 RGBA8 Base64；工具 `stroke` 落笔回调内**禁止**调用 `host.invoke`（只读 `ctx.snapshot`，返回 `{size, opacity, flow, secondaryColor, overlay}`）
 2. **控件树 / WebView**: 控件树 `select` 最多 16 项且为字符串数组，`slider` 值须严格处于 `[min, max]`；WebView HTML (`panels[].html`) 自动注入 `--rv-bg`/`--rv-panel`/`--rv-text`/`--rv-accent` 等莫兰迪 CSS 变量与 `window.reverie.{invoke, invokeAsync, log}` 异步桥
 3. **Shader (`filter_shader`)**: GLES2 Fragment Shader，`varying vec2 vTexCoord;` 顶向下，`uInput`/`gl_FragColor` 为**预乘 RGBA**，调色须先 `src.rgb / max(src.a, 1e-5)` 还原再乘回 `src.a`
-4. **WASM (`pixel_wasm`)**: 导出 `memory` 与 `int32_t process(w, h, paramsOffset, paramsLen)`，C/C++ 访问地址 `0` 处像素必须用 `volatile uint8_t *`
+4. **WASM (`pixel_wasm`)**: 优先导出 `rv_alloc(size)->i32` + `process_buf(ptr, w, h, paramsPtr, paramsLen)->i32` 非零指针协议（Rust `#![no_std]` / C++ 避免地址 `0` 空指针 UB 推荐），亦兼容 `process(w, h, paramsOffset, paramsLen)`（偏移 `0` 须用 `volatile`）；像素均为预乘 RGBA8（反色应按 `a - px[...]`），可安全按需导入 `env.{rv_log,sinf,cosf,tanf,sqrtf,powf,expf,logf,atan2f,floorf,ceilf}`（无 WASI），支持 `--lang c|rust|zig` 脚手架与真实原子超时中断
 
 ### 四、我的插件需求
 - **插件目标**: 【用 1~3 句话描述需求】

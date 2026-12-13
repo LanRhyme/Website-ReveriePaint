@@ -6,7 +6,7 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 
 | 权限名 (`wireName`) | 风险 | 允许的能力范围 |
 | :--- | :--- | :--- |
-| `document_meta` | `LOW` | 读取文档/工程列表只读元信息、视图缩放旋转镜像、订阅粗粒度事件、查询内置滤镜与笔刷列表、定时重入已声明脚本 |
+| `document_meta` | `LOW` | 读取文档/工程列表只读元信息、视图缩放旋转镜像、订阅粗粒度事件、查询内置滤镜与笔刷列表、定时重入已声明脚本、按需执行包内 WASM (`wasm.run`) |
 | `layer_read` | `LOW` | 读取图层树/缩略图/包围盒/蒙版/文本/动画状态、读取图层像素、轮询笔迹、渲染画布叠加层 |
 | `selection_read` | `LOW` | 读取当前选区信息与引擎命名选区列表 |
 | `palette_read` | `LOW` | 读取色板列表与当前前景色 |
@@ -68,6 +68,7 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 | 方法 | 权限 | 关键参数与语义 |
 | :--- | :--- | :--- |
 | `pixels.read` / `pixels.write` | `layer_read` / `layer_write` | Base64 **预乘 RGBA8** 读写；单区 `<= 1M px`，文档总量 `<= 4M px`，存在选区时自动按选区裁切 |
+| `wasm.run` | `document_meta` | 加载包内相对 `.wasm` 模块（`<= 16 MiB`）就地处理 Base64 预乘 RGBA8 缓冲（`1..4096` 边长、`<= 4M px`、`timeoutMs 100..4000` 默认 `2000`），返回 `{width, height, format: "rgba8_premul", data}` |
 | `fill.patterns` / `fill.gradient` / `fill.pattern` | `layer_read` / `layer_write` | 读取包内声明图案列表并绘制渐变或图案填充 |
 | `filters.list` / `filter.apply` / `applyType` / `curves` | `document_meta` / `layer_write` | 枚举 36 个内置滤镜（`reverie-f0..35`），应用基础/参数滤镜或 256B RGB 曲线 LUT |
 | `adjust.create` / `adjust.get` / `adjust.set` | `layer_write` / `layer_read` | 非破坏调整层增查改，支持 768B（曲线）与 1024B（渐变映射）LUT |
@@ -101,7 +102,7 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 | `collab.state` / `layers` / `cursors` / `events` | `collab_read` | 查询多人茶绘房间的在线状态与图层归属 |
 | `overlay.set` / `clear` / `get` | `layer_read` | 渲染文档坐标的画布矢量/像素叠加层（限 128 指令、33ms 节流） |
 | `panel.open` / `dialog.open` | 无 | 主动打开本插件在 manifest 中声明的面板或对话框 |
-| `store.get` / `store.set` | 无 | 插件私有字符串 KV（`key <= 64B`、`value <= 8KB`、总量 `<= 64KB`） |
+| `store.get` / `set` / `delete` / `keys` / `clear` | 无 | 插件私有字符串 KV（`key <= 64B`、`value <= 8KB`、总量 `<= 64KB`），`delete` 返回 `{deleted}`、`keys` 返回 `{keys}`、`clear` 返回 `{cleared}` |
 | `workspace.put` / `get` / `list` / `delete` | `workspace` | 应用级私有大块字节工作区，支持 Widget `image` 直接引用 |
 | `file.pick` / `read` / `save` / `cancel` | `file_io` | 经由 SAF 选择器由用户指定来源/目的地并读写字节 |
 | `net.fetch` / `request` / `stream` / `result` / `cancel` | `network` | 同步 `<= 4 MiB`（`<= 5s`）或异步 `<= 32 MiB`（`<= 30s`）HTTP/HTTPS（禁 Cookie、限 3 跳） |

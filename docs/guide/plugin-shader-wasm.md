@@ -41,25 +41,28 @@ void main() {
 
 ## 2. WASM 像素算法 (`pixel_wasm`)
 
-ReveriePaint 静态内置 `wasm3` 解释器，要求 WASM 模块导出 `memory` 与处理函数（默认 `process`）:
+ReveriePaint 静态内置 `wasm3` 解释器，要求 WASM 模块导出 `memory` 与处理函数（同时支持脚本内 `wasm.run` 按需调用），提供两种内存协议:
 
-```c
-int32_t process(int32_t width, int32_t height, int32_t paramsOffset, int32_t paramsLen);
-```
+1. **非零指针协议（推荐，Rust `#![no_std]` / C++ UB 友好）**: 导出 `rv_alloc(size: i32) -> i32` 与 `process_buf(ptr: i32, w: i32, h: i32, paramsPtr: i32, paramsLen: i32) -> i32`，宿主向 `rv_alloc(pixelBytes + paramsLen)` 申请非零线性地址并写入像素与参数，规避地址 `0` 空指针 UB
+2. **兼容协议（线性偏移 `0`）**: 导出 `process(w: i32, h: i32, paramsOffset: i32, paramsLen: i32) -> i32`，像素写入偏移 `0`，参数 JSON 紧随其后
 
-- **内存分布**: 偏移 `0` 起为 `width * height * 4` 字节预乘 RGBA8 像素数据，其后 `[paramsOffset, paramsOffset + paramsLen)` 存放 `params.json` 当前值 JSON 字符串
-- **自动扩容与预算**: 宿主按需自动 `ResizeMemory`（上限 `64 MiB`，模块文件上限 `16 MiB`，画布像素上限 `16M px`），返回 `0` 表示原地处理成功
-- **看门狗保护**: 由于 `wasm3` 不带指令 fuel 机制，死循环模块会触发主线程 `4000 ms` 看门狗超时隔离，防止预览界面假死
+- **预乘 RGBA 与自动扩容**: 线性内存像素均为**预乘 RGBA8**（如反色应计算 `a - c` 并保留 `a`）；宿主按需自动 `ResizeMemory`（上限 `64 MiB`，模块文件上限 `16 MiB`，`pixel_wasm` 滤镜像素上限 `16M px`，`wasm.run` 上限 `4M px`），返回 `0` 表示成功
+- **安全宿主导入 (`env`，无 WASI / 文件系统)**: 按需链接 `env.rv_log(ptr, len)` 与单精度数学函数 `sinf` / `cosf` / `tanf` / `sqrtf` / `powf` / `expf` / `logf` / `atan2f` / `floorf` / `ceilf`，拒绝任何 WASI 导入
+- **真实指令级超时中断**: `wasm3` 解释器循环内置轻量级原子 deadline 检查，超时直接 trap 返回 `"wasm timed out"` 而不泄漏工作线程（`pixel_wasm` 滤镜默认 `4000 ms` + `5000 ms` 兜底看门狗；`wasm.run` 默认 `2000 ms`，可配 `100..4000 ms`）
 
 ::: warning C/C++ 空指针优化陷阱
-线性地址 `0` 在 C 语义中等价于 `NULL`，`-O2` 编译会把对 `(uint8_t *)0` 的普通指针读写优化消除，务必使用 `volatile uint8_t *px = (volatile uint8_t *)0;` 访问像素缓冲区
+仅在使用偏移 `0` 兼容协议时，因地址 `0` 等价于 `NULL`，`-O2` 会优化消除普通解引用，必须使用 `volatile uint8_t *`（Rust `read_volatile`/`write_volatile`、Zig `allowzero volatile`），或改用 `rv_alloc` + `process_buf` 协议
 :::
 
-Clang 编译命令:
+多语言脚手架与编译命令（`pack_plugin.py --init . --type pixel_wasm --lang c|rust|zig`）:
 
 ```bash
+# C（默认）
 clang --target=wasm32 -O2 -nostdlib -Wl,--no-entry \
       -Wl,--export=process -Wl,--export-memory -o main.wasm main.c
+
+# Rust (#![no_std] cdylib) / Zig (wasm32-freestanding)
+# 使用 --lang rust 或 --lang zig 初始化后直接运行 ./pack.sh 即可自动编译至 plugin/wasm/main.wasm
 ```
 
 ## 3. 资源包 (`resource_pack`)
