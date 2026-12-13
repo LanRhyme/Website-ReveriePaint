@@ -32,7 +32,7 @@ ReveriePaint 主仓库完整历史达 `1.6 GB`，且 `third_party` 含 `264 MB` 
 
 适用于具备终端与文件能力的 AI 编程助手（Antigravity、Claude Code、Codex、Cursor 等），点击复制后直接发送，AI 会自动完成「新建独立插件仓库 → 挂载官方稀疏子模块 → 读取 Skill 与文档 → 用 `--init` 生成统一布局 → 编码并打包验证」全流程:
 
-```markdown
+````markdown
 请为 Android 绘画应用 ReveriePaint 创建一个全新的独立 `.revplugin` 插件仓库，将 ReveriePaint 官方仓库作为浅克隆稀疏子模块接入，严禁向子模块内部写入任何插件文件
 
 ### 第一步：初始化独立插件仓库并接入官方子模块
@@ -68,7 +68,7 @@ ReveriePaint 主仓库完整历史达 `1.6 GB`，且 `third_party` 含 `264 MB` 
 
 ### 第四步：校验并打包输出
 完成编码后运行 `./pack.sh`（即调用子模块里的 `pack_plugin.py --pack .`），确认 `plugin/` 通过校验并成功产出 `./dist/<plugin_id>.revplugin`
-```
+````
 
 ---
 
@@ -76,7 +76,7 @@ ReveriePaint 主仓库完整历史达 `1.6 GB`，且 `third_party` 含 `264 MB` 
 
 如果你使用的是网页端对话 AI（ChatGPT、Claude、Gemini、DeepSeek 等），可将下方提示词发给它；AI 会严格按相同的 `vendor/reverie-paint + plugin/ + pack.sh + dist/` 标准为你创建独立项目文件并给出初始化命令:
 
-```markdown
+````markdown
 你是一位资深 ReveriePaint 插件开发工程师，请帮我设计并输出一个采用「官方源码作为 Git Submodule」架构的独立 `.revplugin` 插件项目，列出完整文件树、所有文件内容，以及创建仓库与挂载子模块的 Bash 命令
 
 ### 一、统一项目仓库结构
@@ -116,7 +116,7 @@ my-reverie-plugin/
 ### 四、我的插件需求
 - **插件目标**: 【用 1~3 句话描述需求】
 - **预期交互与参数**: 【滑杆 / 选色 / 悬浮面板 / 工具 / 纯资源包】
-```
+````
 
 ---
 
