@@ -76,14 +76,15 @@ clang --target=wasm32 -O2 -nostdlib -Wl,--no-entry \
 ### 打包 `.revplugin` 标准压缩包
 
 ```bash
-# 方式一: 若已克隆源码仓库，直接用内置 Skill 脚本一键校验并打包
-python3 .agents/skills/reverie-plugin-dev/scripts/pack_plugin.py \
-  --pack ./my-plugin \
-  --out ./my-plugin.revplugin
+# 方式一: 独立插件仓库（已接入 vendor/reverie-paint 子模块），在根目录一键打包 plugin/ 到 dist/
+./pack.sh
 
-# 方式二: 通用 ZIP 打包（务必进入插件根目录执行，勿套外层文件夹与隐藏文件）
-cd my-plugin
-zip -r ../my-plugin.revplugin . -x ".*" "__MACOSX/*"
+# 或直接调用子模块内校验打包器:
+python3 vendor/reverie-paint/.agents/skills/reverie-plugin-dev/scripts/pack_plugin.py --pack .
+
+# 方式二: 手动 ZIP 打包（务必进入 plugin/ 根目录执行，勿把外层目录与子模块打进去）
+cd plugin
+zip -r ../dist/my-plugin.revplugin . -x ".*" "__MACOSX/*"
 ```
 
 ### 排查与本地验证

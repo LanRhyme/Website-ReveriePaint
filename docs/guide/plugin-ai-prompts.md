@@ -1,36 +1,63 @@
 # AI 插件开发提示词与 Skill 指引
 
-为了保证生成的插件目录结构、Manifest 校验、权限口径与打包产物完全统一，推荐采用 **「只读参考 ReveriePaint 官方仓库 + 新建独立插件仓库」** 的标准模式，不要把自己的插件源码直接写进 ReveriePaint 客户端源码仓库里
+为了保证每一个第三方插件都拥有 **可自包含检出、版本锁定且完全统一的工程结构**，推荐在每个插件自己的独立 Git 仓库中把 ReveriePaint 官方仓库作为 **浅克隆 + 稀疏检出子模块 (`vendor/reverie-paint`)** 接入，插件代码统一置于 `plugin/` 目录并通过 `./pack.sh` 打包到 `dist/`，绝不污染或直接改动官方客户端源码目录
 
 ```text
-~/workspace/
-├─ ReveriePaint/           <- 官方源码仓库（仅只读参考 docs/plugin、plugin-samples 与 Skill）
-└─ my-reverie-plugin/      <- AI 为你创建的独立插件项目仓库（git init + manifest.json + dist/*.revplugin）
+my-reverie-plugin/                <- 独立的插件 Git 仓库
+├─ .gitmodules                    # 记录 vendor/reverie-paint 子模块
+├─ .gitignore                     # 忽略 dist/、*.revplugin、.DS_Store
+├─ README.md                      # 仓库说明（含子模块同步与打包命令）
+├─ pack.sh                        # 一键调用子模块内的 pack_plugin.py 打包 plugin/
+├─ vendor/reverie-paint/          # git submodule（--depth 1 + sparse-checkout，仅数 MB）
+│  ├─ .agents/skills/reverie-plugin-dev/
+│  ├─ docs/plugin/
+│  ├─ plugin-samples/
+│  └─ app/src/main/java/com/reverie/paint/model/plugin/
+├─ plugin/                        # 真正打入 .revplugin 根目录的源码
+│  ├─ manifest.json
+│  ├─ params.json
+│  ├─ i18n/zh-CN.json
+│  ├─ README.md
+│  └─ scripts/ | shaders/ | wasm/ | ui/ | palettes/
+└─ dist/                          # 打包输出的 .revplugin 产物（不入 git）
 ```
 
-## 方式一：AI 编程代理通用提示词（自动克隆参考仓库 + 创建独立插件仓库，推荐）
+::: tip 为什么推荐浅克隆 + 稀疏检出子模块？
+ReveriePaint 主仓库完整历史达 `1.6 GB`，且 `third_party` 含 `264 MB` Android 原生 `.so` 库；使用 `--depth 1` + `sparse-checkout` 仅检出 Skill、文档、样例与 `model/plugin` 接口源码，下载体积仅 **数 MB**，既能秒级克隆又让每个插件仓库随时自带官方校验器与权威规格
+:::
 
-适用于具备终端与文件能力的 AI 编程助手（Antigravity、Claude Code、Codex、Cursor 等），点击复制后直接发送即可让 AI 完成「克隆官方源码作参考 → 读取 Skill 与文档 → 在独立目录创建统一规范的插件项目 → 校验并打包 `.revplugin`」全流程:
+---
+
+## 方式一：AI 编程代理通用提示词（建独立仓库 + 挂官方子模块，推荐）
+
+适用于具备终端与文件能力的 AI 编程助手（Antigravity、Claude Code、Codex、Cursor 等），点击复制后直接发送，AI 会自动完成「新建独立插件仓库 → 挂载官方稀疏子模块 → 读取 Skill 与文档 → 用 `--init` 生成统一布局 → 编码并打包验证」全流程:
 
 ```markdown
-请为 Android 绘画应用 ReveriePaint 创建一个全新的独立 `.revplugin` 插件项目，严格按以下步骤执行:
+请为 Android 绘画应用 ReveriePaint 创建一个全新的独立 `.revplugin` 插件仓库，将 ReveriePaint 官方仓库作为浅克隆稀疏子模块接入，严禁向子模块内部写入任何插件文件
 
-### 第一步：拉取 ReveriePaint 官方仓库作为只读参考（勿修改其中任何文件）
-1. 检查当前工作区或父目录下是否已存在 ReveriePaint 源码仓库；如果不存在，请先执行:
-   `git clone --depth 1 https://github.com/LanRhyme/ReveriePaint.git ./_reverie_ref`
-   （若已有本地源码仓库可跳过克隆直接引用其路径；严禁向官方仓库内写入任何新插件代码或改动）
-2. 优先阅读官方仓库中的以下权威资料，确保 100% 遵循最新规范:
-   - Skill 规范: `.agents/skills/reverie-plugin-dev/SKILL.md`
-   - 插件文档目录: `docs/plugin/README.md` 及相关子文档
-   - 官方样例参考: `plugin-samples/`（特别是 `selftest`）
+### 第一步：初始化独立插件仓库并接入官方子模块
+1. 在当前工作区新建一个独立的插件项目目录（例如 `./my-reverie-plugin/`），进入后执行 `git init`
+2. 把 ReveriePaint 官方仓库作为浅克隆子模块挂到 `vendor/reverie-paint/`，并配置稀疏检出（只拉取插件 Skill、文档、样例与纯模型契约，跳过大体积原生二进制）：
+   ```bash
+   git submodule add --depth 1 https://github.com/LanRhyme/ReveriePaint.git vendor/reverie-paint
+   if [ ! -f vendor/reverie-paint/.agents/skills/reverie-plugin-dev/SKILL.md ]; then
+     git -C vendor/reverie-paint fetch --depth 1 origin feat/plugin-system
+     git -C vendor/reverie-paint checkout -B feat/plugin-system origin/feat/plugin-system
+   fi
+   git -C vendor/reverie-paint sparse-checkout set --no-cone \
+     .agents/skills docs/plugin plugin-samples app/src/main/java/com/reverie/paint/model/plugin
+   ```
+3. 先完整阅读子模块中的以下资料再动手写代码:
+   - `vendor/reverie-paint/.agents/skills/reverie-plugin-dev/SKILL.md`
+   - `vendor/reverie-paint/docs/plugin/README.md` 及对应子文档
+   - `vendor/reverie-paint/plugin-samples/` 相关样例与 `selftest`
 
-### 第二步：创建独立的统一标准插件项目仓库
-1. 在参考仓库之外新建一个独立的插件项目目录（例如 `./my-reverie-plugin/`），执行 `git init` 建立独立 Git 仓库，并添加 `.gitignore`（忽略 `dist/`、`.DS_Store` 等产物）
-2. 使用官方仓库的脚手架脚本初始化统一项目结构:
-   `python3 <reverie_ref>/.agents/skills/reverie-plugin-dev/scripts/pack_plugin.py --init . --type <script_js|filter_shader|pixel_wasm|resource_pack> --id <plugin_id> --name "<plugin_name>"`
-3. 在独立项目内提供 `README.md`、`i18n/zh-CN.json` 中文本地化，以及一个一键构建脚本（如 `pack.sh`）用于调用 `<reverie_ref>/.agents/skills/reverie-plugin-dev/scripts/pack_plugin.py --pack . --out ./dist/<plugin_id>.revplugin`
+### 第二步：用官方 Skill 脚本生成统一标准结构
+1. 在独立插件项目根目录运行脚手架命令，生成统一布局（`plugin/`、`pack.sh`、`.gitignore`、`README.md` 与 `plugin/i18n/zh-CN.json`）:
+   `python3 vendor/reverie-paint/.agents/skills/reverie-plugin-dev/scripts/pack_plugin.py --init . --type <script_js|filter_shader|pixel_wasm|resource_pack> --id <plugin_id> --name "<plugin_name>"`
+2. 所有插件包内文件（`manifest.json`、源码、资源、`params.json`、`i18n/`、`README.md`）都放在 `plugin/` 目录下
 
-### 第三步：按我的具体需求编码并完成校验打包
+### 第三步：按我的需求开发实现并打包验收
 - **插件 ID**: 【例如 org.example.myplugin】
 - **插件名称**: 【填写插件名称】
 - **插件类型**: 【让 AI 自动评估，或指定 script_js / filter_shader / pixel_wasm / resource_pack】
@@ -39,38 +66,42 @@
   2. 【功能点 2】
 - **UI 与交互需求**: 【params.json 参数面板 / 控件树面板 / WebView HTML 面板 / 独立工具与落笔调制 / 无】
 
-### 第四步：交付验收
-完成后在独立插件项目中运行 `pack_plugin.py --check .` 与 `--pack . --out ./dist/...revplugin` 确认零错误，输出项目目录树、所需权限清单与 `.revplugin` 产物路径
+### 第四步：校验并打包输出
+完成编码后运行 `./pack.sh`（即调用子模块里的 `pack_plugin.py --pack .`），确认 `plugin/` 通过校验并成功产出 `./dist/<plugin_id>.revplugin`
 ```
 
 ---
 
 ## 方式二：网页端对话 AI 系统提示词（无终端环境）
 
-如果你正在使用网页端 AI（ChatGPT、Claude、Gemini、DeepSeek 等）无法自动执行 `git clone`，可将下方提示词直接发给它；它会为你设计独立的插件项目结构与全部文件，并附带「克隆官方仓库校验脚本 + 本地一键打包」的命令:
+如果你使用的是网页端对话 AI（ChatGPT、Claude、Gemini、DeepSeek 等），可将下方提示词发给它；AI 会严格按相同的 `vendor/reverie-paint + plugin/ + pack.sh + dist/` 标准为你创建独立项目文件并给出初始化命令:
 
 ```markdown
-你是一位资深 ReveriePaint 插件开发工程师，请帮我设计并创建一个**独立的 `.revplugin` 插件项目**（不要假设我在修改 ReveriePaint 客户端源码仓库），输出完整的独立项目目录树、全部文件内容、Git 初始化与打包命令
+你是一位资深 ReveriePaint 插件开发工程师，请帮我设计并输出一个采用「官方源码作为 Git Submodule」架构的独立 `.revplugin` 插件项目，列出完整文件树、所有文件内容，以及创建仓库与挂载子模块的 Bash 命令
 
-### 一、独立项目结构与打包规范
-请按以下统一标准布局创建独立项目（`manifest.json` 放在项目根目录以便直接打入 ZIP 根层，不套外层同名文件夹）:
+### 一、统一项目仓库结构
 ```text
 my-reverie-plugin/
-├─ .gitignore          # 忽略 dist/、*.revplugin
-├─ README.md           # 中文使用说明（<= 128 KiB）
-├─ manifest.json       # 插件清单（<= 64 KiB）
-├─ params.json         # 可选声明式参数（<= 64 KiB）
-├─ i18n/zh-CN.json     # 中文本地化
-├─ scripts/ | shaders/ | wasm/ | ui/ | palettes/
-└─ pack.sh             # 一键校验并输出 dist/<id>.revplugin（可复用 ReveriePaint 官方仓库 pack_plugin.py）
+├─ .gitignore                     # dist/  *.revplugin  .DS_Store
+├─ README.md                      # 项目说明（含 submodule 拉取与 ./pack.sh 打包指南）
+├─ pack.sh                        # 调用 vendor/reverie-paint/.../pack_plugin.py --pack .
+├─ vendor/reverie-paint/          # git submodule（--depth 1 + sparse-checkout）
+├─ plugin/                        # 仅本目录打包进 .revplugin 根目录
+│  ├─ manifest.json               # <= 64 KiB
+│  ├─ params.json                 # 可选 <= 64 KiB
+│  ├─ i18n/zh-CN.json             # 中文本地化
+│  ├─ README.md                   # 插件详情页说明 <= 128 KiB
+│  └─ scripts/ | shaders/ | wasm/ | ui/ | palettes/
+└─ dist/                          # 输出 <id>.revplugin
 ```
-并在最终说明中给出以下命令供我在本地校验打包:
-1. `git clone --depth 1 https://github.com/LanRhyme/ReveriePaint.git ../ReveriePaint`（克隆官方参考仓库获取校验脚本）
-2. `python3 ../ReveriePaint/.agents/skills/reverie-plugin-dev/scripts/pack_plugin.py --pack . --out ./dist/<id>.revplugin`（无参考仓库时回退使用 `zip -r ./dist/<id>.revplugin . -x ".*" "dist/*" "pack.sh" "__MACOSX/*"`）
+并指导我在本地执行以下命令挂入子模块并打包:
+1. `git init && git submodule add --depth 1 https://github.com/LanRhyme/ReveriePaint.git vendor/reverie-paint`
+2. 若主分支尚未包含 `.agents/skills/reverie-plugin-dev`，切至 `feat/plugin-system`，再执行 `git -C vendor/reverie-paint sparse-checkout set --no-cone .agents/skills docs/plugin plugin-samples app/src/main/java/com/reverie/paint/model/plugin`
+3. 运行 `./pack.sh` 完成校验与打包（输出 `dist/<id>.revplugin`）
 
 ### 二、Manifest 与权限硬约束
-1. `manifest.json` 必填字段: `schemaVersion: 1`、`apiVersion: 1`、`id`（3..128 位小写字母数字点/横线/下划线）、`name`、`version` (Semver `"1.0.0"`)、`minAppVersion` (`"1.12.0"`)、`type`（`"script_js"` | `"filter_shader"` | `"pixel_wasm"` | `"resource_pack"`）
-2. 主入口字段必须真实存在: `script` / `shader` / `wasm` / (`palette`|`gradient`|`pattern`|`brushes`)；禁止路径出现 `..`、`.`、`/`、`\`、`~`
+1. `plugin/manifest.json` 必填字段: `schemaVersion: 1`、`apiVersion: 1`、`id`（3..128 位小写字母数字点/横线/下划线）、`name`、`version` (Semver `"1.0.0"`)、`minAppVersion` (`"1.12.0"`)、`type`（`"script_js"` | `"filter_shader"` | `"pixel_wasm"` | `"resource_pack"`）
+2. 入口路径字段按 `type` 必填: `script` / `shader` / `wasm` / (`palette`|`gradient`|`pattern`|`brushes`)；包内路径禁止 `..`、`.`、`/`、`\`、`~`
 3. 最小权限原则，仅从以下白名单声明:
    - 低危: `"document_meta"`, `"layer_read"`, `"selection_read"`, `"palette_read"`, `"collab_read"`, `"workspace"`
    - 高危: `"layer_write"`, `"selection_write"`, `"palette_write"`, `"canvas_write"`, `"export"`, `"network"`, `"brush_write"`, `"stylus_write"`, `"model_infer"`, `"file_io"`, `"plugin_bus"`
@@ -91,43 +122,43 @@ my-reverie-plugin/
 
 ## 方式三：按场景细分的专用提示词模板
 
-以下模板默认搭配 **方式一** 使用（要求 AI 先只读克隆 ReveriePaint 参考仓库，再在外部创建独立插件仓库并用 `pack_plugin.py` 打包）:
+以下模板均要求 AI 创建独立插件仓库并挂载 `vendor/reverie-paint` 稀疏子模块:
 
 ### 1. 脚本宏 / 自动化工作流 (`script_js` + `actions[]`)
 
 ```text
-请先克隆 https://github.com/LanRhyme/ReveriePaint.git 作为只读参考仓库（读取 .agents/skills/reverie-plugin-dev/SKILL.md 与 docs/plugin/），然后在仓库外新建独立的 Git 插件项目目录（不要在 ReveriePaint 源码内新建文件），用 pack_plugin.py --init 初始化后帮我实现一个 `script_js` 自动化插件:
+请创建一个独立的 ReveriePaint `script_js` 插件仓库，并将 https://github.com/LanRhyme/ReveriePaint.git 作为浅克隆稀疏子模块挂在 `vendor/reverie-paint/`（读其中的 SKILL.md 与 docs/plugin/），再用 `pack_plugin.py --init .` 生成 `plugin/` 与 `pack.sh` 后实现:
 - 需求: 【例如：一键为当前线稿图层下新建铺色组与阴影正片叠底剪切蒙版层】
 - 约束:
-  1. 使用最小权限集（仅读取用 layer_read + document_meta，建组建层与剪切蒙版加 layer_write）
-  2. 多动作通过 `manifest.actions[]` 暴露，使用 `JSON.parse(host.invoke(...))` 检查 `res.ok`
-  3. 完成后使用 `pack_plugin.py --check .` 与 `--pack . --out ./dist/...revplugin` 校验并打包
+  1. 最小权限集（读用 layer_read + document_meta，写组与剪切蒙版加 layer_write）
+  2. 多动作通过 `plugin/manifest.json` 的 `actions[]` 暴露，用 `JSON.parse(host.invoke(...))` 严格校验 `res.ok`
+  3. 完成后执行 `./pack.sh` 输出 `./dist/<id>.revplugin`
 ```
 
 ### 2. WebView HTML / 控件树悬浮面板 (`script_js` + `panels[]`)
 
 ```text
-请先克隆 https://github.com/LanRhyme/ReveriePaint.git 作为只读参考仓库（读取 .agents/skills/reverie-plugin-dev/SKILL.md 与 docs/plugin/SCRIPT-AND-UI-GUIDE.md），然后在仓库外新建独立的插件项目仓库，用 pack_plugin.py --init 初始化后帮我编写一个悬浮面板插件:
+请创建一个独立的 ReveriePaint 悬浮面板插件仓库，挂载 `vendor/reverie-paint/` 浅克隆稀疏子模块并阅读 `SKILL.md` 与 `docs/plugin/SCRIPT-AND-UI-GUIDE.md`，通过 `pack_plugin.py --init .` 生成 `plugin/` 结构后实现:
 - 需求: 【例如：配色参考与一键色卡提取悬浮窗 / 对称辅助线参数微调面板】
-- 界面选型: WebView HTML（声明 panels[].html），使用宿主注入的 `--rv-bg`、`--rv-panel`、`--rv-text`、`--rv-accent` 等莫兰迪主题 CSS 变量与 `await window.reverie.invokeAsync(method, args)`；若采用控件树 DSL 则确保节点 <= 64 且滑杆值严格处于 [min, max] 内
-- 约束: 禁止外网加载与 localStorage，最后用 `pack_plugin.py --pack . --out ./dist/...revplugin` 验证打包
+- 界面选型: WebView HTML（在 `plugin/ui/` 下编写并声明 `panels[].html`），使用 `--rv-bg`、`--rv-panel`、`--rv-text`、`--rv-accent` 莫兰迪 CSS 变量与 `await window.reverie.invokeAsync(method, args)`；若用控件树 DSL 则节点 <= 64 且滑杆值严格处于 [min, max] 内
+- 约束: 禁止外网加载与 localStorage，最后执行 `./pack.sh` 产出 `.revplugin`
 ```
 
 ### 3. 实时 GPU 滤镜 (`filter_shader`)
 
 ```text
-请先克隆 https://github.com/LanRhyme/ReveriePaint.git 作为只读参考仓库（读取 .agents/skills/reverie-plugin-dev/SKILL.md、docs/plugin/SHADER-WASM-AND-ASSETS.md 与 plugin-samples/sample-tint-filter/），然后在仓库外新建独立的插件项目仓库，用 pack_plugin.py --init --type filter_shader 初始化后实现以下实时滤镜:
+请创建一个独立的 ReveriePaint `filter_shader` 实时滤镜插件仓库，挂载 `vendor/reverie-paint/` 浅克隆稀疏子模块并阅读 `SKILL.md`、`docs/plugin/SHADER-WASM-AND-ASSETS.md` 与 `plugin-samples/sample-tint-filter/`，用 `pack_plugin.py --init . --type filter_shader` 初始化后在 `plugin/` 实现:
 - 视觉效果: 【例如：日式赛璐璐色差与柔光辉光滤镜 / 二值网点半调滤镜】
 - 要求:
-  1. 在 `params.json` 设计 2~4 个调节参数（float / toggle / color / select / point2d）
-  2. 严格遵循 GLES2 预乘 RGBA 约定（运算前先除以 `max(src.a, 1e-5)` 还原直通色，输出前乘回 `src.a`）
-  3. 仅申请 `["layer_read", "layer_write"]` 权限，提供 `i18n/zh-CN.json` 并通过 `pack_plugin.py --pack` 打包到 `./dist/`
+  1. 在 `plugin/params.json` 设计 2~4 个参数（float / toggle / color / select / point2d）
+  2. 遵循 GLES2 预乘 RGBA 约定（运算前先除以 `max(src.a, 1e-5)` 还原直通色，输出前乘回 `src.a`）
+  3. 仅申请 `["layer_read", "layer_write"]` 权限，补全 `plugin/i18n/zh-CN.json` 后运行 `./pack.sh` 打包至 `dist/`
 ```
 
 ### 4. 色板 / 渐变 / 图案 / 笔刷资源包 (`resource_pack`)
 
 ```text
-请先克隆 https://github.com/LanRhyme/ReveriePaint.git 作为只读参考仓库（读取 .agents/skills/reverie-plugin-dev/SKILL.md 与 docs/plugin/SHADER-WASM-AND-ASSETS.md），然后在仓库外新建独立的插件项目仓库，用 pack_plugin.py --init --type resource_pack 初始化后整理生成以下资源包插件:
-- 内容: 【例如：莫兰迪秋日配色板（12 色）+ 纸纹叠加渐变presets】
-- 要求: `permissions` 仅申请 `["palette_write"]`，遵循 reverie-palette / reverie-gradients / reverie-patterns 格式规范，最后通过 `pack_plugin.py --pack` 打包至 `./dist/`
+请创建一个独立的 ReveriePaint `resource_pack` 资源包插件仓库，挂载 `vendor/reverie-paint/` 浅克隆稀疏子模块并参考 `docs/plugin/SHADER-WASM-AND-ASSETS.md`，用 `pack_plugin.py --init . --type resource_pack` 初始化后在 `plugin/` 下整理:
+- 内容: 【例如：莫兰迪秋日配色板（12 色）+ 纸纹叠加渐变预设】
+- 要求: `permissions` 仅申请 `["palette_write"]`，遵循 reverie-palette / reverie-gradients / reverie-patterns 格式规范，最后运行 `./pack.sh` 生成 `dist/<id>.revplugin`
 ```
