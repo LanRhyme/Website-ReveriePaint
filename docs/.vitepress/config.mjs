@@ -60,7 +60,8 @@ const zhSidebar = [
       { text: '包规范与 Manifest', link: '/guide/plugin-manifest' },
       { text: 'Host API 与权限手册', link: '/guide/plugin-api' },
       { text: 'QuickJS 脚本与交互 UI', link: '/guide/plugin-script-ui' },
-      { text: 'Shader、WASM 与资源包', link: '/guide/plugin-shader-wasm' }
+      { text: 'Shader、WASM 与资源包', link: '/guide/plugin-shader-wasm' },
+      { text: '许可例外与合规政策', link: '/guide/plugin-policy' }
     ]
   },
   {
@@ -134,7 +135,8 @@ const enSidebar = [
       { text: 'Package Spec & Manifest', link: '/en/guide/plugin-manifest' },
       { text: 'Host API & Permissions', link: '/en/guide/plugin-api' },
       { text: 'QuickJS Scripts & Interactive UI', link: '/en/guide/plugin-script-ui' },
-      { text: 'Shaders, WASM & Resource Packs', link: '/en/guide/plugin-shader-wasm' }
+      { text: 'Shaders, WASM & Resource Packs', link: '/en/guide/plugin-shader-wasm' },
+      { text: 'License Exception & Policy', link: '/en/guide/plugin-policy' }
     ]
   },
   {

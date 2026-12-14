@@ -82,7 +82,7 @@
 | `type` | 是 | `filter_shader` / `script_js` / `pixel_wasm` / `resource_pack` |
 | `permissions` | 否 | 权限数组，详见 [Host API 手册](/guide/plugin-api)，未知权限直接拒绝 |
 | `author` / `description` | 否 | `<= 100` / `<= 2000` 字符 |
-| `license` / `homepage` / `category` / `tags` | 否 | `homepage` 须为 `http://` 或 `https://`，`tags` 去重后 `<= 8` 条 |
+| `license` / `homepage` / `category` / `tags` | 否 | `license` 建议填 SPDX 标识（许可边界见 [许可例外与合规政策](/guide/plugin-policy)），`homepage` 须为 `http://` 或 `https://`，`tags` 去重后 `<= 8` 条 |
 | `i18n` | 否 | 最多 `16` 个 locale 键，匹配 `^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$` |
 
 按类型对应的主入口:

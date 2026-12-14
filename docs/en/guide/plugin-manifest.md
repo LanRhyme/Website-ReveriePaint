@@ -82,7 +82,7 @@ A `.revplugin` is a standard ZIP archive with `manifest.json` placed directly at
 | `type` | Yes | `filter_shader` / `script_js` / `pixel_wasm` / `resource_pack` |
 | `permissions` | No | Permission array, see the [Host API manual](/en/guide/plugin-api); unknown permissions are rejected outright |
 | `author` / `description` | No | `<= 100` / `<= 2000` characters |
-| `license` / `homepage` / `category` / `tags` | No | `homepage` must be `http://` or `https://`; `tags` holds `<= 8` entries after de-duplication |
+| `license` / `homepage` / `category` / `tags` | No | `license` should use an SPDX identifier (see [License Exception & Policy](/en/guide/plugin-policy)); `homepage` must be `http://` or `https://`; `tags` holds `<= 8` entries after de-duplication |
 | `i18n` | No | At most `16` locale keys, each matching `^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$` |
 
 Main entry point by type:

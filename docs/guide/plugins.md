@@ -17,6 +17,7 @@ ReveriePaint 提供原生沙盒插件体系（`.revplugin` 扩展包），支持
 | [Host API 与权限手册](/guide/plugin-api) | 17 项权限分级及全部 `host.invoke` 白名单方法签名与协同门控 |
 | [QuickJS 脚本与交互 UI](/guide/plugin-script-ui) | QuickJS 沙盒、21 种控件树 DSL、WebView HTML 宿主、落笔回调、总线与定时任务 |
 | [Shader、WASM 与资源包](/guide/plugin-shader-wasm) | GLES 着色器契约、wasm3 内存布局、资源包导入以及本地自测打包工具 |
+| [许可例外与合规政策](/guide/plugin-policy) | 插件开源许可例外、商业与纯创意资源包边界、安全红线及未来官方分发准入要求 |
 
 ## 四大插件形态
 

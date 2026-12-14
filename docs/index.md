@@ -28,7 +28,7 @@ ReveriePaint 是基于 **Krita 渲染内核** 的 Android 原生绘画应用：�
 | CPU 架构 | 推荐 `arm64-v8a`；老的 32 位设备可用 `armeabi-v7a` 包 |
 | 手写笔 | 支持 Wacom EMR 无源笔（三星 S Pen 等）、主流主动式电容笔、外接数位板 |
 | 图层上限 | 不写死，按设备可用内存与画布尺寸动态评估 |
-| 授权 | GPL-3.0 开源，无账号、无联网强制 |
+| 授权 | GPL-3.0-or-later 开源（附带 [插件许可例外](/guide/plugin-policy)），无账号、无联网强制 |
 
 ## 能力一览
 

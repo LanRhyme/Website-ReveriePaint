@@ -28,7 +28,7 @@ ReveriePaint is a native Android painting app built on the **Krita rendering cor
 | CPU architecture | `arm64-v8a` recommended; older 32-bit devices can use the `armeabi-v7a` package |
 | Stylus | Supports Wacom EMR passive pens (Samsung S Pen and similar), mainstream active capacitive styluses, and external drawing tablets |
 | Layer limit | Not hard-coded; estimated dynamically from available memory and canvas size |
-| License | GPL-3.0 open source, no account required, no mandatory network access |
+| License | GPL-3.0-or-later open source (with [Plugin License Exception](/en/guide/plugin-policy)), no account required, no mandatory network access |
 
 ## Capabilities
 

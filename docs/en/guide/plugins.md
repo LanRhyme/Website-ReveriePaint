@@ -17,6 +17,7 @@ The repo ships a companion Skill at `.agents/skills/reverie-plugin-dev/`, plus a
 | [Host API & Permissions](/en/guide/plugin-api) | The 17 permission tiers, every `host.invoke` whitelist method signature and their combined gating |
 | [QuickJS Scripts & Interactive UI](/en/guide/plugin-script-ui) | QuickJS sandbox, the 21-widget tree DSL, the WebView HTML host, stroke callbacks, the bus and scheduled jobs |
 | [Shaders, WASM & Resource Packs](/en/guide/plugin-shader-wasm) | GLES shader contract, wasm3 memory layout, resource-pack import and the local self-test / packaging tooling |
+| [License Exception & Policy](/en/guide/plugin-policy) | Plugin license exception, commercial and asset-pack boundaries, security redlines and future official distribution rules |
 
 ## The four plugin forms
 
