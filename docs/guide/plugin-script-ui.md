@@ -29,7 +29,7 @@ function main(params) {
 
 ## 2. 受限控件树 DSL (`PluginWidgetTree`)
 
-当 `panels[]` 或 `dialogs[]` 不含 `html` 与 `params` 字段时，宿主通过 `ctx = { surface, id, action, value, state }` 调用声明入口，脚本返回 `{ tree: { title?, width?, items }, state? }`
+当 `panels[]`、`dialogs[]` 或 `settings` 不含 `html` 与 `params` 字段时，宿主通过 `ctx = { surface, id, action, value, state }` 调用声明入口，脚本返回 `{ tree: { title?, width?, collapsedStatus?, items }, state? }`
 
 ::: tip 严格校验约定
 控件树校验遵循 fail-closed 策略: `slider` 数值超限不自动钳制，缺失 `label` 不回落，任何超限将报错阻断整棵树
@@ -42,22 +42,23 @@ function main(params) {
 - **嵌套深度**: `<= 4`（顶层 `items` 为第 `1` 层）
 - **文本长度上限**: `title <= 60`、`label <= 100`、`text <= 500`、`input <= 200`、`badge <= 100`、`valueText <= 40`
 
-### 支持的 21 种节点类型
+### 支持的 33 种节点类型与收起态状态
 
-- **布局容器 (5 种)**:
-  `section`（`{label, items}`，非空）、`row`（`{gap?, equal?, items}`）、`column`（`{gap?, items}`）、`grid`（`{columns, gap?, items}`）、`card`（`{title?, items}`）
-- **基础与扩展组件 (13 种)**:
-  `text`、`button`（`style`: `default` / `primary` / `danger`）、`slider`、`toggle`、`select`（选项为纯字符串数组，数量 `1..16`，`value` 为下标）、`color`（`#RRGGBB`）、`spacer`、`divider`、`input`（聚焦自动屏蔽画布快捷键防误删图层）、`progress`、`badge`（`tone`: `neutral` / `accent` / `warning` / `error`）、`tabs`（`2..6` 项）、`swatches`（`1..24` 色块）
+- **布局容器 (6 种)**:
+  `section`（`{label, items}`，非空）、`row`（`{gap?, equal?, items}`）、`column`（`{gap?, items}`）、`grid`（`{columns, gap?, items}`）、`card`（`{title?, items}`）、`collapsible`（可折叠组，`{title, expanded?, items}`）
+- **基础与扩展交互组件 (24 种)**:
+  - `text`、`button`（`style`: `default` / `primary` / `danger`）、`slider`、`toggle`、`select`（选项 `1..16`）、`color`（`#RRGGBB`）、`spacer`、`divider`、`input`（聚焦自动屏蔽画布快捷键）、`progress`、`badge`（`tone`: `neutral` / `accent` / `warning` / `error`）、`tabs`（`2..6` 项）、`swatches`（`1..24` 色块）
+  - `stepper`（步进计数器）、`range_slider`（双滑块范围选择）、`chips`（单/多选标签片）、`dropdown`（紧凑下拉选择器）、`callout`（语义提示块）、`stat`（大字号数值指标卡）、`kv`（键值行）、`textarea`（多行输入，聚焦屏蔽快捷键）、`icon_button`（内置或 `pkg:` 图标按钮）、`curve`（交互样条曲线编辑器，点空处加点、双击删中间点）、`angle`（`0..360°` 圆形角度旋钮）
 - **自绘交互画布 `canvas`**:
   支持 `rect`、`circle`、`line`、`path`（`<= 64` 点）、`arc`、`gradientRect`、`text` 等最多 `128` 条矢量指令与最大 `256x256` RGBA8888 像素缓冲；指定 `id` 时响应点击/拖拽事件 `{ phase: "tap" | "move" | "end", x, y }`
 - **位图显示 `image`**:
   仅接受 `{type:"workspace", key, rev?}`（推荐大图，更新同 key 时须换 `rev`）、`{type:"package", path, rev?}` 或 `{type:"inline", dataBase64}`（`<= 64 KiB`），`fit` 支持 `contain` / `cover` / `fill`
-- **虚拟化列表 `list`**:
-  `{ height (60..480), gap, items: [{ key?, nodes }] }`，列表项内禁止继续嵌套 `list`
+- **虚拟化列表 `list` 与收起态 `collapsedStatus`**:
+  `{ height (60..480), gap, items: [{ key?, nodes }] }`，列表项内禁止继续嵌套 `list`；顶层可选 `collapsedStatus: { text?, subText?, badge?, color?, progress?, progressColor? }`（或在任意面板调用 `panel.setStatus`）控制收起态圆球/自适应状态胶囊
 
 ## 3. 沙盒 WebView HTML UI (`PluginWebViewHost`)
 
-当 `panels[]` 或 `dialogs[]` 声明 `"html": "ui/index.html"` 时，宿主在隔离虚拟源（`https://<sanitized>-<hash16>.plugin.reverie.local/`）内加载本地 HTML:
+当 `panels[]`、`dialogs[]` 或 `settings` 声明 `"html": "ui/index.html"` 时，宿主在隔离虚拟源（`https://<sanitized>-<hash16>.plugin.reverie.local/`）内加载本地 HTML:
 
 - **隔离策略**: 禁用 `domStorage`，严格拦截一切外网请求与跨插件跳转，强制注入 `CSP` 与 `nosniff` 响应头，并在聚焦时自动屏蔽画布快捷键
 - **莫兰迪主题 CSS 变量**:
@@ -65,6 +66,8 @@ function main(params) {
 - **宿主桥 `window.reverie`**:
   - `window.reverie.invoke(method, argsObject)` — 同步返回已解析对象 `{ok, value|error}`
   - `await window.reverie.invokeAsync(method, argsObject)` — 在后台 IO 协程执行并返回 `Promise`
+  - `window.reverie.on(type, handler)` / `off(type, handler)` — 订阅宿主推送事件与 `"pointer"` 实时笔尖追踪（需 `document_meta` 权限），`on()` 返回取消订阅函数
+  - `window.reverie.closePanel()` — 从 WebView 内主动关闭宿主浮动面板
   - `window.reverie.log(...args)` — 输出诊断日志
 
 ## 4. 工具落笔回调 (`tools[].stroke`)

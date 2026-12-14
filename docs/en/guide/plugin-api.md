@@ -40,7 +40,8 @@ The ReveriePaint sandbox is fail-closed by default: a script can only call white
 | `document.info` / `document.list` | `document_meta` | Read width, height, name, layer count, selection flag and the privacy-safe project count (no disk paths) |
 | `document.save` | `export` | Reuse manual save to write a `.revp` to disk; intercepted by the Collab save restriction |
 | `export.request` / `export.encode` | `export` | `{format}` (`png/jpg/jpeg/webp/kra/psd`) opens the painting screen's SAF export confirmation host |
-| `events.poll` / `events.latest` | `document_meta` | Subscribe to `document.*`, `layers.changed`, `filter.committed`, `selection.changed`, `brush.changed`, `color.changed` |
+| `events.poll` / `events.latest` | `document_meta` | Subscribe to `document.*`, `layers.*`, `brush.*`, `color.changed`, `tool.changed`, `viewport.changed`, `history.changed`, `filter.committed`, `stylus.*`, `animation.frameChanged`, `canvas.resized`, `panel.*` and `shortcut.*` |
+| `pointer.current` / `pointer.poll` | `document_meta` | Zero-alloc tracking for live stylus / pointer position, hover state, pressure, tilt and barrel buttons |
 | `canvas.resize` / `crop` / `flip` | `canvas_write` | Size limit `16384`; forbidden in Collab mode |
 | `canvas.zoomTo` / `setRotation` / `setMirror` / `setPan` | `document_meta` | Control the display viewport; `zoom` ranges `0.05..64`, `deg` ranges `-360..360`; rejected while gestures are locked |
 | `view.holdRotate` / `holdPan` / `view.get` | `document_meta` | Set or release the rotation and pan hold states, or read a viewport snapshot |
@@ -101,8 +102,11 @@ The ReveriePaint sandbox is fail-closed by default: a script can only call white
 | `animation.setFps` / `setCurrentTime` / `setPlaybackRange` / `setLength` / `keyframe.*` / `onionSkin.set` | `layer_write` | Modify animation parameters and keyframes (rejected during playback, mid-stroke or in the storyboard guard window) |
 | `collab.state` / `layers` / `cursors` / `events` | `collab_read` | Query the online state and layer ownership of a multiplayer Collab room |
 | `overlay.set` / `clear` / `get` | `layer_read` | Render canvas vector / pixel overlays in document coordinates (capped at 128 commands, throttled to 33ms) |
-| `panel.open` / `dialog.open` | None | Proactively open a panel or dialog this plugin declared in its manifest |
+| `panel.open` / `panel.close` / `dialog.open` | None | Proactively open, close or position a declared panel or dialog at `cursor`, `center`, corners or explicit size / coordinates |
+| `panel.setBounds` / `panel.getBounds` | None | Resize or move a floating panel at runtime (`120..560` x `96..640 dp`), toggle collapse state with optional `persist`, or query bounds |
+| `panel.setIcon` / `panel.setStatus` | None (`workspace` source requires `workspace`) | Dynamically update a floating panel's toolbar / pill icon (including vector draw commands and `persist` / `reset`), or display text, badge and circular progress in the collapsed capsule |
 | `store.get` / `set` / `delete` / `keys` / `clear` | None | Plugin-private string KV store (`key <= 64B`, `value <= 8KB`, `<= 64KB` in total); `delete` returns `{deleted}`, `keys` returns `{keys}` and `clear` returns `{cleared}` |
+| `settings.get` / `set` / `getAll` / `reset` | None | Persistent per-plugin typed JSON settings (`plugin_settings_<pluginId>`), merged with `settings.params` defaults and synced to the detail Settings tab |
 | `workspace.put` / `get` / `list` / `delete` | `workspace` | App-level private workspace for large byte blocks, directly referenceable by the `image` widget |
 | `file.pick` / `read` / `save` / `cancel` | `file_io` | Read and write bytes with the user choosing the source / destination through the SAF picker |
 | `net.fetch` / `request` / `stream` / `result` / `cancel` | `network` | Synchronous `<= 4 MiB` (`<= 5s`) or asynchronous `<= 32 MiB` (`<= 30s`) HTTP / HTTPS (no cookies, 3 redirect hops max) |

@@ -48,7 +48,8 @@
     "subscribe": ["org.other.signal"]
   },
   "actions": [
-    { "id": "runStep", "name": "Run Step", "entry": "runStep", "description": "Execute step", "shortcut": "Ctrl+Shift+P" }
+    { "id": "runStep", "name": "Run Step", "entry": "runStep", "description": "Execute step", "shortcut": "Ctrl+Shift+P", "mode": "tap", "stylus": true },
+    { "id": "holdTool", "name": "Hold Action", "entry": "onHoldStart", "mode": "hold", "onRelease": "onHoldEnd", "shortcut": "H" }
   ],
   "tools": [
     {
@@ -58,14 +59,23 @@
       "entry": "onToolRun",
       "params": "tool_params.json",
       "shortcut": "Alt+I",
+      "holdTemporary": true,
+      "stylus": true,
       "stroke": { "onStart": "onStrokeStart", "onMove": "onStrokeMove", "onEnd": "onStrokeEnd", "intervalMs": 16 }
     }
   ],
   "panels": [
-    { "id": "mainPanel", "name": "Studio Panel", "html": "ui/panel.html", "width": 260, "height": 320 }
+    { "id": "mainPanel", "name": "Studio Panel", "html": "ui/panel.html", "width": 260, "height": 320, "holdMode": false, "stylus": true }
   ],
   "dialogs": [
-    { "id": "exportDlg", "name": "Settings", "entry": "renderDialog", "width": 320, "height": 280 }
+    { "id": "exportDlg", "name": "Settings", "entry": "renderDialog", "width": 320, "height": 280, "stylus": false }
+  ],
+  "settings": {
+    "params": "settings.json",
+    "height": 320
+  },
+  "listeners": [
+    { "event": "tool.changed", "entry": "onToolChanged", "throttleMs": 120 }
   ]
 }
 ```
@@ -96,12 +106,16 @@
 `tools`、`panels`、`dialogs` 仅允许 `script_js` 类型声明，其余类型声明它们会直接导致安装解析失败
 :::
 
-## 子条目 (`actions` / `tools` / `panels` / `dialogs`) 与 `bus`
+## 子条目 (`actions` / `tools` / `panels` / `dialogs`)、`settings`、`listeners` 与 `bus`
 
 - 四类列表均最多声明 `8` 条，要求每条 `id` 在数组内唯一且为 ASCII 标识符（`^[A-Za-z_][A-Za-z0-9_]{0,63}$`）
-- 均支持可选 `description`（`<= 200` 字符）与推荐 `shortcut`（`<= 64` 可打印 ASCII，不覆盖内置及用户自定义绑定）
+- 均支持可选 `description`（`<= 200` 字符）、推荐 `shortcut`（`<= 64` 可打印 ASCII，不覆盖内置及用户自定义绑定）以及 `stylus` 布尔值（缺省 `true`，设为 `false` 时隐藏不进笔身按键绑定器）
+- `actions[].mode` / `onRelease`: `mode` 可选 `"tap"`（默认）或 `"hold"`（按住触发），仅 `mode == "hold"` 允许指定 `onRelease` 松开回调
+- `tools[].holdTemporary`: 布尔值（缺省 `false`），开启后支持按住快捷键临时切换并在松开后恢复原工具
 - `tools[].stroke`: `{ onStart, onMove, onEnd, intervalMs? }`，`intervalMs` 范围 `1..32 ms`（缺省 `32`）
-- `panels[]` 允许 `width` `160..420`、`height` `120..480`；`dialogs[]` 允许 `width` `220..460`、`height` `140..480`，二者均可附加 `html` 或 `params`
+- `panels[]` 初始声明 `width` `160..420`、`height` `120..480`（运行期可用 `panel.setBounds` 实时扩调至 `120..560` x `96..640`），支持 `holdMode: true` 与 `holdAnchor` (`"cursor" | "center" | "last"`)；`dialogs[]` 允许 `width` `220..460`、`height` `140..480`，二者均可附加 `html` 或 `params`
+- `settings`: 可选顶层对象 `{ params?, entry?, html?, height? }`（至少给出前三种形态之一，`entry` 与 `html` 限 `script_js`，`height` 限 `140..480`），自动挂载为插件详情对话框内的独立持久化「设置」标签页
+- `listeners`: 可选数组（最多 `16` 条，限 `script_js` 且须申请 `document_meta` 权限），每条 `{ event, entry, throttleMs? }` 按 `50..5000 ms`（缺省 `120`）节流并在宿主空闲时异步回调粗粒度画布/应用事件
 - `bus`: 仅允许 `publish` 与 `subscribe` 两个字符串数组（各 `<= 32` 条），须同时申请 `plugin_bus` 权限，主题命名必须为 `^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$`（禁 `*` 与空白）
 
 ## `params.json` 声明式参数表单

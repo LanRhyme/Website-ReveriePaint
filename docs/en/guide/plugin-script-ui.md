@@ -29,7 +29,7 @@ function main(params) {
 
 ## 2. Restricted widget-tree DSL (`PluginWidgetTree`)
 
-When `panels[]` or `dialogs[]` has neither the `html` nor the `params` field, the host calls the declared entry point with `ctx = { surface, id, action, value, state }`, and the script returns `{ tree: { title?, width?, items }, state? }`
+When `panels[]`, `dialogs[]` or `settings` has neither the `html` nor the `params` field, the host calls the declared entry point with `ctx = { surface, id, action, value, state }`, and the script returns `{ tree: { title?, width?, collapsedStatus?, items }, state? }`
 
 ::: tip Strict validation contract
 Widget-tree validation follows a fail-closed policy: an out-of-range `slider` value is not clamped automatically, a missing `label` gets no fallback, and any over-limit value raises an error that blocks the whole tree
@@ -42,22 +42,23 @@ Widget-tree validation follows a fail-closed policy: an out-of-range `slider` va
 - **Nesting depth**: `<= 4` (top-level `items` is layer `1`)
 - **Text length caps**: `title <= 60`, `label <= 100`, `text <= 500`, `input <= 200`, `badge <= 100`, `valueText <= 40`
 
-### The 21 supported node types
+### The 33 supported node types & collapsed status
 
-- **Layout containers (5)**:
-  `section` (`{label, items}`, non-empty), `row` (`{gap?, equal?, items}`), `column` (`{gap?, items}`), `grid` (`{columns, gap?, items}`), `card` (`{title?, items}`)
-- **Basic and extended widgets (13)**:
-  `text`, `button` (`style`: `default` / `primary` / `danger`), `slider`, `toggle`, `select` (options are a plain string array of `1..16` entries; `value` is the index), `color` (`#RRGGBB`), `spacer`, `divider`, `input` (focusing it masks canvas shortcuts automatically so a layer is not deleted by accident), `progress`, `badge` (`tone`: `neutral` / `accent` / `warning` / `error`), `tabs` (`2..6` items), `swatches` (`1..24` color chips)
+- **Layout containers (6)**:
+  `section` (`{label, items}`, non-empty), `row` (`{gap?, equal?, items}`), `column` (`{gap?, items}`), `grid` (`{columns, gap?, items}`), `card` (`{title?, items}`), `collapsible` (expandable section `{title, expanded?, items}`)
+- **Basic & extended interactive widgets (24)**:
+  - `text`, `button` (`style`: `default` / `primary` / `danger`), `slider`, `toggle`, `select` (options are a plain string array of `1..16` entries; `value` is the index), `color` (`#RRGGBB`), `spacer`, `divider`, `input` (focusing masks canvas shortcuts automatically so a layer is not deleted by accident), `progress`, `badge` (`tone`: `neutral` / `accent` / `warning` / `error`), `tabs` (`2..6` items), `swatches` (`1..24` color chips)
+  - `stepper` (stepped counter), `range_slider` (dual-thumb range), `chips` (single / multi-select chips), `dropdown` (compact menu selector), `callout` (semantic banner), `stat` (large metric card), `kv` (key-value row), `textarea` (multi-line input with shortcut guard), `icon_button` (built-in or `pkg:` icon button), `curve` (interactive spline curve editor, tap blank to add and double-tap middle point to remove), `angle` (`0..360°` circular dial)
 - **Self-drawn interactive canvas `canvas`**:
   supports up to `128` vector commands such as `rect`, `circle`, `line`, `path` (`<= 64` points), `arc`, `gradientRect` and `text`, plus an RGBA8888 pixel buffer of up to `256x256`; when an `id` is given it responds to tap / drag events `{ phase: "tap" | "move" | "end", x, y }`
 - **Bitmap display `image`**:
   accepts only `{type:"workspace", key, rev?}` (recommended for large images; bump `rev` when updating the same key), `{type:"package", path, rev?}` or `{type:"inline", dataBase64}` (`<= 64 KiB`); `fit` supports `contain` / `cover` / `fill`
-- **Virtualized list `list`**:
-  `{ height (60..480), gap, items: [{ key?, nodes }] }`; an item may not nest another `list`
+- **Virtualized list `list` & `collapsedStatus`**:
+  `{ height (60..480), gap, items: [{ key?, nodes }] }` (nested `list` inside an item is forbidden); optional top-level `collapsedStatus: { text?, subText?, badge?, color?, progress?, progressColor? }` (or `panel.setStatus`) renders a progress ring, badge, and adaptive status capsule when collapsed
 
 ## 3. Sandboxed WebView HTML UI (`PluginWebViewHost`)
 
-When `panels[]` or `dialogs[]` declares `"html": "ui/index.html"`, the host loads the local HTML inside an isolated virtual origin (`https://<sanitized>-<hash16>.plugin.reverie.local/`):
+When `panels[]`, `dialogs[]` or `settings` declares `"html": "ui/index.html"`, the host loads the local HTML inside an isolated virtual origin (`https://<sanitized>-<hash16>.plugin.reverie.local/`):
 
 - **Isolation policy**: `domStorage` is disabled, all external requests and cross-plugin navigation are strictly blocked, `CSP` and `nosniff` response headers are force-injected, and canvas shortcuts are masked automatically while the view has focus
 - **Morandi theme CSS variables**:
@@ -65,6 +66,8 @@ When `panels[]` or `dialogs[]` declares `"html": "ui/index.html"`, the host load
 - **Host bridge `window.reverie`**:
   - `window.reverie.invoke(method, argsObject)` — synchronously returns the already-parsed object `{ok, value|error}`
   - `await window.reverie.invokeAsync(method, argsObject)` — runs on a background IO coroutine and returns a `Promise`
+  - `window.reverie.on(type, handler)` / `off(type, handler)` — subscribe to host events and `"pointer"` live stylus tracking (`document_meta` required); `on()` returns an unsubscribe callback
+  - `window.reverie.closePanel()` — close the host floating panel directly from HTML
   - `window.reverie.log(...args)` — writes diagnostic logs
 
 ## 4. Tool stroke callbacks (`tools[].stroke`)

@@ -48,7 +48,8 @@ A `.revplugin` is a standard ZIP archive with `manifest.json` placed directly at
     "subscribe": ["org.other.signal"]
   },
   "actions": [
-    { "id": "runStep", "name": "Run Step", "entry": "runStep", "description": "Execute step", "shortcut": "Ctrl+Shift+P" }
+    { "id": "runStep", "name": "Run Step", "entry": "runStep", "description": "Execute step", "shortcut": "Ctrl+Shift+P", "mode": "tap", "stylus": true },
+    { "id": "holdTool", "name": "Hold Action", "entry": "onHoldStart", "mode": "hold", "onRelease": "onHoldEnd", "shortcut": "H" }
   ],
   "tools": [
     {
@@ -58,14 +59,23 @@ A `.revplugin` is a standard ZIP archive with `manifest.json` placed directly at
       "entry": "onToolRun",
       "params": "tool_params.json",
       "shortcut": "Alt+I",
+      "holdTemporary": true,
+      "stylus": true,
       "stroke": { "onStart": "onStrokeStart", "onMove": "onStrokeMove", "onEnd": "onStrokeEnd", "intervalMs": 16 }
     }
   ],
   "panels": [
-    { "id": "mainPanel", "name": "Studio Panel", "html": "ui/panel.html", "width": 260, "height": 320 }
+    { "id": "mainPanel", "name": "Studio Panel", "html": "ui/panel.html", "width": 260, "height": 320, "holdMode": false, "stylus": true }
   ],
   "dialogs": [
-    { "id": "exportDlg", "name": "Settings", "entry": "renderDialog", "width": 320, "height": 280 }
+    { "id": "exportDlg", "name": "Settings", "entry": "renderDialog", "width": 320, "height": 280, "stylus": false }
+  ],
+  "settings": {
+    "params": "settings.json",
+    "height": 320
+  },
+  "listeners": [
+    { "event": "tool.changed", "entry": "onToolChanged", "throttleMs": 120 }
   ]
 }
 ```
@@ -96,12 +106,16 @@ Main entry point by type:
 `tools`, `panels` and `dialogs` may only be declared by the `script_js` type; declaring them on any other type makes install parsing fail outright
 :::
 
-## Sub-entries (`actions` / `tools` / `panels` / `dialogs`) and `bus`
+## Sub-entries (`actions` / `tools` / `panels` / `dialogs`), `settings`, `listeners` and `bus`
 
 - Each of the four lists declares at most `8` entries, and every `id` must be unique within its array and be an ASCII identifier (`^[A-Za-z_][A-Za-z0-9_]{0,63}$`)
-- All of them accept an optional `description` (`<= 200` characters) and a recommended `shortcut` (`<= 64` printable ASCII characters; built-in and user-defined bindings are not overridden)
+- All of them accept an optional `description` (`<= 200` characters), a recommended `shortcut` (`<= 64` printable ASCII characters; built-in and user-defined bindings are not overridden) and `stylus` boolean (default `true`; set to `false` to omit the entry from stylus button mappers)
+- `actions[].mode` / `onRelease`: `mode` accepts `"tap"` (default) or `"hold"` (press-and-hold); `onRelease` is only allowed when `mode == "hold"`
+- `tools[].holdTemporary`: boolean (default `false`); holding the shortcut switches to the tool temporarily and reverts on release
 - `tools[].stroke`: `{ onStart, onMove, onEnd, intervalMs? }`, where `intervalMs` ranges `1..32 ms` (default `32`)
-- `panels[]` allows `width` `160..420` and `height` `120..480`; `dialogs[]` allows `width` `220..460` and `height` `140..480`; both may add `html` or `params`
+- `panels[]` declares initial `width` `160..420` and `height` `120..480` (dynamically resizable at runtime to `120..560` x `96..640` via `panel.setBounds`), plus `holdMode: true` and `holdAnchor` (`"cursor" | "center" | "last"`); `dialogs[]` allows `width` `220..460` and `height` `140..480`; both may add `html` or `params`
+- `settings`: optional top-level `{ params?, entry?, html?, height? }` (at least one UI source required; `entry` and `html` require `script_js`; `height` in `140..480`), mounted inside the plugin details dialog as a persistent **Settings** tab
+- `listeners`: optional array (up to `16` items, `script_js` with `document_meta` permission); each `{ event, entry, throttleMs? }` throttles within `50..5000 ms` (default `120`) and triggers asynchronously while idle
 - `bus`: only the two string arrays `publish` and `subscribe` are allowed (`<= 32` entries each), the `plugin_bus` permission must be requested as well, and topics must match `^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$` (no `*` and no whitespace)
 
 ## The `params.json` declarative parameter form

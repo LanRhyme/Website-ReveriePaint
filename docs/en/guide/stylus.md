@@ -11,7 +11,7 @@ ReveriePaint ships a low-level, hardware-grade stylus protocol adaptation layer 
 ## Barrel rotation & tilt sensors
 
 - **Generic barrel rotation (Axis RZ)**: hooks the standard `AXIS_RZ` rotation axis and aligns with the Krita and Qt angle conventions, letting styluses with rotation hardware turn a flat tip and the hatching direction in real time
-- **Stylus side buttons and double-tap**: map barrel buttons or a double-tap to common actions such as switching to the eraser, summoning the quick menu, picking color or panning with the hand tool
+- **Stylus side buttons and double-tap**: map barrel buttons or a double-tap to common actions such as switching to the eraser, summoning the quick menu, picking color or panning with the hand tool, and directly bind actions, tools, panels and press-and-hold shortcuts declared by enabled plugins (including press-and-release callbacks on physical barrel buttons)
 - **Ultra-low latency stroke prediction**: a self-developed software prediction algorithm reduces the follow latency of fast strokes (off by default for new installs to keep every device stable; turn it on under Settings → Stylus and test device compatibility)
 - **Latency and stylus diagnostics report**: built-in diagnostics show the detected device summary, screen refresh rate, scheduling and front-buffer state, and recent stroke latency telemetry
 

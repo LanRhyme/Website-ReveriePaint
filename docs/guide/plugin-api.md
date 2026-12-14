@@ -40,7 +40,8 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 | `document.info` / `document.list` | `document_meta` | 读取宽高、名称、层数、选区标志及安全工程数量（不含磁盘路径） |
 | `document.save` | `export` | 复用手动保存落盘 `.revp`，受协同保存限制拦截 |
 | `export.request` / `export.encode` | `export` | `{format}`（`png/jpg/jpeg/webp/kra/psd`）拉起绘画页 SAF 导出确认宿主 |
-| `events.poll` / `events.latest` | `document_meta` | 订阅 `document.*`、`layers.changed`、`filter.committed`、`selection.changed`、`brush.changed`、`color.changed` |
+| `events.poll` / `events.latest` | `document_meta` | 订阅 `document.*`、`layers.*`、`brush.*`、`color.changed`、`tool.changed`、`viewport.changed`、`history.changed`、`filter.committed`、`stylus.*`、`animation.frameChanged`、`canvas.resized`、`panel.*` 与 `shortcut.*` |
+| `pointer.current` / `pointer.poll` | `document_meta` | 零分配追踪画笔/指针坐标、悬停态、压感、倾角与侧键状态 |
 | `canvas.resize` / `crop` / `flip` | `canvas_write` | 尺寸上限 `16384`，协同模式禁止 |
 | `canvas.zoomTo` / `setRotation` / `setMirror` / `setPan` | `document_meta` | 控制显示视口，`zoom` 范围 `0.05..64`，`deg` 范围 `-360..360`，手势锁定期间拒绝 |
 | `view.holdRotate` / `holdPan` / `view.get` | `document_meta` | 置位/释放旋转与抓手保持态或读取视口快照 |
@@ -101,8 +102,11 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 | `animation.setFps` / `setCurrentTime` / `setPlaybackRange` / `setLength` / `keyframe.*` / `onionSkin.set` | `layer_write` | 修改动画参数与关键帧（播放/落笔/分镜保护期拒绝） |
 | `collab.state` / `layers` / `cursors` / `events` | `collab_read` | 查询多人茶绘房间的在线状态与图层归属 |
 | `overlay.set` / `clear` / `get` | `layer_read` | 渲染文档坐标的画布矢量/像素叠加层（限 128 指令、33ms 节流） |
-| `panel.open` / `dialog.open` | 无 | 主动打开本插件在 manifest 中声明的面板或对话框 |
+| `panel.open` / `panel.close` / `dialog.open` | 无 | 主动在 `cursor`/`center`/四角或指定坐标宽高处打开、关闭或唤起自声明面板与对话框 |
+| `panel.setBounds` / `panel.getBounds` | 无 | 运行期实时修改或读取面板宽高 (`120..560` x `96..640 dp`)、位置与折叠态，可选 `persist` |
+| `panel.setIcon` / `panel.setStatus` | 无（`workspace` 源需 `workspace`） | 动态修改工具栏/浮球面板图标（含矢量命令与 `persist`/`reset`），或在收起态圆球/自适应胶囊显示状态文字、角标与环形进度 |
 | `store.get` / `set` / `delete` / `keys` / `clear` | 无 | 插件私有字符串 KV（`key <= 64B`、`value <= 8KB`、总量 `<= 64KB`），`delete` 返回 `{deleted}`、`keys` 返回 `{keys}`、`clear` 返回 `{cleared}` |
+| `settings.get` / `set` / `getAll` / `reset` | 无 | 插件独立持久化设置存储（`plugin_settings_<pluginId>`），自动与 `settings.params` 默认表融合并实时刷新详情设置页 |
 | `workspace.put` / `get` / `list` / `delete` | `workspace` | 应用级私有大块字节工作区，支持 Widget `image` 直接引用 |
 | `file.pick` / `read` / `save` / `cancel` | `file_io` | 经由 SAF 选择器由用户指定来源/目的地并读写字节 |
 | `net.fetch` / `request` / `stream` / `result` / `cancel` | `network` | 同步 `<= 4 MiB`（`<= 5s`）或异步 `<= 32 MiB`（`<= 30s`）HTTP/HTTPS（禁 Cookie、限 3 跳） |

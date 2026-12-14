@@ -15,7 +15,7 @@ The repo ships a companion Skill at `.agents/skills/reverie-plugin-dev/`, plus a
 | [AI Development Prompts](/en/guide/plugin-ai-prompts) | Ready-to-use AI prompts, either through the in-repo Skill or a zero-setup web AI chat |
 | [Package Spec & Manifest](/en/guide/plugin-manifest) | `.revplugin` ZIP layout, `manifest.json`, `params.json`, `models.json`, `i18n` and the security budget |
 | [Host API & Permissions](/en/guide/plugin-api) | The 17 permission tiers, every `host.invoke` whitelist method signature and their combined gating |
-| [QuickJS Scripts & Interactive UI](/en/guide/plugin-script-ui) | QuickJS sandbox, the 21-widget tree DSL, the WebView HTML host, stroke callbacks, the bus and scheduled jobs |
+| [QuickJS Scripts & Interactive UI](/en/guide/plugin-script-ui) | QuickJS sandbox, the 33-widget tree DSL, the WebView HTML host, stroke callbacks, the bus and scheduled jobs |
 | [Shaders, WASM & Resource Packs](/en/guide/plugin-shader-wasm) | GLES shader contract, wasm3 memory layout, resource-pack import and the local self-test / packaging tooling |
 | [License Exception & Policy](/en/guide/plugin-policy) | Plugin license exception, commercial and asset-pack boundaries, security redlines and future official distribution rules |
 
@@ -30,10 +30,10 @@ The repo ships a companion Skill at `.agents/skills/reverie-plugin-dev/`, plus a
 
 ## Install and everyday entry points
 
-- **Import and manage**: Home settings → Tools group → **Plugin manager**, or painting-screen settings → Advanced → **Plugin manager**. Tap a card to see its summary, `README.md` documentation, runnable actions and the granted permissions; you can also open a `.revplugin` file with ReveriePaint straight from the system file manager
+- **Import and manage**: Home settings → Tools group → **Plugin manager**, or painting-screen settings → Advanced → **Plugin manager**. Tap a card to see its summary, `README.md` documentation, runnable actions, granted permissions and the persistent per-plugin **Settings** tab (when `settings` is declared in `manifest.json`); you can also open a `.revplugin` file with ReveriePaint straight from the system file manager
 - **Bulk enabling and high-risk permission confirmation**: plugin permissions come in two tiers, `LOW` and `HIGH`. Plugins that include high-risk permissions are disabled by default, and enabling one requires explicit authorization through a confirmation dialog. Tapping **Enable All** enables the low-risk entries right away and queues the high-risk plugins through one confirmation dialog each
 - **Plugin filters**: open **Plugin Filters** at the end of the filter categories on the painting screen to tweak parameters with a live preview, reset, cancel, or commit as a single undo step
-- **Standalone tools, panels and shortcuts**: once enabled, `tools[]`, `panels[]`, `dialogs[]` and `actions[]` register into the **Plugin Tools** section of every toolbar, the floating panel slots (at most two open at once, automatically taking part in panel evasion), the global shortcut catalog and the quick actions window
+- **Standalone tools, panels, press-and-hold shortcuts and stylus buttons**: once enabled, `tools[]`, `panels[]`, `dialogs[]` and `actions[]` register into the **Plugin Tools** section of every toolbar (with `panel.setIcon` dynamic icon updates), the floating panel slots (at most two open at once, with collapsed status capsules, live resize/positioning and panel evasion), the global shortcut catalog (with press-and-hold callbacks and temporary tool revert) and every brand's stylus barrel-button / S Pen Air Actions mapper
 - **Script console and run log**: the manager page includes a **Script console** (bind an enabled plugin and inherit its permissions to try scripts out) and a **Run log** (`PluginDiagnostics` live log buffer for troubleshooting)
 
 ## Security boundaries and core protections
