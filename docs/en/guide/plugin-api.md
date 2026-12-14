@@ -40,12 +40,14 @@ The ReveriePaint sandbox is fail-closed by default: a script can only call white
 | `document.info` / `document.list` | `document_meta` | Read width, height, name, layer count, selection flag and the privacy-safe project count (no disk paths) |
 | `document.save` | `export` | Reuse manual save to write a `.revp` to disk; intercepted by the Collab save restriction |
 | `export.request` / `export.encode` | `export` | `{format}` (`png/jpg/jpeg/webp/kra/psd`) opens the painting screen's SAF export confirmation host |
-| `events.poll` / `events.latest` | `document_meta` | Subscribe to `document.*`, `layers.*`, `brush.*`, `color.changed`, `tool.changed`, `viewport.changed`, `history.changed`, `filter.committed`, `stylus.*`, `animation.frameChanged`, `canvas.resized`, `panel.*` and `shortcut.*` |
+| `events.poll` / `events.latest` | `document_meta` | Subscribe to `document.*`, `layers.*`, `brush.*`, `color.changed`, `tool.changed`, `tool.options.changed`, `guide.changed`, `viewport.changed`, `history.changed`, `filter.committed`, `stylus.*`, `animation.frameChanged`, `canvas.resized`, `panel.*` and `shortcut.*` |
 | `pointer.current` / `pointer.poll` | `document_meta` | Zero-alloc tracking for live stylus / pointer position, hover state, pressure, tilt and barrel buttons |
 | `canvas.resize` / `crop` / `flip` | `canvas_write` | Size limit `16384`; forbidden in Collab mode |
 | `canvas.zoomTo` / `setRotation` / `setMirror` / `setPan` | `document_meta` | Control the display viewport; `zoom` ranges `0.05..64`, `deg` ranges `-360..360`; rejected while gestures are locked |
 | `view.holdRotate` / `holdPan` / `view.get` | `document_meta` | Set or release the rotation and pan hold states, or read a viewport snapshot |
-| `tool.current` | `document_meta` | Query the ID of the currently active host tool |
+| `tool.current` / `tool.list` / `tool.select` | `document_meta` | Query the current tool snapshot, list switchable built-in and own plugin tools, or switch tools and brush eraser mode |
+| `tool.options.get` / `tool.options.set` | `document_meta` / `layer_write` | Read and modify non-brush tool options and stabilizer settings (`stabilizer`, `fill`, `encloseFill`, `selection`, `gradient`, `shapes`, `liquify`, `picker`, `measure`) |
+| `guide.get` / `guide.set` | `document_meta` / `layer_write` | Read and configure drawing guide visibility, assisted drawing, symmetry axes and rotation, grid and perspective settings |
 
 ### Layers, masks, text and embedded project assets
 
@@ -84,7 +86,8 @@ The ReveriePaint sandbox is fail-closed by default: a script can only call white
 | `selection.feather` / `grow` / `shrink` / `smooth` | `selection_write` | `1..250 px` selection feather, grow, shrink and smooth |
 | `selection.color.contiguous` / `similar` | `selection_write` | Magic wand and similar-color pixel selection |
 | `selection.save` / `load` / `delete` | `selection_write` | Save, load or delete a named stored selection |
-| `palettes.list` / `colors.current` / `palettes.create` / `rename` / `delete` | `palette_read` / `palette_write` | Read palettes and the foreground color, and manage user-defined palettes |
+| `selection.copy` / `cut` / `paste` | `selection_write` / `layer_write` | Copy or cut the current selection to the document clipboard, or paste clipboard contents as a new layer |
+| `palettes.list` / `colors.current` / `colors.recent` / `palettes.create` / `rename` / `delete` / `addColor` / `removeColor` | `palette_read` / `palette_write` | Read palettes, foreground color and recent colors, and manage user palettes and color swatches |
 | `brush.setSize` / `setOpacity` / `setFlow` / `setColor` / `selectPreset` | `layer_write` | Change the live brush sliders and switch brush presets |
 | `brush.presets.list` / `get` / `create` / `update` / `delete` / `duplicate` | `document_meta` / `brush_write` | Manage user-defined brush presets (built-in presets are read-only) |
 | `brush.engine.get` / `set` / `outline` / `secondaryColor` | `document_meta` / `brush_write` | Read and write the live parameters and outline of the current brush engine |
@@ -102,9 +105,9 @@ The ReveriePaint sandbox is fail-closed by default: a script can only call white
 | `animation.setFps` / `setCurrentTime` / `setPlaybackRange` / `setLength` / `keyframe.*` / `onionSkin.set` | `layer_write` | Modify animation parameters and keyframes (rejected during playback, mid-stroke or in the storyboard guard window) |
 | `collab.state` / `layers` / `cursors` / `events` | `collab_read` | Query the online state and layer ownership of a multiplayer Collab room |
 | `overlay.set` / `clear` / `get` | `layer_read` | Render canvas vector / pixel overlays in document coordinates (capped at 128 commands, throttled to 33ms) |
-| `panel.open` / `panel.close` / `dialog.open` | None | Proactively open, close or position a declared panel or dialog at `cursor`, `center`, corners or explicit size / coordinates |
+| `panel.open` / `panel.close` / `panel.list` / `dialog.open` / `dialog.close` | None | Proactively open, close or list declared panels and dialogs, with optional positioning at `cursor`, `center`, corners or explicit coordinates |
 | `panel.setBounds` / `panel.getBounds` | None | Resize or move a floating panel at runtime (`120..560` x `96..640 dp`), toggle collapse state with optional `persist`, or query bounds |
-| `panel.setIcon` / `panel.setStatus` | None (`workspace` source requires `workspace`) | Dynamically update a floating panel's toolbar / pill icon (including vector draw commands and `persist` / `reset`), or display text, badge and circular progress in the collapsed capsule |
+| `panel.setIcon` / `panel.setStatus` / `ui.toast` | None (`workspace` source requires `workspace`) | Dynamically update a floating panel's icon (including vector commands and `persist` / `reset`), update collapsed pill status/progress, or show a canvas toast |
 | `store.get` / `set` / `delete` / `keys` / `clear` | None | Plugin-private string KV store (`key <= 64B`, `value <= 8KB`, `<= 64KB` in total); `delete` returns `{deleted}`, `keys` returns `{keys}` and `clear` returns `{cleared}` |
 | `settings.get` / `set` / `getAll` / `reset` | None | Persistent per-plugin typed JSON settings (`plugin_settings_<pluginId>`), merged with `settings.params` defaults and synced to the detail Settings tab |
 | `workspace.put` / `get` / `list` / `delete` | `workspace` | App-level private workspace for large byte blocks, directly referenceable by the `image` widget |

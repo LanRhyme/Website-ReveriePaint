@@ -40,12 +40,14 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 | `document.info` / `document.list` | `document_meta` | 读取宽高、名称、层数、选区标志及安全工程数量（不含磁盘路径） |
 | `document.save` | `export` | 复用手动保存落盘 `.revp`，受协同保存限制拦截 |
 | `export.request` / `export.encode` | `export` | `{format}`（`png/jpg/jpeg/webp/kra/psd`）拉起绘画页 SAF 导出确认宿主 |
-| `events.poll` / `events.latest` | `document_meta` | 订阅 `document.*`、`layers.*`、`brush.*`、`color.changed`、`tool.changed`、`viewport.changed`、`history.changed`、`filter.committed`、`stylus.*`、`animation.frameChanged`、`canvas.resized`、`panel.*` 与 `shortcut.*` |
+| `events.poll` / `events.latest` | `document_meta` | 订阅 `document.*`、`layers.*`、`brush.*`、`color.changed`、`tool.changed`、`tool.options.changed`、`guide.changed`、`viewport.changed`、`history.changed`、`filter.committed`、`stylus.*`、`animation.frameChanged`、`canvas.resized`、`panel.*` 与 `shortcut.*` |
 | `pointer.current` / `pointer.poll` | `document_meta` | 零分配追踪画笔/指针坐标、悬停态、压感、倾角与侧键状态 |
 | `canvas.resize` / `crop` / `flip` | `canvas_write` | 尺寸上限 `16384`，协同模式禁止 |
 | `canvas.zoomTo` / `setRotation` / `setMirror` / `setPan` | `document_meta` | 控制显示视口，`zoom` 范围 `0.05..64`，`deg` 范围 `-360..360`，手势锁定期间拒绝 |
 | `view.holdRotate` / `holdPan` / `view.get` | `document_meta` | 置位/释放旋转与抓手保持态或读取视口快照 |
-| `tool.current` | `document_meta` | 查询当前激活的宿主工具 ID |
+| `tool.current` / `tool.list` / `tool.select` | `document_meta` | 查询当前工具快照、枚举内建与自身工具，或切换内建工具/自身插件工具/画笔橡皮模式 |
+| `tool.options.get` / `tool.options.set` | `document_meta` / `layer_write` | 读写防抖、填充、圈涂、选区、渐变、形状、液化、取色器与标尺等非笔刷工具选项 |
+| `guide.get` / `guide.set` | `document_meta` / `layer_write` | 读写绘图参考线显示、辅助绘制、对称轴数与旋转及透视/网格配置 |
 
 ### 图层、蒙版、文本与工程内嵌资产
 
@@ -84,7 +86,8 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 | `selection.feather` / `grow` / `shrink` / `smooth` | `selection_write` | `1..250 px` 选区羽化、扩缩与平滑 |
 | `selection.color.contiguous` / `similar` | `selection_write` | 魔棒与相似色按像素选区 |
 | `selection.save` / `load` / `delete` | `selection_write` | 保存、加载或删除命名存储选区 |
-| `palettes.list` / `colors.current` / `palettes.create` / `rename` / `delete` | `palette_read` / `palette_write` | 读取色板前景色，管理用户自定义色板 |
+| `selection.copy` / `cut` / `paste` | `selection_write` / `layer_write` | 复制或剪切当前选区到文档剪贴板，或将剪贴板内容粘贴为新图层 |
+| `palettes.list` / `colors.current` / `colors.recent` / `palettes.create` / `rename` / `delete` / `addColor` / `removeColor` | `palette_read` / `palette_write` | 读取色板、前景色与最近色，创建及增删改用户自定义色板与色块 |
 | `brush.setSize` / `setOpacity` / `setFlow` / `setColor` / `selectPreset` | `layer_write` | 修改实时画笔滑块与切换笔刷预设 |
 | `brush.presets.list` / `get` / `create` / `update` / `delete` / `duplicate` | `document_meta` / `brush_write` | 管理用户自定义笔刷预设（内置预设只读） |
 | `brush.engine.get` / `set` / `outline` / `secondaryColor` | `document_meta` / `brush_write` | 读写当前笔刷引擎实时参数与轮廓 |
@@ -102,9 +105,9 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 | `animation.setFps` / `setCurrentTime` / `setPlaybackRange` / `setLength` / `keyframe.*` / `onionSkin.set` | `layer_write` | 修改动画参数与关键帧（播放/落笔/分镜保护期拒绝） |
 | `collab.state` / `layers` / `cursors` / `events` | `collab_read` | 查询多人茶绘房间的在线状态与图层归属 |
 | `overlay.set` / `clear` / `get` | `layer_read` | 渲染文档坐标的画布矢量/像素叠加层（限 128 指令、33ms 节流） |
-| `panel.open` / `panel.close` / `dialog.open` | 无 | 主动在 `cursor`/`center`/四角或指定坐标宽高处打开、关闭或唤起自声明面板与对话框 |
+| `panel.open` / `panel.close` / `panel.list` / `dialog.open` / `dialog.close` | 无 | 主动在 `cursor`/`center`/四角或指定坐标宽高处打开、关闭或枚举自声明面板与对话框 |
 | `panel.setBounds` / `panel.getBounds` | 无 | 运行期实时修改或读取面板宽高 (`120..560` x `96..640 dp`)、位置与折叠态，可选 `persist` |
-| `panel.setIcon` / `panel.setStatus` | 无（`workspace` 源需 `workspace`） | 动态修改工具栏/浮球面板图标（含矢量命令与 `persist`/`reset`），或在收起态圆球/自适应胶囊显示状态文字、角标与环形进度 |
+| `panel.setIcon` / `panel.setStatus` / `ui.toast` | 无（`workspace` 源需 `workspace`） | 动态修改工具栏/浮球面板图标（含矢量命令与 `persist`/`reset`），在收起态显示状态与进度，或弹出画布轻提示 |
 | `store.get` / `set` / `delete` / `keys` / `clear` | 无 | 插件私有字符串 KV（`key <= 64B`、`value <= 8KB`、总量 `<= 64KB`），`delete` 返回 `{deleted}`、`keys` 返回 `{keys}`、`clear` 返回 `{cleared}` |
 | `settings.get` / `set` / `getAll` / `reset` | 无 | 插件独立持久化设置存储（`plugin_settings_<pluginId>`），自动与 `settings.params` 默认表融合并实时刷新详情设置页 |
 | `workspace.put` / `get` / `list` / `delete` | `workspace` | 应用级私有大块字节工作区，支持 Widget `image` 直接引用 |
