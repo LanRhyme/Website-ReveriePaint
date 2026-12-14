@@ -5,7 +5,7 @@
   --vp-c-bg: #fcfbf9;
   --vp-c-bg-alt: #f6f5f1;
   --vp-c-bg-elv: #ffffff;
-  --vp-c-bg-soft: rgba(0, 0, 0, 0.032);
+  --vp-c-bg-soft: #f2f1ec;
 
   --vp-c-brand-1: #4e6b44;
   --vp-c-brand-2: #65855a;
@@ -18,7 +18,11 @@
 
   --vp-c-border: rgba(0, 0, 0, 0.08);
   --vp-c-divider: rgba(0, 0, 0, 0.06);
-  --vp-c-gutter: rgba(0, 0, 0, 0.04);
+  --vp-c-gutter: #e6e4de;
+
+  --vp-nav-bg-color: rgba(252, 251, 249, 0.86);
+  --vp-nav-screen-bg-color: var(--vp-c-bg);
+  --vp-local-nav-bg-color: var(--vp-c-bg);
 
   --vp-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --vp-font-family-mono: "Space Mono", "JetBrains Mono", Menlo, Consolas, monospace;
@@ -32,7 +36,7 @@
   --vp-c-bg: #131518;
   --vp-c-bg-alt: #181b20;
   --vp-c-bg-elv: #1f2228;
-  --vp-c-bg-soft: rgba(255, 255, 255, 0.04);
+  --vp-c-bg-soft: #1d2127;
 
   --vp-c-brand-1: #98b68d;
   --vp-c-brand-2: #7fa174;
@@ -45,19 +49,65 @@
 
   --vp-c-border: rgba(255, 255, 255, 0.08);
   --vp-c-divider: rgba(255, 255, 255, 0.06);
-  --vp-c-gutter: rgba(255, 255, 255, 0.035);
+  --vp-c-gutter: #262b33;
+
+  --vp-nav-bg-color: rgba(19, 21, 24, 0.86);
+  --vp-nav-screen-bg-color: var(--vp-c-bg);
+  --vp-local-nav-bg-color: var(--vp-c-bg);
 
   --vp-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.3);
   --vp-shadow-2: 0 4px 16px rgba(0, 0, 0, 0.4);
   --vp-shadow-3: 0 8px 28px rgba(0, 0, 0, 0.5);
 }
 
-/* ── 顶栏与侧边栏高质感模糊 ────────────────────────────── */
-.VPNav {
+/* ── 顶栏与侧边栏高质感模糊（严禁对 .VPNav 使用 backdrop-filter，否则会截断 position: fixed 的 .VPNavScreen） ── */
+.VPNavBar:not(.has-sidebar):not(.screen-open),
+.VPNavBar.has-sidebar:not(.screen-open) {
+  background-color: var(--vp-nav-bg-color);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@media (min-width: 960px) {
+  .VPNavBar.has-sidebar:not(.screen-open) {
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .VPNavBar.has-sidebar .content-body {
+    background-color: var(--vp-nav-bg-color);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+}
+
+.VPNavBar.screen-open {
   background-color: var(--vp-c-bg) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-bottom: 1px solid var(--vp-c-divider) !important;
+}
+
+.VPNavScreen {
+  background-color: var(--vp-c-bg) !important;
+  padding-bottom: max(96px, env(safe-area-inset-bottom));
+}
+
+.VPLocalNav {
+  background-color: var(--vp-local-nav-bg-color);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.VPLocalNavOutlineDropdown .items {
+  background-color: var(--vp-c-bg-elv);
+  border: 1px solid var(--vp-c-border);
+  box-shadow: var(--vp-shadow-3);
+}
+
+.VPLocalNavOutlineDropdown .header,
+.VPLocalNavOutlineDropdown .outline {
+  background-color: var(--vp-c-bg-elv);
 }
 
 .VPSidebar {
@@ -193,7 +243,7 @@
 }
 
 /* ── 行内代码与快捷键标记 ──────────────────────────────── */
-.vp-doc code {
+.vp-doc :not(pre) > code {
   font-family: var(--vp-font-family-mono);
   font-size: 0.85em;
   padding: 2px 5px;
@@ -272,4 +322,55 @@ html[lang="en"] .VPDocAsideOutline .outline-link {
   white-space: normal;
   overflow: visible;
   text-overflow: clip;
+}
+
+/* ── 移动端适配优化 ────────────────────────────────────── */
+@media (max-width: 767px) {
+  .vp-doc h1 {
+    font-size: 1.65rem;
+    margin-top: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .vp-doc h2 {
+    font-size: 1.28rem;
+    margin-top: 1.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .vp-doc h3 {
+    font-size: 1.08rem;
+    margin-top: 1.35rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .vp-doc table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .vp-doc th,
+  .vp-doc td {
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+
+  .VPNavScreen .container {
+    max-width: 100%;
+    padding: 20px 0 72px;
+  }
+}
+
+@media (hover: none) {
+  .custom-block:hover {
+    transform: none;
+  }
+
+  .vp-doc img:hover {
+    transform: none;
+    box-shadow: var(--vp-shadow-1);
+  }
 }

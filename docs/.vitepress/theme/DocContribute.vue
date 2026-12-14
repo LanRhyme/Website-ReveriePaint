@@ -164,4 +164,21 @@ const issueUrl = computed(() => {
   color: var(--vp-c-text-1);
   border-color: var(--vp-c-brand-2);
 }
+
+@media (max-width: 640px) {
+  .doc-contribute-bar {
+    padding: 0.9rem 1rem;
+    gap: 10px;
+  }
+
+  .contribute-right {
+    width: 100%;
+  }
+
+  .contribute-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+  }
+}
 </style>
