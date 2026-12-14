@@ -115,7 +115,7 @@
 - `tools[].stroke`: `{ onStart, onMove, onEnd, intervalMs? }`，`intervalMs` 范围 `1..32 ms`（缺省 `32`）
 - `panels[]` 初始声明 `width` `160..420`、`height` `120..480`（运行期可用 `panel.setBounds` 实时扩调至 `120..560` x `96..640`），支持 `holdMode: true` 与 `holdAnchor` (`"cursor" | "center" | "last"`)；`dialogs[]` 允许 `width` `220..460`、`height` `140..480`，二者均可附加 `html` 或 `params`
 - `settings`: 可选顶层对象 `{ params?, entry?, html?, height? }`（至少给出前三种形态之一，`entry` 与 `html` 限 `script_js`，`height` 限 `140..480`），自动挂载为插件详情对话框内的独立持久化「设置」标签页
-- `listeners`: 可选数组（最多 `16` 条，限 `script_js` 且须申请 `document_meta` 权限），每条 `{ event, entry, throttleMs? }` 按 `50..5000 ms`（缺省 `120`）节流并在宿主空闲时异步回调粗粒度画布/应用事件
+- `listeners`: 可选数组（最多 `16` 条，限 `script_js` 且须申请 `document_meta` 权限），每条 `{ event, entry, throttleMs? }` 按 `50..5000 ms`（缺省 `120`）节流并在宿主空闲时异步回调；`event` 白名单包含 `document.opened` / `saved` / `closed`、`layers.changed`、`layer.activeChanged`、`selection.changed`、`brush.changed` / `sizeChanged` / `opacityChanged` / `flowChanged`、`color.changed`、`tool.changed` / `tool.options.changed`、`guide.changed`、`viewport.changed`、`history.changed`、`filter.committed`、`stylus.changed` / `stylus.button`、`animation.frameChanged`、`canvas.resized`、`panel.opened` / `closed` / `collapsed` / `boundsChanged`、`shortcut.down` / `up`
 - `bus`: 仅允许 `publish` 与 `subscribe` 两个字符串数组（各 `<= 32` 条），须同时申请 `plugin_bus` 权限，主题命名必须为 `^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$`（禁 `*` 与空白）
 
 ## `params.json` 声明式参数表单

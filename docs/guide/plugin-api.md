@@ -40,7 +40,7 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 | `document.info` / `document.list` | `document_meta` | 读取宽高、名称、层数、选区标志及安全工程数量（不含磁盘路径） |
 | `document.save` | `export` | 复用手动保存落盘 `.revp`，受协同保存限制拦截 |
 | `export.request` / `export.encode` | `export` | `{format}`（`png/jpg/jpeg/webp/kra/psd`）拉起绘画页 SAF 导出确认宿主 |
-| `events.poll` / `events.latest` | `document_meta` | 订阅 `document.*`、`layers.*`、`brush.*`、`color.changed`、`tool.changed`、`tool.options.changed`、`guide.changed`、`viewport.changed`、`history.changed`、`filter.committed`、`stylus.*`、`animation.frameChanged`、`canvas.resized`、`panel.*` 与 `shortcut.*` |
+| `events.poll` / `events.latest` | `document_meta` | 订阅 `document.opened/saved/closed`、`layers.changed`、`layer.activeChanged`、`selection.changed`、`brush.changed/sizeChanged/opacityChanged/flowChanged`、`color.changed`、`tool.changed`、`tool.options.changed`、`guide.changed`、`viewport.changed`、`history.changed`、`filter.committed`、`stylus.changed/button`、`animation.frameChanged`、`canvas.resized`、`panel.opened/closed/collapsed/boundsChanged` 与 `shortcut.down/up` |
 | `pointer.current` / `pointer.poll` | `document_meta` | 零分配追踪画笔/指针坐标、悬停态、压感、倾角与侧键状态 |
 | `canvas.resize` / `crop` / `flip` | `canvas_write` | 尺寸上限 `16384`，协同模式禁止 |
 | `canvas.zoomTo` / `setRotation` / `setMirror` / `setPan` | `document_meta` | 控制显示视口，`zoom` 范围 `0.05..64`，`deg` 范围 `-360..360`，手势锁定期间拒绝 |
@@ -87,7 +87,7 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 | `selection.color.contiguous` / `similar` | `selection_write` | 魔棒与相似色按像素选区 |
 | `selection.save` / `load` / `delete` | `selection_write` | 保存、加载或删除命名存储选区 |
 | `selection.copy` / `cut` / `paste` | `selection_write` / `layer_write` | 复制或剪切当前选区到文档剪贴板，或将剪贴板内容粘贴为新图层 |
-| `palettes.list` / `colors.current` / `colors.recent` / `palettes.create` / `rename` / `delete` / `addColor` / `removeColor` | `palette_read` / `palette_write` | 读取色板、前景色与最近色，创建及增删改用户自定义色板与色块 |
+| `palettes.list` / `colors.current` / `colors.recent` / `colors.set` / `palettes.create` / `rename` / `delete` / `addColor` / `removeColor` | `palette_read` / `palette_write` | 读取色板、前景色与最近色，设置前景色（无需 `layer_write`），并管理用户自定义色板与色块 |
 | `brush.setSize` / `setOpacity` / `setFlow` / `setColor` / `selectPreset` | `layer_write` | 修改实时画笔滑块与切换笔刷预设 |
 | `brush.presets.list` / `get` / `create` / `update` / `delete` / `duplicate` | `document_meta` / `brush_write` | 管理用户自定义笔刷预设（内置预设只读） |
 | `brush.engine.get` / `set` / `outline` / `secondaryColor` | `document_meta` / `brush_write` | 读写当前笔刷引擎实时参数与轮廓 |
@@ -101,7 +101,7 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 
 | 方法 | 权限 | 关键参数与语义 |
 | :--- | :--- | :--- |
-| `animation.info` / `keyframes.list` / `tracks.list` / `exposure.list` / `storyboard.get` / `audio.list` / `camera.list` / `cycles.list` / `onionSkin.get` | `layer_read` | 只读查询动画时间轴、轨道、分镜、音频与摄影机 |
+| `animation.info` / `animation.keyframes.list` / `tracks.list` / `exposure.list` / `storyboard.get` / `audio.list` / `camera.list` / `cycles.list` / `animation.onionSkin.get` | `layer_read` | 只读查询动画时间轴、轨道、分镜、音频与摄影机 |
 | `animation.setFps` / `setCurrentTime` / `setPlaybackRange` / `setLength` / `keyframe.*` / `onionSkin.set` | `layer_write` | 修改动画参数与关键帧（播放/落笔/分镜保护期拒绝） |
 | `collab.state` / `layers` / `cursors` / `events` | `collab_read` | 查询多人茶绘房间的在线状态与图层归属 |
 | `overlay.set` / `clear` / `get` | `layer_read` | 渲染文档坐标的画布矢量/像素叠加层（限 128 指令、33ms 节流） |
@@ -116,3 +116,16 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 | `jobs.after` / `jobs.cancel` / `jobs.afterScript` | 无 / `document_meta` | 最长 10 分钟延时回调，每插件最多 8 个挂起任务，到点仍核对权限与代际 |
 | `model.list` / `fetch` / `infer` / `result` / `cancel` / `apply` | `model_infer` | 按 `models.json` 下载校验 ONNX 模型并推理写回图层 |
 | `bus.emit` / `bus.poll` | `plugin_bus` | 向 `manifest.bus` 白名单主题收发跨插件消息 |
+
+### `tool.options.*` 与 `guide.*` 参数分段说明
+
+- **`tool.options.get({ section? })` / `tool.options.set({ section?, ... })`** 支持以下 9 个分段（也可一次传入多个分段对象）:
+  - `stabilizer`: `type` (`0..2`)、`amount` (`0..1`)、`distanceMin` / `distanceMax` (`1..300`)、`distanceLocked`、`smoothPressure`、`scalableDistance`、`tailAggressiveness`
+  - `fill`: `tolerance` (`1..100`)、`sampleLayers` (`0..1`)、`expand` (`-32..64`)、`feather` (`0..32`)、`closeGap` (`0..32`)、`opacity` (`0..1`)、`compositeOp`
+  - `encloseFill`: `tolerance`、`sampleLayers`、`expand`、`feather`、`closeGap`、`regionMode` (`"all"|"transparent"|"specific_color"|"except_specific_color"`)、`includeContour`、`erase`、`specificColor`
+  - `selection`: `mode` (`0..3`)、`lassoSubMode` (`0..2`)、`tolerance`、`sampleLayers`、`feather`、`closeGap`、`expand`、`smooth`
+  - `gradient`: `type` (`0..2`)、`repeat` (`0..2`)、`reverse`
+  - `shapes`: `strokeWidth` (`0.5..200`)、`fillMode` (`0..2`)、`keepAspect`
+  - `liquify`: `mode` (`0..6`)、`brushSize` (`8..1000`)、`strength` (`0.05..1`)、`hardness` (`0..1`)
+  - `picker`: `sampleLayers` (`0..1`)；`measure`: `strokeWidth` (`0.5..20`)
+- **`guide.get()` / `guide.set({ ... })`** 支持 `visible`、`mode` (`"off"|"grid_2d"|"isometric"|"perspective"|"symmetry"`)、`assistedDrawing`、`opacity`、`colorHex`、`gridSize` / `gridOffsetX` / `gridOffsetY` / `gridRotationDeg`、`symmetryType` / `symmetryCenterX` / `symmetryCenterY` / `symmetryRotationDeg` / `symmetryRayCount` / `symmetryRotational`，以及 3D / 鱼眼透视参数 (`perspectiveRayCount` / `perspective3d` / `perspectiveYawDeg` / `perspectivePitchDeg` / `perspectiveRollDeg` / `perspectiveFovDeg` / `perspectiveShowGround` / `perspectiveShowCube` / `perspectiveGridDensity` / `perspectiveFisheye` / `fisheyeCenterX` / `fisheyeCenterY` / `fisheyeRadius`)

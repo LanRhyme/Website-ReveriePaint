@@ -45,7 +45,7 @@ ReveriePaint 主仓库完整历史达 `1.6 GB`，且 `third_party` 含 `264 MB` 
      git -C vendor/reverie-paint checkout -B feat/plugin-system origin/feat/plugin-system
    fi
    git -C vendor/reverie-paint sparse-checkout set --no-cone \
-     .agents/skills docs/plugin plugin-samples app/src/main/java/com/reverie/paint/model/plugin
+     .agents/skills docs/plugin plugin-samples app/src/main/java/com/reverie/paint/model/plugin app/src/main/java/com/reverie/paint/model/PluginMethodPermissions.kt
    ```
 3. 先完整阅读子模块中的以下资料再动手写代码:
    - `vendor/reverie-paint/.agents/skills/reverie-plugin-dev/SKILL.md`
@@ -96,7 +96,7 @@ my-reverie-plugin/
 ```
 并指导我在本地执行以下命令挂入子模块并打包:
 1. `git init && git submodule add --depth 1 https://github.com/LanRhyme/ReveriePaint.git vendor/reverie-paint`
-2. 若主分支尚未包含 `.agents/skills/reverie-plugin-dev`，切至 `feat/plugin-system`，再执行 `git -C vendor/reverie-paint sparse-checkout set --no-cone .agents/skills docs/plugin plugin-samples app/src/main/java/com/reverie/paint/model/plugin`
+2. 若主分支尚未包含 `.agents/skills/reverie-plugin-dev`，切至 `feat/plugin-system`，再执行 `git -C vendor/reverie-paint sparse-checkout set --no-cone .agents/skills docs/plugin plugin-samples app/src/main/java/com/reverie/paint/model/plugin app/src/main/java/com/reverie/paint/model/PluginMethodPermissions.kt`
 3. 运行 `./pack.sh` 完成校验与打包（输出 `dist/<id>.revplugin`）
 
 ### 二、Manifest 与权限硬约束

@@ -45,7 +45,7 @@ Create a brand-new standalone `.revplugin` plugin repository for the Android pai
      git -C vendor/reverie-paint checkout -B feat/plugin-system origin/feat/plugin-system
    fi
    git -C vendor/reverie-paint sparse-checkout set --no-cone \
-     .agents/skills docs/plugin plugin-samples app/src/main/java/com/reverie/paint/model/plugin
+     .agents/skills docs/plugin plugin-samples app/src/main/java/com/reverie/paint/model/plugin app/src/main/java/com/reverie/paint/model/PluginMethodPermissions.kt
    ```
 3. Read the following material in the submodule in full before writing any code:
    - `vendor/reverie-paint/.agents/skills/reverie-plugin-dev/SKILL.md`
@@ -96,7 +96,7 @@ my-reverie-plugin/
 ```
 Then guide me through running the following commands locally to attach the submodule and package:
 1. `git init && git submodule add --depth 1 https://github.com/LanRhyme/ReveriePaint.git vendor/reverie-paint`
-2. If the main branch does not contain `.agents/skills/reverie-plugin-dev` yet, switch to `feat/plugin-system`, then run `git -C vendor/reverie-paint sparse-checkout set --no-cone .agents/skills docs/plugin plugin-samples app/src/main/java/com/reverie/paint/model/plugin`
+2. If the main branch does not contain `.agents/skills/reverie-plugin-dev` yet, switch to `feat/plugin-system`, then run `git -C vendor/reverie-paint sparse-checkout set --no-cone .agents/skills docs/plugin plugin-samples app/src/main/java/com/reverie/paint/model/plugin app/src/main/java/com/reverie/paint/model/PluginMethodPermissions.kt`
 3. Run `./pack.sh` to validate and package (outputs `dist/<id>.revplugin`)
 
 ### 2. Manifest and permission hard constraints

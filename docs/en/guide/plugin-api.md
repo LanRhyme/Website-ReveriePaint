@@ -40,7 +40,7 @@ The ReveriePaint sandbox is fail-closed by default: a script can only call white
 | `document.info` / `document.list` | `document_meta` | Read width, height, name, layer count, selection flag and the privacy-safe project count (no disk paths) |
 | `document.save` | `export` | Reuse manual save to write a `.revp` to disk; intercepted by the Collab save restriction |
 | `export.request` / `export.encode` | `export` | `{format}` (`png/jpg/jpeg/webp/kra/psd`) opens the painting screen's SAF export confirmation host |
-| `events.poll` / `events.latest` | `document_meta` | Subscribe to `document.*`, `layers.*`, `brush.*`, `color.changed`, `tool.changed`, `tool.options.changed`, `guide.changed`, `viewport.changed`, `history.changed`, `filter.committed`, `stylus.*`, `animation.frameChanged`, `canvas.resized`, `panel.*` and `shortcut.*` |
+| `events.poll` / `events.latest` | `document_meta` | Subscribe to `document.opened/saved/closed`, `layers.changed`, `layer.activeChanged`, `selection.changed`, `brush.changed/sizeChanged/opacityChanged/flowChanged`, `color.changed`, `tool.changed`, `tool.options.changed`, `guide.changed`, `viewport.changed`, `history.changed`, `filter.committed`, `stylus.changed/button`, `animation.frameChanged`, `canvas.resized`, `panel.opened/closed/collapsed/boundsChanged` and `shortcut.down/up` |
 | `pointer.current` / `pointer.poll` | `document_meta` | Zero-alloc tracking for live stylus / pointer position, hover state, pressure, tilt and barrel buttons |
 | `canvas.resize` / `crop` / `flip` | `canvas_write` | Size limit `16384`; forbidden in Collab mode |
 | `canvas.zoomTo` / `setRotation` / `setMirror` / `setPan` | `document_meta` | Control the display viewport; `zoom` ranges `0.05..64`, `deg` ranges `-360..360`; rejected while gestures are locked |
@@ -87,7 +87,7 @@ The ReveriePaint sandbox is fail-closed by default: a script can only call white
 | `selection.color.contiguous` / `similar` | `selection_write` | Magic wand and similar-color pixel selection |
 | `selection.save` / `load` / `delete` | `selection_write` | Save, load or delete a named stored selection |
 | `selection.copy` / `cut` / `paste` | `selection_write` / `layer_write` | Copy or cut the current selection to the document clipboard, or paste clipboard contents as a new layer |
-| `palettes.list` / `colors.current` / `colors.recent` / `palettes.create` / `rename` / `delete` / `addColor` / `removeColor` | `palette_read` / `palette_write` | Read palettes, foreground color and recent colors, and manage user palettes and color swatches |
+| `palettes.list` / `colors.current` / `colors.recent` / `colors.set` / `palettes.create` / `rename` / `delete` / `addColor` / `removeColor` | `palette_read` / `palette_write` | Read palettes, foreground color and recent colors, set foreground color without `layer_write`, and manage user palettes and color swatches |
 | `brush.setSize` / `setOpacity` / `setFlow` / `setColor` / `selectPreset` | `layer_write` | Change the live brush sliders and switch brush presets |
 | `brush.presets.list` / `get` / `create` / `update` / `delete` / `duplicate` | `document_meta` / `brush_write` | Manage user-defined brush presets (built-in presets are read-only) |
 | `brush.engine.get` / `set` / `outline` / `secondaryColor` | `document_meta` / `brush_write` | Read and write the live parameters and outline of the current brush engine |
@@ -101,7 +101,7 @@ The ReveriePaint sandbox is fail-closed by default: a script can only call white
 
 | Method | Permission | Key parameters and semantics |
 | :--- | :--- | :--- |
-| `animation.info` / `keyframes.list` / `tracks.list` / `exposure.list` / `storyboard.get` / `audio.list` / `camera.list` / `cycles.list` / `onionSkin.get` | `layer_read` | Read-only queries over the animation timeline, tracks, storyboard, audio and cameras |
+| `animation.info` / `animation.keyframes.list` / `tracks.list` / `exposure.list` / `storyboard.get` / `audio.list` / `camera.list` / `cycles.list` / `animation.onionSkin.get` | `layer_read` | Read-only queries over the animation timeline, tracks, storyboard, audio and cameras |
 | `animation.setFps` / `setCurrentTime` / `setPlaybackRange` / `setLength` / `keyframe.*` / `onionSkin.set` | `layer_write` | Modify animation parameters and keyframes (rejected during playback, mid-stroke or in the storyboard guard window) |
 | `collab.state` / `layers` / `cursors` / `events` | `collab_read` | Query the online state and layer ownership of a multiplayer Collab room |
 | `overlay.set` / `clear` / `get` | `layer_read` | Render canvas vector / pixel overlays in document coordinates (capped at 128 commands, throttled to 33ms) |
@@ -116,3 +116,16 @@ The ReveriePaint sandbox is fail-closed by default: a script can only call white
 | `jobs.after` / `jobs.cancel` / `jobs.afterScript` | None / `document_meta` | Delayed callbacks of up to 10 minutes, at most 8 pending jobs per plugin, with permissions and generation re-checked when they fire |
 | `model.list` / `fetch` / `infer` / `result` / `cancel` / `apply` | `model_infer` | Download and verify ONNX models per `models.json`, run inference and write the result back to a layer |
 | `bus.emit` / `bus.poll` | `plugin_bus` | Send and receive cross-plugin messages on topics whitelisted in `manifest.bus` |
+
+### `tool.options.*` and `guide.*` parameter sections
+
+- **`tool.options.get({ section? })` / `tool.options.set({ section?, ... })`** accepts the 9 sections below (either single-section `{ section, ... }` or batched `{ fill: {...}, stabilizer: {...} }`):
+  - `stabilizer`: `type` (`0..2`), `amount` (`0..1`), `distanceMin` / `distanceMax` (`1..300`), `distanceLocked`, `smoothPressure`, `scalableDistance`, `tailAggressiveness`
+  - `fill`: `tolerance` (`1..100`), `sampleLayers` (`0..1`), `expand` (`-32..64`), `feather` (`0..32`), `closeGap` (`0..32`), `opacity` (`0..1`), `compositeOp`
+  - `encloseFill`: `tolerance`, `sampleLayers`, `expand`, `feather`, `closeGap`, `regionMode` (`"all"|"transparent"|"specific_color"|"except_specific_color"`), `includeContour`, `erase`, `specificColor`
+  - `selection`: `mode` (`0..3`), `lassoSubMode` (`0..2`), `tolerance`, `sampleLayers`, `feather`, `closeGap`, `expand`, `smooth`
+  - `gradient`: `type` (`0..2`), `repeat` (`0..2`), `reverse`
+  - `shapes`: `strokeWidth` (`0.5..200`), `fillMode` (`0..2`), `keepAspect`
+  - `liquify`: `mode` (`0..6`), `brushSize` (`8..1000`), `strength` (`0.05..1`), `hardness` (`0..1`)
+  - `picker`: `sampleLayers` (`0..1`); `measure`: `strokeWidth` (`0.5..20`)
+- **`guide.get()` / `guide.set({ ... })`** exposes `visible`, `mode` (`"off"|"grid_2d"|"isometric"|"perspective"|"symmetry"`), `assistedDrawing`, `opacity`, `colorHex`, `gridSize` / `gridOffsetX` / `gridOffsetY` / `gridRotationDeg`, `symmetryType` / `symmetryCenterX` / `symmetryCenterY` / `symmetryRotationDeg` / `symmetryRayCount` / `symmetryRotational`, and 3D / fisheye perspective fields (`perspectiveRayCount` / `perspective3d` / `perspectiveYawDeg` / `perspectivePitchDeg` / `perspectiveRollDeg` / `perspectiveFovDeg` / `perspectiveShowGround` / `perspectiveShowCube` / `perspectiveGridDensity` / `perspectiveFisheye` / `fisheyeCenterX` / `fisheyeCenterY` / `fisheyeRadius`)
