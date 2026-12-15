@@ -7,7 +7,7 @@ ReveriePaint's built-in Plugin Market is backed by the official index repository
 1. Open Home settings -> Tools group -> **Plugin manager** (or painting-screen settings -> Advanced -> **Plugin manager**)
 2. Tap **Plugin Market** at the top to open the marketplace dialog
 3. Filter by keyword, author, tags, or plugin type (`script_js`, `filter_shader`, `pixel_wasm`, `resource_pack`); if any installed plugin has a newer version in the catalog, an **Updates** filter chip and update badges appear automatically
-4. Tap **README** to read localized documentation in-app; tapping **Install** or **Update** opens a two-step confirmation dialog displaying the download source URL, author, license, requested permissions (with high-risk permissions highlighted), and documentation preview
+4. Tap any plugin card or its **Install** / **Update** button to open the detail and confirmation dialog, showing the preview banner, download source URL, author, license, tags, requested permissions (with high-risk permissions highlighted), and localized `README` documentation
 5. Once confirmed, the app downloads the `.revplugin` archive with live progress and cancellation support, then runs the same hardened extraction and manifest checks as local imports; if the downloaded archive declares any permission beyond what was previewed, the host forces a secondary permission prompt
 
 ### Custom Market Sources
