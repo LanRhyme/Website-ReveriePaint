@@ -117,6 +117,8 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 | `model.list` / `fetch` / `infer` / `result` / `cancel` / `apply` | `model_infer` | 按 `models.json` 下载校验 ONNX 模型并推理写回图层 |
 | `bus.emit` / `bus.poll` | `plugin_bus` | 向 `manifest.bus` 白名单主题收发跨插件消息 |
 
+> `panel.*` 与 `dialog.*` 仅作用于 `panels[]` / `dialogs[]` 声明的浮动面板与对话框；`homeWidgets[]` 没有运行期开闭或尺寸接口，刷新由主页卡片宿主管理（点击刷新按钮会以 `action = null` 重新调用控件树入口，或重载 HTML 小组件）
+
 ### `tool.options.*` 与 `guide.*` 参数分段说明
 
 - **`tool.options.get({ section? })` / `tool.options.set({ section?, ... })`** 支持以下 9 个分段（也可一次传入多个分段对象）:

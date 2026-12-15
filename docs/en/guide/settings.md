@@ -47,6 +47,7 @@ Settings → Theme & Appearance / Display & Color:
 
 - **Theme color and style derivation**: four built-in color derivation styles (Morandi, Neutral, Earthy and Vibrant); Android 12+ devices enable Monet dynamic color by default (you can also pick the primary color manually)
 - **Home page custom wallpaper**: import a custom wallpaper as the home page background, with Gaussian blur, opacity, dim mask overlay and fill scale controls
+- **Home page animated shader backdrop**: three built-in AGSL presets (watercolor fluid, soft stardust, paper ripple) that can be turned off; pauses automatically when the app is not visible and lowers its frame rate under power saving or low battery
 - **Canvas Opening Wave Effect**: toggles the organic wave transition when entering a canvas from the gallery
 - **Language**: Follow System / Simplified Chinese / English / Japanese / Traditional Chinese / Cat Language
 - **Interpolate Zoom**: **off** by default so pixel edges stay crisp when zoomed in; turning it on gives bilinear smoothing
@@ -70,6 +71,7 @@ Settings → General:
 - **Auto-save**: interval, silent notification, **Recent Auto-saved Snapshots** (restore drafts / clean up backups)
 - **Snapshot Retention Count**: once the cap is reached, the oldest version is dropped
 - **Prompt to save on exit**
+- **Default start page**: open Studio Home or the Gallery at launch (Settings → General)
 - **Timelapse recording settings**: recording toggle, minimum capture interval, recording resolution (720P–4K), WebP compression quality and the frame cap
 - **Sync & Backup**: WebDAV cloud sync and local archiving (see [Projects, Gallery & WebDAV Backup](/en/guide/project))
 

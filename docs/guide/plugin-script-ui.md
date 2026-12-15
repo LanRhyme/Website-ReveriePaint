@@ -29,7 +29,7 @@ function main(params) {
 
 ## 2. 受限控件树 DSL (`PluginWidgetTree`)
 
-当 `panels[]`、`dialogs[]` 或 `settings` 不含 `html` 与 `params` 字段时，宿主通过 `ctx = { surface, id, action, value, state }` 调用声明入口，脚本返回 `{ tree: { title?, width?, collapsedStatus?, items }, state? }`
+当 `panels[]`、`dialogs[]` 或 `settings` 不含 `html` 与 `params` 字段时，以及 `homeWidgets[]` 不含 `html` 时，宿主通过 `ctx = { surface, id, action, value, state }` 调用声明入口，脚本返回 `{ tree: { title?, width?, collapsedStatus?, items }, state? }`
 
 ::: tip 严格校验约定
 控件树校验遵循 fail-closed 策略: `slider` 数值超限不自动钳制，缺失 `label` 不回落，任何超限将报错阻断整棵树
@@ -58,7 +58,7 @@ function main(params) {
 
 ## 3. 沙盒 WebView HTML UI (`PluginWebViewHost`)
 
-当 `panels[]`、`dialogs[]` 或 `settings` 声明 `"html": "ui/index.html"` 时，宿主在隔离虚拟源（`https://<sanitized>-<hash16>.plugin.reverie.local/`）内加载本地 HTML:
+当 `panels[]`、`dialogs[]`、`settings` 或 `homeWidgets[]` 声明 `"html": "ui/index.html"` 时，宿主在隔离虚拟源（`https://<sanitized>-<hash16>.plugin.reverie.local/`）内加载本地 HTML:
 
 - **隔离策略**: 禁用 `domStorage`，严格拦截一切外网请求与跨插件跳转，强制注入 `CSP` 与 `nosniff` 响应头，并在聚焦时自动屏蔽画布快捷键
 - **莫兰迪主题 CSS 变量**:
@@ -67,8 +67,19 @@ function main(params) {
   - `window.reverie.invoke(method, argsObject)` — 同步返回已解析对象 `{ok, value|error}`
   - `await window.reverie.invokeAsync(method, argsObject)` — 在后台 IO 协程执行并返回 `Promise`
   - `window.reverie.on(type, handler)` / `off(type, handler)` — 订阅宿主推送事件与 `"pointer"` 实时笔尖追踪（需 `document_meta` 权限），`on()` 返回取消订阅函数
-  - `window.reverie.closePanel()` — 从 WebView 内主动关闭宿主浮动面板
+  - `window.reverie.closePanel()` — 从 WebView 内主动关闭宿主浮动面板（主页小组件没有浮动面板，调用为空操作）
   - `window.reverie.log(...args)` — 输出诊断日志
+
+### 主页小组件 (`homeWidgets[]`)
+
+`script_js` 可在 `manifest.json` 声明最多 `8` 个 `homeWidgets[]`，宿主将其注册为画室主页可自定义卡片:
+
+- **声明字段**: `id`、`name`、`description?`、`icon?`，以及 `entry`（控件树入口）或 `html`（沙盒 HTML 入口）至少其一（`html` 优先）；`html` 可配 `height`（`96..480`，内容区高度）；`icon` 用作卡片头部与编辑托盘图标
+- **添加与布局**: 用户在主页「编辑布局」→「已隐藏卡片」托盘中添加；小组件与内建卡片一起拖拽排序、隐藏并持久化到 `home_card_layout`（键 `plugin:<pluginId>:<widgetId>`）；最多同时展示 `4` 个插件小组件
+- **控件树入口**: 宿主以 `{ surface: "home_widget", id: "<widgetId>", action, value, state }` 调用 `entry`，脚本返回 `{ tree, state }`；`tree.width` 被忽略（卡片铺满所在列），交互控件回传 `(id, value)` 与面板一致
+- **HTML 入口**: 复用与面板相同的沙盒 WebView、CSP、`--rv-*` 主题变量与 `window.reverie` 桥接，页面填满声明高度的内容区；进入编辑布局或滚出视口时卸载 WebView，回到视口后重新加载
+- **刷新与生命周期**: 卡片右上角刷新按钮对控件树重新调用入口（`action = null`），对 HTML 重新载入 WebView；只有滚动进入视口的小组件才保留常驻沙盒，滚出视口会销毁沙盒并保留控件树缓存，隐藏或离开主页则完全清理；插件停用/卸载同步隐藏并清理，覆盖升级自动刷新控件树或重载 WebView
+- **运行上下文**: 主页没有打开的画布文档，`document.*` / `layers.*` / `pixels.*` 等文档接口可能失败或返回空，请优先使用 `store.*` / `settings.*` / `palette.*` / `net.*` 等应用级接口并检查返回值的 `ok`；联网须申请 `network` 权限，HTML 内直接 `fetch()` 会被 CSP 拦截，应通过 `window.reverie.invokeAsync("net.fetch" | "net.request", ...)` 调用宿主网络能力
 
 ## 4. 工具落笔回调 (`tools[].stroke`)
 

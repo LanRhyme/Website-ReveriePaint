@@ -105,11 +105,11 @@ my-reverie-plugin/
 3. 最小权限原则，仅从以下白名单声明:
    - 低危: `"document_meta"`, `"layer_read"`, `"selection_read"`, `"palette_read"`, `"collab_read"`, `"workspace"`
    - 高危: `"layer_write"`, `"selection_write"`, `"palette_write"`, `"canvas_write"`, `"export"`, `"network"`, `"brush_write"`, `"stylus_write"`, `"model_infer"`, `"file_io"`, `"plugin_bus"`
-4. `tools[]` / `panels[]` / `dialogs[]`（各 `<= 8` 条）仅限 `type: "script_js"` 声明
+4. `tools[]` / `panels[]` / `dialogs[]` / `homeWidgets[]`（各 `<= 8` 条）仅限 `type: "script_js"` 声明
 
 ### 三、运行时规范
 1. **QuickJS (`script_js`)**: 无 Node.js / DOM，提供 `host.invoke(method, argsObject)`、`host.log(...)` / `console.{log,info,warn,error}` 与 `host.base64.{encode,decode}`；返回值是 JSON 字符串，必须 `const res = JSON.parse(host.invoke(...)); if (!res.ok) throw new Error(res.error);`；私有 KV 用 `store.{get,set,delete,keys,clear}`；`pixels.read`/`pixels.write` 与 `wasm.run`（`document_meta` 权限，按需调用包内 `.wasm`）均为预乘 RGBA8 Base64；工具 `stroke` 落笔回调内**禁止**调用 `host.invoke`（只读 `ctx.snapshot`，返回 `{size, opacity, flow, secondaryColor, overlay}`）
-2. **控件树 / WebView**: 控件树 `select` 最多 16 项且为字符串数组，`slider` 值须严格处于 `[min, max]`；WebView HTML (`panels[].html`) 自动注入 `--rv-bg`/`--rv-panel`/`--rv-text`/`--rv-accent` 等莫兰迪 CSS 变量与 `window.reverie.{invoke, invokeAsync, log}` 异步桥
+2. **控件树 / WebView**: 控件树 `select` 最多 16 项且为字符串数组，`slider` 值须严格处于 `[min, max]`；WebView HTML (`panels[].html` / `homeWidgets[].html`) 自动注入 `--rv-bg`/`--rv-panel`/`--rv-text`/`--rv-accent` 等莫兰迪 CSS 变量与 `window.reverie.{invoke, invokeAsync, log}` 异步桥；主页小组件控件树入口的 `ctx.surface` 为 `"home_widget"`
 3. **Shader (`filter_shader`)**: GLES2 Fragment Shader，`varying vec2 vTexCoord;` 顶向下，`uInput`/`gl_FragColor` 为**预乘 RGBA**，调色须先 `src.rgb / max(src.a, 1e-5)` 还原再乘回 `src.a`
 4. **WASM (`pixel_wasm`)**: 优先导出 `rv_alloc(size)->i32` + `process_buf(ptr, w, h, paramsPtr, paramsLen)->i32` 非零指针协议（Rust `#![no_std]` / C++ 避免地址 `0` 空指针 UB 推荐），亦兼容 `process(w, h, paramsOffset, paramsLen)`（偏移 `0` 须用 `volatile`）；像素均为预乘 RGBA8（反色应按 `a - px[...]`），可安全按需导入 `env.{rv_log,sinf,cosf,tanf,sqrtf,powf,expf,logf,atan2f,floorf,ceilf}`（无 WASI），支持 `--lang c|rust|zig` 脚手架与真实原子超时中断
 
@@ -161,4 +161,13 @@ my-reverie-plugin/
 请创建一个独立的 ReveriePaint `resource_pack` 资源包插件仓库，挂载 `vendor/reverie-paint/` 浅克隆稀疏子模块并参考 `docs/plugin/SHADER-WASM-AND-ASSETS.md`，用 `pack_plugin.py --init . --type resource_pack` 初始化后在 `plugin/` 下整理:
 - 内容: 【例如：莫兰迪秋日配色板（12 色）+ 纸纹叠加渐变预设】
 - 要求: `permissions` 仅申请 `["palette_write"]`，遵循 reverie-palette / reverie-gradients / reverie-patterns 格式规范，最后运行 `./pack.sh` 生成 `dist/<id>.revplugin`
+```
+
+### 5. 画室主页小组件 (`script_js` + `homeWidgets[]`)
+
+```text
+请创建一个独立的 ReveriePaint 主页小组件插件仓库，挂载 `vendor/reverie-paint/` 浅克隆稀疏子模块并阅读 `SKILL.md`、`docs/plugin/SCRIPT-AND-UI-GUIDE.md` 与 `docs/plugin/MANIFEST-AND-PACKAGING.md`，用 `pack_plugin.py --init .` 生成 `plugin/` 结构后实现:
+- 需求: 【例如：每日一言卡片 / 今日色板 / 番茄钟 / 在线待办清单】
+- 形态选择: 轻量静态或交互控件用控件树 `homeWidgets[].entry`（`ctx.surface == "home_widget"`，返回 `{tree, state}`）；需要 Canvas 或复杂排版用 `homeWidgets[].html` + `height`（`96..480`）；若需联网在 `permissions` 中申请 `"network"` 并通过 `window.reverie.invokeAsync("net.fetch", ...)` 访问，不要直接 `fetch()`
+- 约束: 主页没有打开的画布文档，只应依赖 `store.*` / `settings.*` / `palette.*` / `net.*` 等应用级接口并检查返回值的 `ok`；最后执行 `./pack.sh` 产出 `.revplugin`，并在主页「编辑布局」→「已隐藏卡片」中验证添加、拖拽与隐藏
 ```

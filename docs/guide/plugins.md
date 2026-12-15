@@ -1,6 +1,6 @@
 # 插件系统与安全架构
 
-ReveriePaint 提供原生沙盒插件体系（`.revplugin` 扩展包），支持创作者与开发者在不修改宿主源码的前提下扩展自动化脚本、自定义工具与实时笔刷落笔调制、悬浮控制面板与对话框、GPU 实时图像滤镜、WASM 高性能像素算法及色板/渐变/图案/笔刷资源包
+ReveriePaint 提供原生沙盒插件体系（`.revplugin` 扩展包），支持创作者与开发者在不修改宿主源码的前提下扩展自动化脚本、自定义工具与实时笔刷落笔调制、悬浮控制面板与对话框、画室主页小组件、GPU 实时图像滤镜、WASM 高性能像素算法及色板/渐变/图案/笔刷资源包
 
 ::: tip 想让 AI 直接帮你写插件？
 仓库已内置配套 Skill `.agents/skills/reverie-plugin-dev/`，并为你整理好了免克隆即可使用的完整系统提示词与分类型模板，点击代码框右上角即可一键复制发给任意 AI 助手：
@@ -15,7 +15,7 @@ ReveriePaint 提供原生沙盒插件体系（`.revplugin` 扩展包），支持
 | [AI 开发提示词](/guide/plugin-ai-prompts) | 开箱即用的 AI 提示词，支持仓库内 Skill 触发或零环境网页 AI 对话 |
 | [包规范与 Manifest](/guide/plugin-manifest) | `.revplugin` ZIP 结构、`manifest.json`、`params.json`、`models.json`、`i18n` 与安全预算 |
 | [Host API 与权限手册](/guide/plugin-api) | 17 项权限分级及全部 `host.invoke` 白名单方法签名与协同门控 |
-| [QuickJS 脚本与交互 UI](/guide/plugin-script-ui) | QuickJS 沙盒、33 种控件树 DSL、WebView HTML 宿主、落笔回调、总线与定时任务 |
+| [QuickJS 脚本与交互 UI](/guide/plugin-script-ui) | QuickJS 沙盒、33 种控件树 DSL、WebView HTML 宿主、主页小组件、落笔回调、总线与定时任务 |
 | [Shader、WASM 与资源包](/guide/plugin-shader-wasm) | GLES 着色器契约、wasm3 内存布局、资源包导入以及本地自测打包工具 |
 | [许可例外与合规政策](/guide/plugin-policy) | 插件开源许可例外、商业与纯创意资源包边界、安全红线及未来官方分发准入要求 |
 
@@ -23,7 +23,7 @@ ReveriePaint 提供原生沙盒插件体系（`.revplugin` 扩展包），支持
 
 | 插件类型 (`type`) | 适用场景 | 核心引擎与沙盒 |
 | :--- | :--- | :--- |
-| `script_js` | 图层/选区/动画/笔刷自动化、自定义工具、悬浮面板与对话框、网络请求、文件字节交换、端侧 ONNX 推理 | `quickjs-ng`（静态链入，独立堆/栈与中断超时预算）+ 可选隔离 WebView |
+| `script_js` | 图层/选区/动画/笔刷自动化、自定义工具、悬浮面板与对话框、画室主页小组件、网络请求、文件字节交换、端侧 ONNX 推理 | `quickjs-ng`（静态链入，独立堆/栈与中断超时预算）+ 可选隔离 WebView |
 | `filter_shader` | 实时 GPU 调色、光学特效、卷积滤镜、程序化生成 | 独立离屏 EGL pbuffer + GLES2 Fragment Shader |
 | `pixel_wasm` | 计算密集型像素算法（C/C++/Rust/Zig 编译产物） | `wasm3` 纯解释器 + 原子超时中断 + 独立工作线程 |
 | `resource_pack` | 分发色板（`.json`/`.gpl`）、渐变、图案与 `.kpp`/`.abr` 笔刷预设合集 | 安全解压 + 宿主管线校验导入 |
@@ -34,6 +34,7 @@ ReveriePaint 提供原生沙盒插件体系（`.revplugin` 扩展包），支持
 - **批量启用与高危权限确认**: 插件权限分为 `LOW` 与 `HIGH` 两级，包含高危权限的插件默认停用，启用时必须由用户点按确认弹窗显式授权，点击「全部启用」时系统会立即启用低风险项并将高危插件按队列逐一弹窗确认
 - **插件滤镜**: 进入绘画页滤镜分类末尾的 **「插件滤镜」**，可实时调参预览、重置、取消或单步撤销提交
 - **独立工具、面板、按住快捷键与笔身按键**: 启用后的 `tools[]`、`panels[]`、`dialogs[]` 与 `actions[]` 会分别注册进全部工具栏「插件工具」分区（支持 `panel.setIcon` 动态改图标）、浮动面板槽位（最多同时打开两个，自动参与画笔避让，支持收起态状态胶囊与实时尺寸/位置控制）、全局快捷键目录（支持按住触发/松开回调与临时工具回切）以及全部品牌手写笔侧键/隔空手势映射选择器
+- **画室主页小组件 (`homeWidgets[]`)**: 启用插件声明的小组件会出现在画室主页「编辑布局」→「已隐藏卡片」托盘中，点击即可加入主页；支持控件树（`surface = "home_widget"`）或沙盒 WebView HTML，可与内建卡片自由拖拽排序、隐藏，最多同时展示 4 个插件小组件；只有滚动进入视口的小组件才保留常驻沙盒，滚出视口会销毁沙盒并卸载 HTML WebView，隐藏或离开主页则完全清理
 - **脚本控制台与运行日志**: 管理页内置 **「脚本控制台」**（支持绑定已启用插件并继承其权限实测脚本）与 **「运行日志」**（`PluginDiagnostics` 实时日志缓冲，便于排查故障）
 
 ## 安全边界与核心保护机制

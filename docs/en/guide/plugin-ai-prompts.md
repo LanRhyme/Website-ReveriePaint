@@ -105,11 +105,11 @@ Then guide me through running the following commands locally to attach the submo
 3. Principle of least privilege: declare only from the following allowlist:
    - Low risk: `"document_meta"`, `"layer_read"`, `"selection_read"`, `"palette_read"`, `"collab_read"`, `"workspace"`
    - High risk: `"layer_write"`, `"selection_write"`, `"palette_write"`, `"canvas_write"`, `"export"`, `"network"`, `"brush_write"`, `"stylus_write"`, `"model_infer"`, `"file_io"`, `"plugin_bus"`
-4. `tools[]` / `panels[]` / `dialogs[]` (`<= 8` entries each) may only be declared under `type: "script_js"`
+4. `tools[]` / `panels[]` / `dialogs[]` / `homeWidgets[]` (`<= 8` entries each) may only be declared under `type: "script_js"`
 
 ### 3. Runtime rules
 1. **QuickJS (`script_js`)**: no Node.js / DOM; provides `host.invoke(method, argsObject)`, `host.log(...)` / `console.{log,info,warn,error}` and `host.base64.{encode,decode}`; the return value is a JSON string, so you must use `const res = JSON.parse(host.invoke(...)); if (!res.ok) throw new Error(res.error);`; private KV uses `store.{get,set,delete,keys,clear}`; `pixels.read`/`pixels.write` and `wasm.run` (`document_meta` permission, calls the packaged `.wasm` on demand) all use premultiplied RGBA8 Base64; calling `host.invoke` inside a tool's `stroke` callback is **forbidden** (read `ctx.snapshot` only, and return `{size, opacity, flow, secondaryColor, overlay}`)
-2. **Widget tree / WebView**: a widget-tree `select` accepts at most 16 entries and must be a string array; `slider` values must stay strictly within `[min, max]`; WebView HTML (`panels[].html`) automatically injects Morandi CSS variables such as `--rv-bg`/`--rv-panel`/`--rv-text`/`--rv-accent` and the `window.reverie.{invoke, invokeAsync, log}` async bridge
+2. **Widget tree / WebView**: a widget-tree `select` accepts at most 16 entries and must be a string array; `slider` values must stay strictly within `[min, max]`; WebView HTML (`panels[].html` / `homeWidgets[].html`) automatically injects Morandi CSS variables such as `--rv-bg`/`--rv-panel`/`--rv-text`/`--rv-accent` and the `window.reverie.{invoke, invokeAsync, log}` async bridge; a home widget's widget-tree entry receives `ctx.surface == "home_widget"`
 3. **Shader (`filter_shader`)**: GLES2 fragment shader; `varying vec2 vTexCoord;` is normalized top-down; `uInput`/`gl_FragColor` are **premultiplied RGBA**, so color grading must first recover straight alpha with `src.rgb / max(src.a, 1e-5)` and then multiply by `src.a` again
 4. **WASM (`pixel_wasm`)**: prefer exporting the non-zero-pointer protocol `rv_alloc(size)->i32` + `process_buf(ptr, w, h, paramsPtr, paramsLen)->i32` (recommended for Rust `#![no_std]` / C++ to avoid null-pointer UB at address `0`), and `process(w, h, paramsOffset, paramsLen)` is also accepted (for offset `0` you must use `volatile`); all pixels are premultiplied RGBA8 (inversion should use `a - px[...]`), importing `env.{rv_log,sinf,cosf,tanf,sqrtf,powf,expf,logf,atan2f,floorf,ceilf}` on demand is safe (no WASI), and `--lang c|rust|zig` scaffolding plus truly atomic timeout interruption are supported
 
@@ -161,4 +161,13 @@ Create a standalone ReveriePaint `filter_shader` real-time filter plugin reposit
 Create a standalone ReveriePaint `resource_pack` plugin repository, attach the `vendor/reverie-paint/` shallow-clone sparse submodule and consult `docs/plugin/SHADER-WASM-AND-ASSETS.md`, initialize with `pack_plugin.py --init . --type resource_pack`, then organize the following under `plugin/`:
 - Content: 【e.g. a Morandi autumn palette (12 colors) + paper-texture overlay gradient presets】
 - Requirements: request only `["palette_write"]` in `permissions`, follow the reverie-palette / reverie-gradients / reverie-patterns format specs, and finally run `./pack.sh` to generate `dist/<id>.revplugin`
+```
+
+### 5. Studio-home widgets (`script_js` + `homeWidgets[]`)
+
+```text
+Create a standalone ReveriePaint home-widget plugin repository, attach the `vendor/reverie-paint/` shallow-clone sparse submodule and read `SKILL.md`, `docs/plugin/SCRIPT-AND-UI-GUIDE.md` and `docs/plugin/MANIFEST-AND-PACKAGING.md`, generate the `plugin/` structure with `pack_plugin.py --init .`, then implement:
+- Requirement: 【e.g. a daily quote card / today's palette / a pomodoro timer / an online todo list】
+- Form choice: use the widget-tree `homeWidgets[].entry` for lightweight static or interactive controls (`ctx.surface == "home_widget"`, returning `{tree, state}`); use `homeWidgets[].html` + `height` (`96..480`) when you need Canvas or complex layout; if networking is needed, request `"network"` in `permissions` and use `window.reverie.invokeAsync("net.fetch", ...)` instead of calling `fetch()` directly
+- Constraints: the home page has no open canvas document, so depend only on app-level APIs such as `store.*`, `settings.*`, `palette.*` and `net.*` and check `ok`; when done, run `./pack.sh` to produce the `.revplugin`, then verify adding, dragging and hiding it under Studio Home → Edit layout → Hidden cards
 ```

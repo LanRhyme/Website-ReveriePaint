@@ -29,7 +29,7 @@ function main(params) {
 
 ## 2. Restricted widget-tree DSL (`PluginWidgetTree`)
 
-When `panels[]`, `dialogs[]` or `settings` has neither the `html` nor the `params` field, the host calls the declared entry point with `ctx = { surface, id, action, value, state }`, and the script returns `{ tree: { title?, width?, collapsedStatus?, items }, state? }`
+When `panels[]`, `dialogs[]` or `settings` has neither the `html` nor the `params` field, or when `homeWidgets[]` has no `html`, the host calls the declared entry point with `ctx = { surface, id, action, value, state }`, and the script returns `{ tree: { title?, width?, collapsedStatus?, items }, state? }`
 
 ::: tip Strict validation contract
 Widget-tree validation follows a fail-closed policy: an out-of-range `slider` value is not clamped automatically, a missing `label` gets no fallback, and any over-limit value raises an error that blocks the whole tree
@@ -58,7 +58,7 @@ Widget-tree validation follows a fail-closed policy: an out-of-range `slider` va
 
 ## 3. Sandboxed WebView HTML UI (`PluginWebViewHost`)
 
-When `panels[]`, `dialogs[]` or `settings` declares `"html": "ui/index.html"`, the host loads the local HTML inside an isolated virtual origin (`https://<sanitized>-<hash16>.plugin.reverie.local/`):
+When `panels[]`, `dialogs[]`, `settings` or `homeWidgets[]` declares `"html": "ui/index.html"`, the host loads the local HTML inside an isolated virtual origin (`https://<sanitized>-<hash16>.plugin.reverie.local/`):
 
 - **Isolation policy**: `domStorage` is disabled, all external requests and cross-plugin navigation are strictly blocked, `CSP` and `nosniff` response headers are force-injected, and canvas shortcuts are masked automatically while the view has focus
 - **Morandi theme CSS variables**:
@@ -67,8 +67,19 @@ When `panels[]`, `dialogs[]` or `settings` declares `"html": "ui/index.html"`, t
   - `window.reverie.invoke(method, argsObject)` — synchronously returns the already-parsed object `{ok, value|error}`
   - `await window.reverie.invokeAsync(method, argsObject)` — runs on a background IO coroutine and returns a `Promise`
   - `window.reverie.on(type, handler)` / `off(type, handler)` — subscribe to host events and `"pointer"` live stylus tracking (`document_meta` required); `on()` returns an unsubscribe callback
-  - `window.reverie.closePanel()` — close the host floating panel directly from HTML
+  - `window.reverie.closePanel()` — close the host floating panel directly from HTML (home widgets have no floating panel to close, so the call is a no-op)
   - `window.reverie.log(...args)` — writes diagnostic logs
+
+### Home page widgets (`homeWidgets[]`)
+
+`script_js` can declare up to `8` `homeWidgets[]` entries in `manifest.json`, which the host registers as customizable Studio Home cards:
+
+- **Declaration fields**: `id`, `name`, `description?`, `icon?`, plus at least one of `entry` (widget-tree entry) or `html` (sandboxed HTML entry; `html` takes precedence); `html` may set `height` (`96..480`, content-area height); `icon` is used for the card header and edit-tray icon
+- **Adding and layout**: add widgets from the Studio Home **Edit layout** → **Hidden cards** tray; they are dragged, reordered and hidden alongside built-in cards and persisted in `home_card_layout` (key `plugin:<pluginId>:<widgetId>`); at most `4` plugin widgets are shown at once
+- **Widget-tree entry**: the host calls `entry` with `{ surface: "home_widget", id: "<widgetId>", action, value, state }` and the script returns `{ tree, state }`; `tree.width` is ignored (the card fills its column), and interactive controls return `(id, value)` just like panels
+- **HTML entry**: reuses the same sandboxed WebView, CSP, `--rv-*` theme variables and `window.reverie` bridge as panels, with the page filling the declared content height; the WebView unmounts in edit-layout mode or when scrolled out of view and reloads on return
+- **Refresh and lifecycle**: the card's refresh button calls the widget-tree entry again (`action = null`) or reloads the HTML WebView; only widgets that scroll into view keep a resident sandbox — scrolling out destroys the sandbox but keeps the widget-tree cache, while hiding the card or leaving the home page cleans everything up; disabling or uninstalling the plugin hides and cleans it up in sync, and an in-place upgrade refreshes the widget tree or reloads the WebView
+- **Runtime context**: the home page has no open canvas document, so document APIs such as `document.*`, `layers.*` and `pixels.*` may fail or return empty; prefer app-level APIs such as `store.*`, `settings.*`, `palette.*` and `net.*` and always check the `ok` field; networking requires the `network` permission, and direct `fetch()` inside HTML is blocked by CSP — call host networking through `window.reverie.invokeAsync("net.fetch" | "net.request", ...)`
 
 ## 4. Tool stroke callbacks (`tools[].stroke`)
 

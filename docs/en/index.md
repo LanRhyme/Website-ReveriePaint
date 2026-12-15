@@ -32,6 +32,7 @@ ReveriePaint is a native Android painting app built on the **Krita rendering cor
 
 ## Capabilities
 
+- **Studio Home**: time-of-day greeting and a continue-painting feature card, customizable cards (daily quote, creation rhythm, news, color inspiration, plugin widgets and more), free-form drag layout and multiple animated shader backdrops
 - **Painting**: Krita brush engines (including MyPaint-style brushes, pixel brushes and watercolor-style smudge brushes), 35+ filters, Stabilizer, Krita weighted smoothing, speed-simulated pressure and barrel rotation
 - **Aids & creative tools**: standalone multi-text vector layers, comic panel tool, 1–3 point and 5-point fisheye perspective, rotational symmetry and kaleidoscope, dwell-to-shape and Shading Assist (Beta)
 - **Color & picking**: a unified 5-page color picker (wheel / square / harmonies / palettes / sliders), plus an OKLCH floating picker and a 3D lighting sphere
@@ -39,7 +40,7 @@ ReveriePaint is a native Android painting app built on the **Krita rendering cor
 - **References**: 3D reference layers (human, head, cat and other models with posable skeletons, adjustable lighting and line-art extraction) and a two-page independently zoomable reference window
 - **Animation**: frame-by-frame timeline, onion skin, layer-group aggregation, SRT storyboards with multiple audio tracks, and animation export (GIF / MP4 / PNG sequence)
 - **Collab & projects**: multiplayer online Collab (Beta), native `.revp`, Krita `.kra`, layered PSD import/export, auto-save and crash snapshot recovery, WebDAV cloud sync
-- **Plugins & extensions**: `.revplugin` sandboxed extension system with QuickJS script macros/panels/WebView, GLES shader filters, WASM pixel algorithms and resource-pack import (see [Plugins](/en/guide/plugins) and [AI Prompts](/en/guide/plugin-ai-prompts))
+- **Plugins & extensions**: `.revplugin` sandboxed extension system with QuickJS script macros/panels/WebView, Studio Home widgets, GLES shader filters, WASM pixel algorithms and resource-pack import (see [Plugins](/en/guide/plugins) and [AI Prompts](/en/guide/plugin-ai-prompts))
 - **Timelapse**: real-time frame-captured timelapse with free-speed preview and MP4 / GIF / PNG sequence export
 
 ## Interface at a glance

@@ -117,6 +117,8 @@ The ReveriePaint sandbox is fail-closed by default: a script can only call white
 | `model.list` / `fetch` / `infer` / `result` / `cancel` / `apply` | `model_infer` | Download and verify ONNX models per `models.json`, run inference and write the result back to a layer |
 | `bus.emit` / `bus.poll` | `plugin_bus` | Send and receive cross-plugin messages on topics whitelisted in `manifest.bus` |
 
+> `panel.*` and `dialog.*` only apply to floating panels and dialogs declared in `panels[]` / `dialogs[]`; `homeWidgets[]` has no runtime open/close or size API and its refresh is managed by the home card host (tapping refresh calls the widget-tree entry again with `action = null` or reloads the HTML widget)
+
 ### `tool.options.*` and `guide.*` parameter sections
 
 - **`tool.options.get({ section? })` / `tool.options.set({ section?, ... })`** accepts the 9 sections below (either single-section `{ section, ... }` or batched `{ fill: {...}, stabilizer: {...} }`):

@@ -40,7 +40,7 @@ New versions can be installed over the old one directly. Projects, brushes and p
 
 ### 1. Create a canvas
 
-The app opens on the gallery page. Tap the **+** in the bottom center. The gallery can sort by last modified, name or stroke count, switch between three card sizes, merge stacks by dragging, and start a [Multiplayer Collab](/en/guide/collab) session directly.
+The app opens on Studio Home by default (you can switch the default start page to the gallery under Settings → General). Tap the **+** in the bottom center to create a canvas. Switch to **Gallery** on the bottom bar to manage all works: sort by last modified, name or stroke count, switch between three card sizes, merge stacks by dragging, and start a [Multiplayer Collab](/en/guide/collab) session directly.
 
 ![New canvas](/docs/doc-create.webp)
 

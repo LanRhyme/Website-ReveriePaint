@@ -4,6 +4,15 @@ ReveriePaint uses an immersive fullscreen workspace tuned for touchscreens — s
 
 ![Main workspace overview](/docs/doc-ui-main.webp)
 
+## Studio Home
+
+The app opens on Studio Home by default (you can switch the default start page to the gallery under Settings → General). The bottom bar has three slots — **Home / Gallery / Settings** — plus a separate **+** button to create a new canvas:
+
+- **Greeting and continue painting**: greets you by time of day and shows your current streak; the featured easel card presents the latest artwork preview, canvas details and a **Continue painting** action, with a horizontal switcher for recent drafts
+- **Modular cards**: daily quote, creation-rhythm heatmap, studio news, quick canvas, studio shortcuts, color inspiration, top brushes and creation overview cards can be combined freely; plugins can also declare their own home widgets through `homeWidgets[]`
+- **Free-form layout**: tap **Edit layout** in the top-right corner to drag cards into any order, hide cards, restore them from the **Hidden cards** tray below, or reset to the default layout in one tap
+- **Theme wallpaper and shader backdrop**: supports a custom home wallpaper and multiple AGSL animated shader backdrops; the shader yields to a custom wallpaper, stays static when interface animations are off, and lowers its frame rate under power-saving mode or low battery
+
 ## Tool rail and custom icons
 
 The left tool rail groups tools by function: brush, fill, shapes, selection, transform, view (pan / zoom / reference / quick windows) and assist tools (text / Liquify / Measure / drawing guides / symmetry / perspective / Shading Assist / comic panels).

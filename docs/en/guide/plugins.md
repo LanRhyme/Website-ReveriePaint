@@ -1,6 +1,6 @@
 # Plugin System & Security Model
 
-ReveriePaint ships a native sandboxed plugin system (`.revplugin` packages) that lets creators and developers extend it without modifying the host source: automation scripts, custom tools, real-time per-stroke brush modulation, floating control panels and dialogs, GPU real-time image filters, high-performance WASM pixel algorithms, and palette / gradient / pattern / brush resource packs.
+ReveriePaint ships a native sandboxed plugin system (`.revplugin` packages) that lets creators and developers extend it without modifying the host source: automation scripts, custom tools, real-time per-stroke brush modulation, floating control panels and dialogs, studio-home widgets, GPU real-time image filters, high-performance WASM pixel algorithms, and palette / gradient / pattern / brush resource packs.
 
 ::: tip Want an AI to write plugins for you?
 The repo ships a companion Skill at `.agents/skills/reverie-plugin-dev/`, plus a complete system prompt and per-type templates that need no clone to use. Tap the copy button at the top right of a code block to copy it in one tap and send it to any AI assistant:
@@ -15,7 +15,7 @@ The repo ships a companion Skill at `.agents/skills/reverie-plugin-dev/`, plus a
 | [AI Development Prompts](/en/guide/plugin-ai-prompts) | Ready-to-use AI prompts, either through the in-repo Skill or a zero-setup web AI chat |
 | [Package Spec & Manifest](/en/guide/plugin-manifest) | `.revplugin` ZIP layout, `manifest.json`, `params.json`, `models.json`, `i18n` and the security budget |
 | [Host API & Permissions](/en/guide/plugin-api) | The 17 permission tiers, every `host.invoke` whitelist method signature and their combined gating |
-| [QuickJS Scripts & Interactive UI](/en/guide/plugin-script-ui) | QuickJS sandbox, the 33-widget tree DSL, the WebView HTML host, stroke callbacks, the bus and scheduled jobs |
+| [QuickJS Scripts & Interactive UI](/en/guide/plugin-script-ui) | QuickJS sandbox, the 33-widget tree DSL, the WebView HTML host, home page widgets, stroke callbacks, the bus and scheduled jobs |
 | [Shaders, WASM & Resource Packs](/en/guide/plugin-shader-wasm) | GLES shader contract, wasm3 memory layout, resource-pack import and the local self-test / packaging tooling |
 | [License Exception & Policy](/en/guide/plugin-policy) | Plugin license exception, commercial and asset-pack boundaries, security redlines and future official distribution rules |
 
@@ -23,7 +23,7 @@ The repo ships a companion Skill at `.agents/skills/reverie-plugin-dev/`, plus a
 
 | Plugin type (`type`) | Use cases | Core engine and sandbox |
 | :--- | :--- | :--- |
-| `script_js` | Layer / selection / animation / brush automation, custom tools, floating panels and dialogs, network requests, file byte exchange, on-device ONNX inference | `quickjs-ng` (statically linked, with a separate heap / stack and an interrupt timeout budget) + an optional isolated WebView |
+| `script_js` | Layer / selection / animation / brush automation, custom tools, floating panels and dialogs, studio-home widgets, network requests, file byte exchange, on-device ONNX inference | `quickjs-ng` (statically linked, with a separate heap / stack and an interrupt timeout budget) + an optional isolated WebView |
 | `filter_shader` | Real-time GPU color grading, optical effects, convolution filters, procedural generation | A dedicated offscreen EGL pbuffer + a GLES2 fragment shader |
 | `pixel_wasm` | Compute-heavy pixel algorithms (built from C / C++ / Rust / Zig) | The `wasm3` pure interpreter + atomic timeout interruption + a dedicated worker thread |
 | `resource_pack` | Shipping palettes (`.json` / `.gpl`), gradients, patterns and `.kpp` / `.abr` brush preset collections | Hardened extraction + import validated by the host pipeline |
@@ -34,6 +34,7 @@ The repo ships a companion Skill at `.agents/skills/reverie-plugin-dev/`, plus a
 - **Bulk enabling and high-risk permission confirmation**: plugin permissions come in two tiers, `LOW` and `HIGH`. Plugins that include high-risk permissions are disabled by default, and enabling one requires explicit authorization through a confirmation dialog. Tapping **Enable All** enables the low-risk entries right away and queues the high-risk plugins through one confirmation dialog each
 - **Plugin filters**: open **Plugin Filters** at the end of the filter categories on the painting screen to tweak parameters with a live preview, reset, cancel, or commit as a single undo step
 - **Standalone tools, panels, press-and-hold shortcuts and stylus buttons**: once enabled, `tools[]`, `panels[]`, `dialogs[]` and `actions[]` register into the **Plugin Tools** section of every toolbar (with `panel.setIcon` dynamic icon updates), the floating panel slots (at most two open at once, with collapsed status capsules, live resize/positioning and panel evasion), the global shortcut catalog (with press-and-hold callbacks and temporary tool revert) and every brand's stylus barrel-button / S Pen Air Actions mapper
+- **Studio-home widgets (`homeWidgets[]`)**: widgets declared by an enabled plugin appear in the Studio Home **Edit layout** → **Hidden cards** tray and can be tapped to add to the home page; they support either a widget tree (`surface = "home_widget"`) or a sandboxed WebView HTML, can be dragged, reordered and hidden alongside built-in cards, and at most 4 plugin widgets are shown at once; only widgets that scroll into view keep a resident sandbox — scrolling out destroys the sandbox and unmounts the HTML WebView, while hiding a card or leaving the home page cleans everything up
 - **Script console and run log**: the manager page includes a **Script console** (bind an enabled plugin and inherit its permissions to try scripts out) and a **Run log** (`PluginDiagnostics` live log buffer for troubleshooting)
 
 ## Security boundaries and core protections
