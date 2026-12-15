@@ -26,6 +26,7 @@ function main(params) {
 ```
 
 - **Calling WASM from a script (`wasm.run`)**: once `script_js` has requested the `document_meta` permission, it can call `invoke("wasm.run", { module: "wasm/main.wasm", width, height, data, params, timeoutMs })` to process a Base64 premultiplied RGBA8 buffer in place and get `{width, height, format: "rgba8_premul", data}` back
+- **Large-canvas local stamping (`layers.stampImage`)**: when the canvas exceeds the `4M px` limit of `pixels.write`, call `invoke("layers.stampImage", { index?, x?, y?, data? | workspace? })` to composite one PNG/WebP up to `2048×2048` and `16 MiB` encoded directly onto the target layer (no document total-pixel limit, ignores the selection, single undo step); pass only one of `data` and `workspace`, and use `invokeAsync` from WebView
 
 ## 2. Restricted widget-tree DSL (`PluginWidgetTree`)
 

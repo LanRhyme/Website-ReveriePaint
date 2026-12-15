@@ -26,6 +26,7 @@ function main(params) {
 ```
 
 - **脚本内调用 WASM (`wasm.run`)**: `script_js` 申请 `document_meta` 权限后，可经 `invoke("wasm.run", { module: "wasm/main.wasm", width, height, data, params, timeoutMs })` 就地处理 Base64 预乘 RGBA8 缓冲并返回 `{width, height, format: "rgba8_premul", data}`
+- **大画布局部贴图 (`layers.stampImage`)**: 当画布总像素超过 `pixels.write` 的 `4M px` 上限时，可用 `invoke("layers.stampImage", { index?, x?, y?, data? | workspace? })` 把单张 `<= 2048×2048`、编码 `<= 16 MiB` 的 PNG/WebP 原位合成进目标图层（不限制画布总像素，不按选区裁剪，单步撤销）；`data` 与 `workspace` 只能传一个，WebView 请走 `invokeAsync`
 
 ## 2. 受限控件树 DSL (`PluginWidgetTree`)
 

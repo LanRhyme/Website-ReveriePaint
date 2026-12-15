@@ -61,6 +61,7 @@ ReveriePaint 沙盒默认全拒绝（Fail-Closed），脚本仅能调用经过 `
 | `layers.setAlphaLocked` / `setClipped` / `setLocked` / `setColorLabel` | `layer_write` | 锁定、剪贴、锁定态及 `0..8` 颜色标签 |
 | `layers.setProps` / `extras.setAlphaInherited` / `extras.setPassThrough` / `extras.stamp` | `layer_write` | 引擎回读复核批量写属性、组穿透与可见层盖印 |
 | `layers.flip` / `layers.transform` / `layers.fill` | `layer_write` | 水平/垂直翻转、2D 仿射变换及填充层 `#RRGGBB` 换色 |
+| `layers.stampImage` | `layer_write` | 把 Base64 PNG/WebP（`data`）或本插件 `workspace` key（`workspace`）原位合成到目标图层；单张最长边 `<= 2048`、编码 `<= 16 MiB`，不限制画布总像素；按画布裁剪、不按选区裁剪，单步撤销 |
 | `mask.add` / `remove` / `invert` / `apply` / `status` | `layer_write` / `layer_read` | 图层蒙版操作与状态查询 |
 | `text.get` / `text.set` | `layer_read` / `layer_write` | 读取与更新文本图层内容、排版及样式 |
 | `asset.list` / `asset.read` / `asset.write` | `document_meta` / `canvas_write` | 读写工程 `.revp` 内嵌插件资产，键强制隔离在 `reverie.anim.plugin.<pluginId>.*` |

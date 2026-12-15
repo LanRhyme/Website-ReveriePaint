@@ -61,6 +61,7 @@ The ReveriePaint sandbox is fail-closed by default: a script can only call white
 | `layers.setAlphaLocked` / `setClipped` / `setLocked` / `setColorLabel` | `layer_write` | Alpha lock, clipping, the lock state and the `0..8` color label |
 | `layers.setProps` / `extras.setAlphaInherited` / `extras.setPassThrough` / `extras.stamp` | `layer_write` | Bulk property writes re-checked by an engine read-back, group pass-through and visible-layer stamping |
 | `layers.flip` / `layers.transform` / `layers.fill` | `layer_write` | Horizontal / vertical flip, 2D affine transform and `#RRGGBB` recoloring of fill layers |
+| `layers.stampImage` | `layer_write` | Composites a Base64 PNG/WebP (`data`) or a plugin `workspace` key (`workspace`) onto the target layer; one image up to `2048` per edge and `16 MiB` encoded, with no document total-pixel limit; clips to the canvas, ignores the selection, and commits as a single undo step |
 | `mask.add` / `remove` / `invert` / `apply` / `status` | `layer_write` / `layer_read` | Layer mask operations and status queries |
 | `text.get` / `text.set` | `layer_read` / `layer_write` | Read and update text layer content, layout and style |
 | `asset.list` / `asset.read` / `asset.write` | `document_meta` / `canvas_write` | Read and write plugin assets embedded in the `.revp` project; keys are force-isolated under `reverie.anim.plugin.<pluginId>.*` |
