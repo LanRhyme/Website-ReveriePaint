@@ -26,18 +26,20 @@ ReverieNook/ReveriePaint-Plugins
 └── plugin/<plugin-id>/
     ├── manifest.json          # Exact copy of the manifest inside the .revplugin archive
     ├── market.json            # Marketplace metadata (downloadUrl / repository / i18n, etc.)
-    ├── icon.png               # Optional: plugin icon
+    ├── icon.png               # Optional: plugin icon (monochrome alpha templates follow theme color)
     ├── preview.png            # Optional: 640x360 preview banner
     ├── i18n/<locale>.json     # Optional: localized name and description overrides
-    └── README.md              # Optional: documentation (e.g. README.zh-CN.md)
+    ├── README.md              # Required: English documentation
+    └── README.zh-CN.md        # Required: Simplified Chinese documentation
 ```
 
 ## Submitting Your Plugin
 
 1. Build, validate, and package your `.revplugin` in your own repository (using the built-in `.agents/skills/reverie-plugin-dev/` workflow is recommended), then attach the `.revplugin` file to a GitHub Release
-2. Fork [ReverieNook/ReveriePaint-Plugins](https://github.com/ReverieNook/ReveriePaint-Plugins), follow `template/`, and create `plugin/<plugin-id>/` containing `manifest.json`, `market.json`, and optional icon, preview banner, and `README` files
-3. Comply with the [License Exception & Policy](/en/guide/plugin-policy): executable plugins must be open-source with `repository` and `license` set (closed-source or commercial plugins require prior review), whereas pure `resource_pack` asset packs have no open-source or repository requirement
-4. Run `bun scripts/validate_plugins.ts` locally to verify format rules, open a Pull Request, and once merged CI will regenerate `index.json` and deploy to GitHub Pages
+2. Fork [ReverieNook/ReveriePaint-Plugins](https://github.com/ReverieNook/ReveriePaint-Plugins), follow `template/`, and create `plugin/<plugin-id>/` containing `manifest.json`, `market.json`, plus optional `icon.png`, `preview.png`, and `i18n/zh-CN.json`
+3. Follow the naming and bilingual README rules: `manifest.json` `name` should use English or mixed English-Chinese (PR CI requires at least one ASCII letter `[A-Za-z]`), `description` is required (English recommended, with Chinese overrides in `i18n/zh-CN.json` or `market.json`), and documentation must be split into English `README.md` and Chinese `README.zh-CN.md` (or provide both `readmeUrl` and `readmeI18n["zh-CN"]` in `market.json`)
+4. Comply with the [License Exception & Policy](/en/guide/plugin-policy): executable plugins must be open-source with `repository` and `license` set (closed-source or commercial plugins require prior review), whereas pure `resource_pack` asset packs have no open-source or repository requirement
+5. Run `bun scripts/validate_plugins.ts` locally to verify format rules, open a Pull Request, and once merged CI will regenerate `index.json` and deploy to GitHub Pages
 
 ## Official Sample Plugin: Drawing Countdown
 

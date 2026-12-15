@@ -41,4 +41,4 @@ ReveriePaint 主程序源码遵循 **GNU General Public License v3.0 or later**�
 1. **开源准入**：代码插件（`script_js`、`filter_shader`、`pixel_wasm`）源码完全公开，且采用自由/开源许可证（如 GPL-3.0、MIT、Apache-2.0 等），并在 `market.json` 中提供 `repository` 与 `license`
 2. **审查准入**：闭源或商业化代码插件须经过官方安全、隐私与许可合规审查，取得书面授权并由维护者在 `market.json` 标记 `reviewed: true`
 3. **纯创意资源包**：仅含笔刷、色板、渐变、图案等非可执行数据的 `resource_pack` 不限开源协议，且在 `market.json` 中可省略 `repository`
-4. **元信息与本地化规范**：`manifest.json` 与 `market.json` 需如实填写 `license`、`author`、`permissions`、`downloadUrl` 与说明文档，建议同时提供 `zh-CN` 与英文适配
+4. **元信息、命名与双语文档规范**：`manifest.json` 的 `name` 尽量使用英文或中英混合（PR CI 强制要求包含至少一个英文字母 `[A-Za-z]`），`description` 必填（建议英文），中文名称与简介建议通过 `i18n/zh-CN.json` 或 `market.json` 补充；必须分别提供英文 `README.md` 与中文 `README.zh-CN.md`（或在 `market.json` 同时提供 `readmeUrl` 与 `readmeI18n["zh-CN"]`），并如实填写 `license`、`author`、`permissions` 与 `downloadUrl`
