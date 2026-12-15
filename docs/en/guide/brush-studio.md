@@ -64,7 +64,7 @@ At the engine layer ReveriePaint statically registers the complete set of **15 K
   - Uses **zero-copy dual-stream parsing** with a 64 KB page cache and random access, so even importing a 200 MB+ `.abr` collection does not run out of memory
   - Automatically recognizes Photoshop's native tool semantics: smudge (`SmTl`) and mix (`MixB`) map automatically to Krita's `colorsmudge` smudge engine, with 28 blend modes mapped precisely
   - Underneath, it automatically parses the sampled raster stamps and fills in the pressure curves and flow-control XML descriptors in Krita's spec
-- **MyPaint brushes (`.myb`)**: fully parses and compatibly loads MyPaint brush definitions
+- **MyPaint brushes (`.myb` / `.zip` brush packs)**: imports MyPaint brush zip packs directly, creates brush groups from the pack's `order.conf`, associates matching `_prev.png` (or same-named `.png`) icons with each `.myb`, and supports nested directories; standalone `.myb` files can still be imported directly
 - **Whole-group bundle export**: export several custom-tuned brushes, or presets that carry their own tip textures, as a standard `.bundle` resource pack in one tap, handy for backup or sharing between devices
 
 ![Opening a file received in QQ](/docs/doc-brush-qq.webp)

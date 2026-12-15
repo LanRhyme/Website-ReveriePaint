@@ -64,7 +64,7 @@ ReveriePaint 在引擎层静态注册了完整的 **15 种 Krita 笔刷引擎（
   - 采用**零拷贝双流式解析**与 64KB 页缓存随机访问，即使导入 200MB+ 超大 `.abr` 合集包也不会内存溢出
   - 自动识别 Photoshop 原生工具语义：涂抹（`SmTl`）与混色（`MixB`）自动映射至 Krita `colorsmudge` 混色引擎，并精确映射 28 种混合模式
   - 底层自动解析采样光栅印章并补全 Krita 规格的压力曲线与流控 XML 描述符
-- **MyPaint 笔刷（`.myb`）**：完整解析并兼容加载 MyPaint 笔刷定义
+- **MyPaint 笔刷（`.myb` / `.zip` 笔刷包）**：支持直接导入 MyPaint 笔刷 zip 包，按包内 `order.conf` 建立笔刷组，自动把同名 `_prev.png`（或同名 `.png`）图标关联到对应 `.myb`，并兼容子目录层级；单个 `.myb` 文件仍可直接导入
 - **整组打包导出**：可将自定义调校的多支画笔或自带笔尖纹理的预设一键导出为通用 `.bundle` 资源包，方便备份或在设备间分享
 
 ![QQ 接收文件打开方式](/docs/doc-brush-qq.webp)
