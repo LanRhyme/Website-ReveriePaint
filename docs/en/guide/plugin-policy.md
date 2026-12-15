@@ -34,10 +34,11 @@ ReveriePaint's main application source code is licensed under the **GNU General 
 - **Sandbox and storage isolation**: plugins must strictly respect the host `store.*`, `workspace.*` and `bus.*` isolation model, and bypassing security checks, path guards or probing and extracting host or engine internals is prohibited
 - **No malicious behavior**: crypto-mining, backdoors, corrupting user projects or artwork, bypassing user consent or interfering with host hot paths and stability are strictly prohibited
 
-## Official Distribution & Marketplace Policy (Reserved)
+## Official Distribution & Marketplace Policy
 
-Should an official curated plugin catalog or built-in plugin marketplace launch in the future, submitted plugins will need to meet the following requirements:
+The official plugin marketplace index lives at [ReverieNook/ReveriePaint-Plugins](https://github.com/ReverieNook/ReveriePaint-Plugins) (see [Plugin Marketplace & Distribution](/en/guide/plugin-market) for architecture and submission steps), and listed plugins must meet the following requirements:
 
-1. **Open-source admission**: full plugin source code is publicly available under a free/open-source license compatible with GPLv3 (such as GPL-3.0, MIT or Apache-2.0)
-2. **Reviewed admission**: closed-source or commercial code plugins must pass official security, privacy and license compliance review and obtain the corresponding listing approval or commercial authorization
-3. **Metadata and localization**: `manifest.json` must accurately populate `license`, `author`, `permissions` and documentation, and providing both `zh-CN` and `en` adaptations via `i18n` is recommended
+1. **Open-source admission**: executable code plugins (`script_js`, `filter_shader`, `pixel_wasm`) must keep their full source code public under a free/open-source license (such as GPL-3.0, MIT or Apache-2.0) and specify `repository` and `license` in `market.json`
+2. **Reviewed admission**: closed-source or commercial code plugins must pass official security, privacy and license compliance review, obtain written authorization and be marked `reviewed: true` by maintainers in `market.json`
+3. **Pure creative asset packs**: `resource_pack` entries containing only non-executable data such as brushes, palettes, gradients or patterns have no open-source license restriction and may omit `repository` in `market.json`
+4. **Metadata and localization**: `manifest.json` and `market.json` must accurately populate `license`, `author`, `permissions`, `downloadUrl` and documentation, and providing both `zh-CN` and English adaptations is recommended
